@@ -1,5 +1,5 @@
 import { GROUPS, DOMAINS, DEFAULT_SPACES, SITE_CONFIG } from './spaces.js';
-import { createPlayground } from './playground.js';
+import { createSpaceGame } from './space-game.js';
 import { applyThemeToFrame } from './theme-bridge.js';
 
 const STORAGE_THEME = 'ascendo:theme';
@@ -32,11 +32,9 @@ const els = {
   btnPalette: document.getElementById('btn-palette'),
   btnTheme: document.getElementById('btn-theme'),
   landingView: document.getElementById('landing-view'),
-  mathCanvas: document.getElementById('math-canvas'),
-  mathReadout: document.getElementById('math-readout'),
-  mathModes: document.getElementById('math-modes'),
-  btnMathPause: document.getElementById('btn-math-pause'),
-  btnMathReset: document.getElementById('btn-math-reset'),
+  spaceCanvas: document.getElementById('space-canvas'),
+  spaceScore: document.getElementById('space-score'),
+  spaceHint: document.getElementById('space-hint'),
   indexView: document.getElementById('index-view'),
   workspaceView: document.getElementById('workspace-view'),
   workspaceLoader: document.getElementById('workspace-loader'),
@@ -592,7 +590,7 @@ function setFocusMode(enabled) {
    Router
    ========================================================================== */
 
-let playground = null;
+let spaceGame = null;
 
 function navigateToLanding() {
   if (window.location.hash !== '#/' && window.location.hash !== '') {
@@ -632,7 +630,7 @@ function applyRouteFromHash() {
     state.activeSpaceId = null;
     state.activeRouteIndex = 0;
     setFocusMode(false);
-    if (playground) playground.stop();
+    if (spaceGame) spaceGame.stop();
     els.body.classList.remove('is-workspace', 'is-landing');
     els.landingView.hidden = true;
     els.indexView.hidden = false;
@@ -656,7 +654,7 @@ function applyRouteFromHash() {
     els.workspaceControls.hidden = true;
     document.title = SITE_CONFIG.name;
     renderTopTabs();
-    if (playground) playground.start();
+    if (spaceGame) spaceGame.start();
     return;
   }
 
@@ -686,7 +684,7 @@ function applyRouteFromHash() {
   state.activeSpaceId = space.id;
   state.activeRouteIndex = routeIndex;
 
-  if (playground) playground.stop();
+  if (spaceGame) spaceGame.stop();
   els.body.classList.remove('is-landing');
   els.body.classList.add('is-workspace');
   els.landingView.hidden = true;
@@ -739,10 +737,10 @@ function buildPaletteItems(query) {
   items.push(
     {
       type: 'action',
-      title: 'Home · Math Canvas',
-      sub: 'Interactive orbits, harmonics, waves & life',
+      title: 'Home · Deep Space',
+      sub: 'Interactive zero-G flight & asteroid field',
       kbd: '0',
-      search: 'home landing math canvas orbits harmonics waves life',
+      search: 'home landing space game drift flight asteroids planets',
       run: () => navigateToLanding(),
     },
     {
@@ -1067,18 +1065,6 @@ function handleGlobalKeydown(e) {
   } else if (e.key.toLowerCase() === 'f' && state.activeSpaceId) {
     e.preventDefault();
     setFocusMode(!state.focusMode);
-  } else if (state.view === 'landing' && e.key === ' ' && playground) {
-    e.preventDefault();
-    playground.togglePause();
-  } else if (state.view === 'landing' && e.key.toLowerCase() === 'r' && playground) {
-    e.preventDefault();
-    playground.resetCurrent();
-  } else if (state.view === 'landing' && e.key === '[' && playground) {
-    e.preventDefault();
-    playground.cycleMode(-1);
-  } else if (state.view === 'landing' && e.key === ']' && playground) {
-    e.preventDefault();
-    playground.cycleMode(1);
   } else if (/^[1-9]$/.test(e.key)) {
     const spaces = getAllSpaces();
     const target = spaces[Number(e.key) - 1];
@@ -1096,32 +1082,12 @@ function renderAll() {
   renderDirectory();
 }
 
-function syncMathModeButtons(activeMode) {
-  const buttons = els.mathModes.querySelectorAll('.math-mode-btn');
-  buttons.forEach((btn) => {
-    const active = btn.dataset.mode === activeMode;
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-selected', String(active));
-  });
-}
-
 function init() {
-  playground = createPlayground({
-    canvas: els.mathCanvas,
-    readoutEl: els.mathReadout,
-    onModeChange: syncMathModeButtons,
-    onPauseChange: (isPaused) => {
-      els.btnMathPause.classList.toggle('is-paused', isPaused);
-    },
+  spaceGame = createSpaceGame({
+    canvas: els.spaceCanvas,
+    scoreEl: els.spaceScore,
+    hintEl: els.spaceHint,
   });
-
-  els.mathModes.addEventListener('click', (e) => {
-    const btn = e.target.closest('.math-mode-btn');
-    if (!btn || !btn.dataset.mode) return;
-    playground.setMode(btn.dataset.mode);
-  });
-  els.btnMathPause.addEventListener('click', () => playground.togglePause());
-  els.btnMathReset.addEventListener('click', () => playground.resetCurrent());
 
   els.btnDirectory.addEventListener('click', () => {
     state.activeFilter = 'all';
