@@ -60,6 +60,15 @@
         <span class="topbar-sep" aria-hidden="true"></span>
       </div>
 
+      <a class="icon-btn" id="btn-directory" href="#/index" title="All spaces &amp; settings (I)" aria-label="All spaces and settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+      </a>
+
       <button class="cmd-btn" id="btn-palette" type="button" aria-label="Open command palette">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"/>
@@ -81,7 +90,39 @@
   </header>
 
   <main class="stage" id="stage">
-    <section class="index-view" id="index-view" aria-label="Life index">
+    <section class="landing-view" id="landing-view" aria-label="Interactive math canvas">
+      <canvas class="math-canvas" id="math-canvas"></canvas>
+
+      <div class="math-hud">
+        <div class="math-readout" id="math-readout">3 bodies · drag to launch</div>
+
+        <div class="math-dock" role="toolbar" aria-label="Math canvas controls">
+          <div class="math-modes" id="math-modes" role="tablist" aria-label="Canvas mode">
+            <button class="math-mode-btn is-active" type="button" data-mode="orbits" role="tab" aria-selected="true">Orbits</button>
+            <button class="math-mode-btn" type="button" data-mode="harmonics" role="tab" aria-selected="false">Harmonics</button>
+            <button class="math-mode-btn" type="button" data-mode="waves" role="tab" aria-selected="false">Waves</button>
+            <button class="math-mode-btn" type="button" data-mode="life" role="tab" aria-selected="false">Life</button>
+          </div>
+          <span class="math-dock-sep" aria-hidden="true"></span>
+          <button class="math-icon-btn" id="btn-math-pause" type="button" title="Pause / resume (Space)" aria-label="Pause or resume simulation">
+            <svg class="icon-pause" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M8 5v14M16 5v14"/>
+            </svg>
+            <svg class="icon-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 5.5v13l11-6.5-11-6.5Z"/>
+            </svg>
+          </button>
+          <button class="math-icon-btn" id="btn-math-reset" type="button" title="Reset (R)" aria-label="Reset simulation">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <path d="M21 3v6h-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="index-view" id="index-view" aria-label="Life index" hidden>
       <div class="index-inner">
         <header class="hero">
           <div class="hero-meta">

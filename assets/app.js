@@ -1,10 +1,12 @@
 import { GROUPS, DOMAINS, DEFAULT_SPACES, SITE_CONFIG } from './spaces.js';
+import { createPlayground } from './playground.js';
 
 const STORAGE_THEME = 'ascendo:theme';
 const STORAGE_CUSTOM_SPACES = 'ascendo:custom-spaces';
 const FALLBACK_ACCENTS = ['#6b6e70', '#7c6a5a', '#635d8a', '#5a7870', '#8c6565'];
 
 const state = {
+  view: 'landing',
   activeFilter: 'all',
   activeSpaceId: null,
   activeRouteIndex: 0,
@@ -25,8 +27,15 @@ const els = {
   btnReload: document.getElementById('btn-reload'),
   btnFocus: document.getElementById('btn-focus'),
   btnExternal: document.getElementById('btn-external'),
+  btnDirectory: document.getElementById('btn-directory'),
   btnPalette: document.getElementById('btn-palette'),
   btnTheme: document.getElementById('btn-theme'),
+  landingView: document.getElementById('landing-view'),
+  mathCanvas: document.getElementById('math-canvas'),
+  mathReadout: document.getElementById('math-readout'),
+  mathModes: document.getElementById('math-modes'),
+  btnMathPause: document.getElementById('btn-math-pause'),
+  btnMathReset: document.getElementById('btn-math-reset'),
   indexView: document.getElementById('index-view'),
   workspaceView: document.getElementById('workspace-view'),
   workspaceLoader: document.getElementById('workspace-loader'),
@@ -234,27 +243,19 @@ function renderDateAndMeta() {
 function renderTopTabs() {
   els.spaceTabs.replaceChildren();
 
-  const indexTab = createEl('a', 'space-tab', 'Index');
-  indexTab.href = '#/';
-  if (!state.activeSpaceId && state.activeFilter === 'all') {
-    indexTab.classList.add('is-active');
-  }
-  indexTab.addEventListener('click', () => {
-    state.activeFilter = 'all';
-    renderDomainFilters();
-    renderDirectory();
-  });
-  els.spaceTabs.appendChild(indexTab);
-
   const spaces = getAllSpaces();
   const activeSpace = state.activeSpaceId ? getSpaceById(state.activeSpaceId) : null;
   const activeSpaceGroup = activeSpace ? getSpaceGroup(activeSpace) : null;
 
+  let groupRendered = 0;
   for (const group of GROUPS) {
     const groupSpaces = spaces.filter((s) => getSpaceGroup(s) === group.id);
     if (groupSpaces.length === 0) continue;
 
-    els.spaceTabs.appendChild(createEl('span', 'tab-divider'));
+    if (groupRendered > 0) {
+      els.spaceTabs.appendChild(createEl('span', 'tab-divider'));
+    }
+    groupRendered += 1;
 
     const sectionEl = createEl('div', 'tab-group');
     const labelBtn = createEl('button', 'tab-group-label', group.label);
@@ -262,7 +263,7 @@ function renderTopTabs() {
     labelBtn.title = `Show ${group.label} spaces`;
     const isGroupActive =
       activeSpaceGroup === group.id ||
-      (!state.activeSpaceId && state.activeFilter === `group:${group.id}`);
+      (state.view === 'index' && state.activeFilter === `group:${group.id}`);
     if (isGroupActive) labelBtn.classList.add('is-active');
 
     labelBtn.addEventListener('click', () => {
@@ -285,6 +286,8 @@ function renderTopTabs() {
 
     els.spaceTabs.appendChild(sectionEl);
   }
+
+  els.btnDirectory.classList.toggle('is-active', state.view === 'index');
 }
 
 function setFilter(filterKey) {
@@ -552,9 +555,19 @@ function setFocusMode(enabled) {
    Router
    ========================================================================== */
 
-function navigateToIndex() {
+let playground = null;
+
+function navigateToLanding() {
   if (window.location.hash !== '#/' && window.location.hash !== '') {
     window.location.hash = '#/';
+  } else {
+    applyRouteFromHash();
+  }
+}
+
+function navigateToIndex() {
+  if (window.location.hash !== '#/index') {
+    window.location.hash = '#/index';
   } else {
     applyRouteFromHash();
   }
@@ -575,29 +588,49 @@ function navigateToSpace(spaceId, routeIndex) {
 
 function applyRouteFromHash() {
   const raw = window.location.hash || '#/';
-  const match = raw.match(/^#\/space\/([^/]+)(?:\/(\d+))?$/);
+  const spaceMatch = raw.match(/^#\/space\/([^/]+)(?:\/(\d+))?$/);
 
-  if (!match) {
+  if (raw === '#/index') {
+    state.view = 'index';
     state.activeSpaceId = null;
     state.activeRouteIndex = 0;
     setFocusMode(false);
-    els.body.classList.remove('is-workspace');
+    if (playground) playground.stop();
+    els.body.classList.remove('is-workspace', 'is-landing');
+    els.landingView.hidden = true;
     els.indexView.hidden = false;
     els.workspaceView.hidden = true;
     els.workspaceControls.hidden = true;
-    document.title = `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`;
+    document.title = `Index · ${SITE_CONFIG.name}`;
     renderTopTabs();
     return;
   }
 
-  const spaceId = decodeURIComponent(match[1]);
-  const space = getSpaceById(spaceId);
-  if (!space) {
-    navigateToIndex();
+  if (!spaceMatch) {
+    state.view = 'landing';
+    state.activeSpaceId = null;
+    state.activeRouteIndex = 0;
+    setFocusMode(false);
+    els.body.classList.remove('is-workspace');
+    els.body.classList.add('is-landing');
+    els.landingView.hidden = false;
+    els.indexView.hidden = true;
+    els.workspaceView.hidden = true;
+    els.workspaceControls.hidden = true;
+    document.title = SITE_CONFIG.name;
+    renderTopTabs();
+    if (playground) playground.start();
     return;
   }
 
-  const explicitRoute = match[2] !== undefined ? Number(match[2]) : null;
+  const spaceId = decodeURIComponent(spaceMatch[1]);
+  const space = getSpaceById(spaceId);
+  if (!space) {
+    navigateToLanding();
+    return;
+  }
+
+  const explicitRoute = spaceMatch[2] !== undefined ? Number(spaceMatch[2]) : null;
   const existingFrame = state.frames.get(space.id);
 
   let routeIndex = 0;
@@ -612,10 +645,14 @@ function applyRouteFromHash() {
     targetUrl = existingFrame.currentUrl;
   }
 
+  state.view = 'workspace';
   state.activeSpaceId = space.id;
   state.activeRouteIndex = routeIndex;
 
+  if (playground) playground.stop();
+  els.body.classList.remove('is-landing');
   els.body.classList.add('is-workspace');
+  els.landingView.hidden = true;
   els.indexView.hidden = true;
   els.workspaceView.hidden = false;
 
@@ -665,11 +702,24 @@ function buildPaletteItems(query) {
   items.push(
     {
       type: 'action',
-      title: 'Go to Index',
-      sub: 'Overview of all spaces',
+      title: 'Home · Math Canvas',
+      sub: 'Interactive orbits, harmonics, waves & life',
       kbd: '0',
-      search: 'index home overview all spaces',
-      run: () => navigateToIndex(),
+      search: 'home landing math canvas orbits harmonics waves life',
+      run: () => navigateToLanding(),
+    },
+    {
+      type: 'action',
+      title: 'All Spaces · Index',
+      sub: 'Directory of School & Personal spaces',
+      kbd: 'I',
+      search: 'index directory overview all spaces manage',
+      run: () => {
+        state.activeFilter = 'all';
+        renderDomainFilters();
+        renderDirectory();
+        navigateToIndex();
+      },
     },
     {
       type: 'action',
@@ -969,10 +1019,28 @@ function handleGlobalKeydown(e) {
     openPalette();
   } else if (e.key === '0') {
     e.preventDefault();
+    navigateToLanding();
+  } else if (e.key.toLowerCase() === 'i') {
+    e.preventDefault();
+    state.activeFilter = 'all';
+    renderDomainFilters();
+    renderDirectory();
     navigateToIndex();
   } else if (e.key.toLowerCase() === 'f' && state.activeSpaceId) {
     e.preventDefault();
     setFocusMode(!state.focusMode);
+  } else if (state.view === 'landing' && e.key === ' ' && playground) {
+    e.preventDefault();
+    playground.togglePause();
+  } else if (state.view === 'landing' && e.key.toLowerCase() === 'r' && playground) {
+    e.preventDefault();
+    playground.resetCurrent();
+  } else if (state.view === 'landing' && e.key === '[' && playground) {
+    e.preventDefault();
+    playground.cycleMode(-1);
+  } else if (state.view === 'landing' && e.key === ']' && playground) {
+    e.preventDefault();
+    playground.cycleMode(1);
   } else if (/^[1-9]$/.test(e.key)) {
     const spaces = getAllSpaces();
     const target = spaces[Number(e.key) - 1];
@@ -990,7 +1058,39 @@ function renderAll() {
   renderDirectory();
 }
 
+function syncMathModeButtons(activeMode) {
+  const buttons = els.mathModes.querySelectorAll('.math-mode-btn');
+  buttons.forEach((btn) => {
+    const active = btn.dataset.mode === activeMode;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+}
+
 function init() {
+  playground = createPlayground({
+    canvas: els.mathCanvas,
+    readoutEl: els.mathReadout,
+    onModeChange: syncMathModeButtons,
+    onPauseChange: (isPaused) => {
+      els.btnMathPause.classList.toggle('is-paused', isPaused);
+    },
+  });
+
+  els.mathModes.addEventListener('click', (e) => {
+    const btn = e.target.closest('.math-mode-btn');
+    if (!btn || !btn.dataset.mode) return;
+    playground.setMode(btn.dataset.mode);
+  });
+  els.btnMathPause.addEventListener('click', () => playground.togglePause());
+  els.btnMathReset.addEventListener('click', () => playground.resetCurrent());
+
+  els.btnDirectory.addEventListener('click', () => {
+    state.activeFilter = 'all';
+    renderDomainFilters();
+    renderDirectory();
+  });
+
   els.btnTheme.addEventListener('click', toggleTheme);
   els.btnPalette.addEventListener('click', openPalette);
   els.btnAddSpace.addEventListener('click', openAddModal);
