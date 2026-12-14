@@ -82,12 +82,13 @@ function saveBestScore(score) {
   } catch (_) {}
 }
 
-export function createSpaceGame({ canvas, scoreEl, hintEl }) {
+export function createSpaceGame({ canvas, scoreEl, hintEl, onPauseChange }) {
   const ctx = canvas.getContext('2d');
   let width = 0;
   let height = 0;
   let dpr = 1;
   let running = false;
+  let paused = false;
   let rafId = null;
   let lastTime = 0;
   let elapsed = 0;
@@ -1018,7 +1019,7 @@ export function createSpaceGame({ canvas, scoreEl, hintEl }) {
     if (!running) return;
     const dt = lastTime ? Math.min(0.04, (now - lastTime) / 1000) : 0.016;
     lastTime = now;
-    update(dt);
+    if (!paused) update(dt);
     draw();
     rafId = requestAnimationFrame(tick);
   }
@@ -1091,6 +1092,29 @@ export function createSpaceGame({ canvas, scoreEl, hintEl }) {
     pointer.down = false;
   }
 
+  function reset() {
+    score = 0;
+    combo = 1;
+    comboTimer = 0;
+    shake = 0;
+    warpBoost = 0;
+    ship.x = 0;
+    ship.y = 0;
+    ship.vx = 45;
+    ship.vy = -14;
+    ship.angle = -0.3;
+    ship.shieldTimer = 0;
+    ship.trail = [];
+    cam.x = 0;
+    cam.y = 0;
+    initWorld();
+  }
+
+  function togglePause() {
+    paused = !paused;
+    if (onPauseChange) onPauseChange(paused);
+  }
+
   function start() {
     if (running) return;
     resize();
@@ -1121,5 +1145,5 @@ export function createSpaceGame({ canvas, scoreEl, hintEl }) {
     if (running) resize();
   });
 
-  return { start, stop };
+  return { start, stop, reset, togglePause, isPaused: () => paused };
 }

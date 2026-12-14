@@ -1,13 +1,26 @@
 import { GROUPS, DOMAINS, DEFAULT_SPACES, SITE_CONFIG } from './spaces.js';
 import { createSpaceGame } from './space-game.js';
+import { createPlayground } from './playground.js';
 import { applyThemeToFrame } from './theme-bridge.js';
 
 const STORAGE_THEME = 'ascendo:theme';
 const STORAGE_CUSTOM_SPACES = 'ascendo:custom-spaces';
+const STORAGE_LANDING_MODE = 'ascendo:landing-mode';
+const LANDING_MODES = ['space', 'orbits', 'harmonics', 'waves', 'life'];
 const FALLBACK_ACCENTS = ['#6b6e70', '#7c6a5a', '#635d8a', '#5a7870', '#8c6565'];
+
+function loadLandingMode() {
+  try {
+    const saved = localStorage.getItem(STORAGE_LANDING_MODE);
+    return LANDING_MODES.includes(saved) ? saved : 'space';
+  } catch (_) {
+    return 'space';
+  }
+}
 
 const state = {
   view: 'landing',
+  landingMode: loadLandingMode(),
   activeFilter: 'all',
   activeSpaceId: null,
   activeRouteIndex: 0,
@@ -33,8 +46,13 @@ const els = {
   btnTheme: document.getElementById('btn-theme'),
   landingView: document.getElementById('landing-view'),
   spaceCanvas: document.getElementById('space-canvas'),
+  mathCanvas: document.getElementById('math-canvas'),
   spaceScore: document.getElementById('space-score'),
   spaceHint: document.getElementById('space-hint'),
+  mathReadout: document.getElementById('math-readout'),
+  landingModes: document.getElementById('landing-modes'),
+  btnLandingPause: document.getElementById('btn-landing-pause'),
+  btnLandingReset: document.getElementById('btn-landing-reset'),
   indexView: document.getElementById('index-view'),
   workspaceView: document.getElementById('workspace-view'),
   workspaceLoader: document.getElementById('workspace-loader'),
@@ -591,6 +609,79 @@ function setFocusMode(enabled) {
    ========================================================================== */
 
 let spaceGame = null;
+let playground = null;
+
+function stopLandingEngines() {
+  if (spaceGame) spaceGame.stop();
+  if (playground) playground.stop();
+}
+
+function syncLandingUi() {
+  const isSpace = state.landingMode === 'space';
+  els.spaceCanvas.hidden = !isSpace;
+  els.mathCanvas.hidden = isSpace;
+  els.spaceScore.hidden = !isSpace;
+  els.spaceHint.hidden = !isSpace;
+  els.mathReadout.hidden = isSpace;
+
+  const buttons = els.landingModes.querySelectorAll('.landing-mode-btn');
+  buttons.forEach((btn) => {
+    const active = btn.dataset.mode === state.landingMode;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  const isPaused = isSpace
+    ? Boolean(spaceGame && spaceGame.isPaused())
+    : Boolean(playground && playground.isPaused());
+  els.btnLandingPause.classList.toggle('is-paused', isPaused);
+}
+
+function startActiveLandingEngine() {
+  stopLandingEngines();
+  syncLandingUi();
+  if (state.landingMode === 'space') {
+    if (spaceGame) spaceGame.start();
+  } else if (playground) {
+    playground.setMode(state.landingMode);
+    playground.start();
+  }
+}
+
+function setLandingMode(mode) {
+  if (!LANDING_MODES.includes(mode)) return;
+  state.landingMode = mode;
+  try {
+    localStorage.setItem(STORAGE_LANDING_MODE, mode);
+  } catch (_) {}
+  if (state.view === 'landing') {
+    startActiveLandingEngine();
+  } else {
+    syncLandingUi();
+  }
+}
+
+function cycleLandingMode(delta) {
+  const idx = LANDING_MODES.indexOf(state.landingMode);
+  const next = LANDING_MODES[(idx + delta + LANDING_MODES.length) % LANDING_MODES.length];
+  setLandingMode(next);
+}
+
+function toggleLandingPause() {
+  if (state.landingMode === 'space') {
+    if (spaceGame) spaceGame.togglePause();
+  } else if (playground) {
+    playground.togglePause();
+  }
+}
+
+function resetLandingCurrent() {
+  if (state.landingMode === 'space') {
+    if (spaceGame) spaceGame.reset();
+  } else if (playground) {
+    playground.resetCurrent();
+  }
+}
 
 function navigateToLanding() {
   if (window.location.hash !== '#/' && window.location.hash !== '') {
@@ -630,7 +721,7 @@ function applyRouteFromHash() {
     state.activeSpaceId = null;
     state.activeRouteIndex = 0;
     setFocusMode(false);
-    if (spaceGame) spaceGame.stop();
+    stopLandingEngines();
     els.body.classList.remove('is-workspace', 'is-landing');
     els.landingView.hidden = true;
     els.indexView.hidden = false;
@@ -654,7 +745,7 @@ function applyRouteFromHash() {
     els.workspaceControls.hidden = true;
     document.title = SITE_CONFIG.name;
     renderTopTabs();
-    if (spaceGame) spaceGame.start();
+    startActiveLandingEngine();
     return;
   }
 
@@ -684,7 +775,7 @@ function applyRouteFromHash() {
   state.activeSpaceId = space.id;
   state.activeRouteIndex = routeIndex;
 
-  if (spaceGame) spaceGame.stop();
+  stopLandingEngines();
   els.body.classList.remove('is-landing');
   els.body.classList.add('is-workspace');
   els.landingView.hidden = true;
@@ -737,10 +828,10 @@ function buildPaletteItems(query) {
   items.push(
     {
       type: 'action',
-      title: 'Home · Deep Space',
-      sub: 'Interactive zero-G flight & asteroid field',
+      title: 'Home · Space & Math',
+      sub: 'Space drift, orbits, harmonics, waves & life',
       kbd: '0',
-      search: 'home landing space game drift flight asteroids planets',
+      search: 'home landing space game drift orbits harmonics waves life',
       run: () => navigateToLanding(),
     },
     {
@@ -1065,6 +1156,21 @@ function handleGlobalKeydown(e) {
   } else if (e.key.toLowerCase() === 'f' && state.activeSpaceId) {
     e.preventDefault();
     setFocusMode(!state.focusMode);
+  } else if (state.view === 'landing' && e.key.toLowerCase() === 'r') {
+    e.preventDefault();
+    resetLandingCurrent();
+  } else if (state.view === 'landing' && e.key.toLowerCase() === 'p') {
+    e.preventDefault();
+    toggleLandingPause();
+  } else if (state.view === 'landing' && state.landingMode !== 'space' && e.key === ' ') {
+    e.preventDefault();
+    toggleLandingPause();
+  } else if (state.view === 'landing' && e.key === '[') {
+    e.preventDefault();
+    cycleLandingMode(-1);
+  } else if (state.view === 'landing' && e.key === ']') {
+    e.preventDefault();
+    cycleLandingMode(1);
   } else if (/^[1-9]$/.test(e.key)) {
     const spaces = getAllSpaces();
     const target = spaces[Number(e.key) - 1];
@@ -1087,7 +1193,31 @@ function init() {
     canvas: els.spaceCanvas,
     scoreEl: els.spaceScore,
     hintEl: els.spaceHint,
+    onPauseChange: (isPaused) => {
+      if (state.landingMode === 'space') {
+        els.btnLandingPause.classList.toggle('is-paused', isPaused);
+      }
+    },
   });
+
+  playground = createPlayground({
+    canvas: els.mathCanvas,
+    readoutEl: els.mathReadout,
+    onModeChange: () => syncLandingUi(),
+    onPauseChange: (isPaused) => {
+      if (state.landingMode !== 'space') {
+        els.btnLandingPause.classList.toggle('is-paused', isPaused);
+      }
+    },
+  });
+
+  els.landingModes.addEventListener('click', (e) => {
+    const btn = e.target.closest('.landing-mode-btn');
+    if (!btn || !btn.dataset.mode) return;
+    setLandingMode(btn.dataset.mode);
+  });
+  els.btnLandingPause.addEventListener('click', toggleLandingPause);
+  els.btnLandingReset.addEventListener('click', resetLandingCurrent);
 
   els.btnDirectory.addEventListener('click', () => {
     state.activeFilter = 'all';

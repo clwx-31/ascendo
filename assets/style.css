@@ -381,7 +381,7 @@ kbd {
 }
 
 /* ==========================================================================
-   Landing View (Full-Bleed Interactive Space Environment)
+   Landing View (Full-Bleed Interactive Space & Math Environment)
    ========================================================================== */
 
 .landing-view {
@@ -394,7 +394,7 @@ kbd {
   overflow: hidden;
 }
 
-.space-canvas {
+.landing-canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -405,7 +405,7 @@ kbd {
 .space-score,
 .space-hint {
   position: absolute;
-  bottom: 18px;
+  bottom: 24px;
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.05em;
@@ -429,9 +429,119 @@ kbd {
   opacity: 0;
 }
 
-@media (max-width: 640px) {
+.landing-hud {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  max-width: calc(100vw - 24px);
+}
+
+.landing-readout {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--ink-faint);
+  user-select: none;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.landing-dock {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.25);
+}
+
+.landing-modes {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.landing-mode-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  transition: color 140ms var(--ease), background-color 140ms var(--ease);
+}
+
+.landing-mode-btn:hover {
+  color: var(--ink);
+}
+
+.landing-mode-btn.is-active {
+  color: var(--bg);
+  background: var(--ink);
+}
+
+.landing-dock-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--border);
+  margin: 0 2px;
+}
+
+.landing-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  transition: color 140ms var(--ease), background-color 140ms var(--ease);
+}
+
+.landing-icon-btn:hover {
+  color: var(--ink);
+  background: var(--surface-hover);
+}
+
+.landing-icon-btn .icon-play {
+  display: none;
+}
+
+.landing-icon-btn.is-paused .icon-pause {
+  display: none;
+}
+
+.landing-icon-btn.is-paused .icon-play {
+  display: block;
+}
+
+@media (max-width: 960px) {
   .space-hint {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .space-score {
+    bottom: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .landing-mode-btn {
+    padding: 5px 9px;
+    font-size: 11.5px;
   }
 }
 
