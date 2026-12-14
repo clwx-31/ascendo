@@ -520,7 +520,7 @@
 
     .solution {
       margin-top: 12px;
-      padding: 12px 14px;
+      padding: 14px 16px;
       border-radius: 8px;
       background: var(--surface-2);
       border-left: 2px solid var(--accent);
@@ -528,8 +528,44 @@
       color: var(--ink-muted);
     }
     .solution strong { color: var(--ink); }
-    .solution p { margin: 0 0 8px; }
-    .solution p:last-child { margin-bottom: 0; }
+    .sol-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sol-step {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+    }
+    .sol-step-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .sol-step-body {
+      min-width: 0;
+    }
+    .sol-step-body .katex-display {
+      margin: 0.45em 0 0.2em;
+      text-align: left;
+    }
+    .sol-note {
+      margin: 10px 0 0;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    @media (max-width: 560px) {
+      .sol-step { grid-template-columns: 1fr; gap: 2px; }
+    }
 
     /* Cheat Sheet Table */
     .cheat-grid {
@@ -968,10 +1004,12 @@
         choices: [raw`$k = 1$`, raw`$k = 2$`, raw`$k = 3$`, raw`$k = 9$`],
         answer: 2,
         solution: [
-          raw`For continuity at $x = 2$, set the left-hand limit equal to the right-hand limit:`,
-          raw`$$\lim_{x \to 2^-} f(x) = f(2) = k(2)^2 - 3 = 4k - 3, \qquad \lim_{x \to 2^+} f(x) = 3(2) + k = 6 + k$$`,
-          raw`Solve: $4k - 3 = 6 + k \implies 3k = 9 \implies$ <strong>$k = 3$</strong>. (Both sides equal $9$.)`
-        ]
+          raw`State the continuity requirement at $x = 2$: the left-hand limit, right-hand limit, and function value must all match: $$\lim_{x \to 2^-} f(x) = \lim_{x \to 2^+} f(x) = f(2)$$`,
+          raw`Evaluate the left piece ($x \le 2$) and function value at $x = 2$: $$\lim_{x \to 2^-} f(x) = f(2) = k(2)^2 - 3 = 4k - 3$$`,
+          raw`Evaluate the right-hand limit using the $x > 2$ branch: $$\lim_{x \to 2^+} f(x) = 3(2) + k = 6 + k$$`,
+          raw`Set the two sides equal and solve for $k$: $$4k - 3 = 6 + k \implies 3k = 9 \implies \mathbf{k = 3}$$`
+        ],
+        note: raw`<strong>Quick check:</strong> Plug $k = 3$ back into both branches at $x = 2$: $3(2)^2 - 3 = 9$ and $3(2) + 3 = 9$. Both meet cleanly at $(2, 9)$.`
       },
       {
         id: 'q2',
@@ -982,9 +1020,12 @@
         choices: [raw`$\dfrac{3}{2}$`, raw`$-\dfrac{3}{2}$`, raw`$\dfrac{9}{2}$`, 'Does not exist'],
         answer: 1,
         solution: [
-          raw`As $x \to -\infty$, $x < 0$, so $\sqrt{x^2} = |x| = \mathbf{-x}$.`,
-          raw`$$\lim_{x \to -\infty} \frac{\sqrt{9x^2 + 5}}{2x - 1} = \lim_{x \to -\infty} \frac{-x\sqrt{9 + \frac{5}{x^2}}}{x\left(2 - \frac{1}{x}\right)} = \mathbf{-\frac{3}{2}}$$`
-        ]
+          raw`Watch the sign of $x$: because $x \to -\infty$, $x$ is <strong>negative</strong>, which means $$\sqrt{x^2} = |x| = -x$$`,
+          raw`Factor $x^2$ out of the radical in the numerator: $$\sqrt{9x^2 + 5} = \sqrt{x^2\!\left(9 + \frac{5}{x^2}\right)} = |x|\sqrt{9 + \frac{5}{x^2}} = -x\sqrt{9 + \frac{5}{x^2}}$$`,
+          raw`Factor $x$ out of the denominator: $$2x - 1 = x\!\left(2 - \frac{1}{x}\right)$$`,
+          raw`Cancel $x$ and let $x \to -\infty$ (so $\frac{5}{x^2} \to 0$ and $\frac{1}{x} \to 0$): $$\lim_{x \to -\infty}\frac{-x\sqrt{9 + \frac{5}{x^2}}}{x\!\left(2 - \frac{1}{x}\right)} = \frac{-\sqrt{9 + 0}}{2 - 0} = \mathbf{-\frac{3}{2}}$$`
+        ],
+        note: raw`<strong>Trap check:</strong> Choice A ($\frac{3}{2}$) is the limit as $x \to +\infty$. Whenever you see $\sqrt{x^2}$ with $x \to -\infty$, immediately write $-x$.`
       },
       {
         id: 'q3',
@@ -995,9 +1036,12 @@
         choices: [raw`$0$`, raw`$\dfrac{3}{5}$`, raw`$\dfrac{5}{3}$`, raw`$1$`],
         answer: 2,
         solution: [
-          raw`Rewrite using $\displaystyle\lim_{u \to 0}\frac{\sin u}{u} = 1$:`,
-          raw`$$\lim_{x \to 0}\frac{\sin(5x)}{3x} = \frac{5}{3}\lim_{x \to 0}\frac{\sin(5x)}{5x} = \frac{5}{3}(1) = \mathbf{\frac{5}{3}}$$`
-        ]
+          raw`Direct substitution gives $\frac{\sin 0}{0} = \frac{0}{0}$ (indeterminate), so rewrite instead of plugging in.`,
+          raw`Use the fundamental limit $\displaystyle\lim_{u \to 0}\frac{\sin u}{u} = 1$. Here the inside angle is $u = 5x$, so we want $5x$ underneath $\sin(5x)$.`,
+          raw`Pull out the $\frac{1}{3}$ and multiply by $\frac{5}{5}$ so the denominator matches $5x$: $$\frac{\sin(5x)}{3x} = \frac{1}{3}\cdot 5\cdot\frac{\sin(5x)}{5x} = \frac{5}{3}\cdot\frac{\sin(5x)}{5x}$$`,
+          raw`As $x \to 0$, $u = 5x \to 0$, so the fraction goes to $1$: $$\lim_{x \to 0}\frac{\sin(5x)}{3x} = \frac{5}{3}(1) = \mathbf{\frac{5}{3}}$$`
+        ],
+        note: raw`<strong>Fast double-check (L'Hôpital):</strong> $\displaystyle\lim_{x \to 0}\frac{5\cos(5x)}{3} = \frac{5\cos 0}{3} = \frac{5}{3}$.`
       },
 
       // UNIT 2
@@ -1010,9 +1054,12 @@
         choices: [raw`$\dfrac{1}{2}$`, raw`$\dfrac{\sqrt{3}}{2}$`, raw`$-\dfrac{1}{2}$`, raw`$0$`],
         answer: 0,
         solution: [
-          raw`Match $\displaystyle\lim_{h \to 0}\frac{f(a+h) - f(a)}{h}$ with $f(x) = \sin x$ and $a = \frac{\pi}{3}$ (since $\sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}$).`,
-          raw`Therefore the limit equals $f'\!\left(\frac{\pi}{3}\right) = \cos\!\left(\frac{\pi}{3}\right) = \mathbf{\frac{1}{2}}$.`
-        ]
+          raw`Do <strong>not</strong> expand $\sin\!\left(\frac{\pi}{3} + h\right)$. Match the expression directly to the limit definition of a derivative: $$f'(a) = \lim_{h \to 0}\frac{f(a + h) - f(a)}{h}$$`,
+          raw`Identify the function and point: $f(x) = \sin x$ and $a = \frac{\pi}{3}$. Verify the constant term: $f\!\left(\frac{\pi}{3}\right) = \sin\!\left(\frac{\pi}{3}\right) = \frac{\sqrt{3}}{2}$ ✓.`,
+          raw`Differentiate $f(x)$: $$f'(x) = \frac{d}{dx}(\sin x) = \cos x$$`,
+          raw`Evaluate at $x = \frac{\pi}{3}$: $$f'\!\left(\frac{\pi}{3}\right) = \cos\!\left(\frac{\pi}{3}\right) = \mathbf{\frac{1}{2}}$$`
+        ],
+        note: raw`<strong>Unit circle reminder:</strong> At $\frac{\pi}{3}$ ($60^\circ$), $(\cos, \sin) = \left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right)$.`
       },
       {
         id: 'q5',
@@ -1027,9 +1074,12 @@
         choices: [raw`$-\dfrac{1}{2}$`, raw`$-\dfrac{5}{8}$`, raw`$\dfrac{5}{8}$`, raw`$-\dfrac{1}{8}$`],
         answer: 1,
         solution: [
-          raw`Quotient Rule: $h'(2) = \dfrac{f'(2)g(2) - f(2)g'(2)}{\bigl[g(2)\bigr]^2}$.`,
-          raw`$$h'(2) = \frac{(-1)(4) - (3)(2)}{4^2} = \frac{-4 - 6}{16} = -\frac{10}{16} = \mathbf{-\frac{5}{8}}$$`
-        ]
+          raw`Write the Quotient Rule symbolically first (low d-high minus high d-low, over low squared): $$h'(x) = \frac{f'(x)g(x) - f(x)g'(x)}{\bigl[g(x)\bigr]^2}$$`,
+          raw`Read all four values from the $x = 2$ row: $f(2) = 3$, $f'(2) = -1$, $g(2) = 4$, and $g'(2) = 2$.`,
+          raw`Substitute carefully into the formula: $$h'(2) = \frac{(-1)(4) - (3)(2)}{4^2} = \frac{-4 - 6}{16} = \frac{-10}{16}$$`,
+          raw`Simplify by dividing numerator and denominator by $2$: $$h'(2) = \mathbf{-\frac{5}{8}}$$`
+        ],
+        note: raw`<strong>Trap check:</strong> Choice A ($-\frac{1}{2}$) comes from illegally taking $\frac{f'(2)}{g'(2)}$ instead of the Quotient Rule. Choice C ($\frac{5}{8}$) comes from flipping the subtraction order.`
       },
       {
         id: 'q6',
@@ -1040,10 +1090,12 @@
         choices: [raw`$y = -3x + 3$`, raw`$y = -3x - 3$`, raw`$y = 3x - 3$`, raw`$y = -3x + 2$`],
         answer: 0,
         solution: [
-          raw`Point: $f(1) = 1 - 3 + 2 = 0 \implies (1, 0)$.`,
-          raw`Slope: $f'(x) = 3x^2 - 6x \implies f'(1) = 3 - 6 = -3$.`,
-          raw`Point-slope form: $y - 0 = -3(x - 1) \implies$ <strong>$y = -3x + 3$</strong>.`
-        ]
+          raw`Every tangent line needs two pieces: a <strong>point</strong> $(a, f(a))$ and a <strong>slope</strong> $m = f'(a)$.`,
+          raw`Find the $y$-coordinate at $x = 1$: $$f(1) = 1^3 - 3(1)^2 + 2 = 1 - 3 + 2 = 0 \implies \text{point } (1, 0)$$`,
+          raw`Differentiate with the Power Rule and plug in $x = 1$ to get the slope: $$f'(x) = 3x^2 - 6x \implies m = f'(1) = 3(1)^2 - 6(1) = -3$$`,
+          raw`Plug $(1, 0)$ and $m = -3$ into point-slope form and distribute: $$y - 0 = -3(x - 1) \implies \mathbf{y = -3x + 3}$$`
+        ],
+        note: raw`<strong>FRQ tip:</strong> On free-response questions, leaving $y - 0 = -3(x - 1)$ unsimplified is 100% accepted and prevents distribution sign mistakes.`
       },
 
       // UNIT 3
@@ -1063,10 +1115,12 @@
         choices: [raw`$30$`, raw`$-20$`, raw`$-4$`, raw`$12$`],
         answer: 1,
         solution: [
-          raw`Chain Rule: $h'(3) = f'\bigl(g(3)\bigr)\cdot g'(3)$.`,
-          raw`From the table, $g(3) = 2$ and $g'(3) = 5$, so we need $f'(2) = -4$ (not $f'(3)$!).`,
-          raw`$$h'(3) = f'(2)\cdot 5 = (-4)(5) = \mathbf{-20}$$`
-        ]
+          raw`Write the Chain Rule (outside derivative at the untouched inside, times inside derivative): $$h'(x) = f'\bigl(g(x)\bigr)\cdot g'(x) \implies h'(3) = f'\bigl(g(3)\bigr)\cdot g'(3)$$`,
+          raw`Evaluate the inside values from the <strong>$x = 3$ row</strong>: $g(3) = 2$ and $g'(3) = 5$.`,
+          raw`Replace $g(3)$ with $2$: we now need $f'(2)$, which lives in the <strong>$x = 2$ row</strong>: $f'(2) = -4$.`,
+          raw`Multiply the two numbers together: $$h'(3) = f'(2)\cdot g'(3) = (-4)(5) = \mathbf{-20}$$`
+        ],
+        note: raw`<strong>Trap check:</strong> Choice A ($30$) is $f'(3)\cdot g'(3) = (6)(5)$ — the #1 Chain Rule error is forgetting to plug $g(3)$ into $f'$.`
       },
       {
         id: 'q8',
@@ -1077,10 +1131,12 @@
         choices: [raw`$-\dfrac{4}{5}$`, raw`$-\dfrac{3}{5}$`, raw`$\dfrac{4}{5}$`, raw`$-\dfrac{2}{3}$`],
         answer: 0,
         solution: [
-          raw`Differentiate w.r.t. $x$ (use Product Rule on $xy$): $2x + \left(y + x\frac{dy}{dx}\right) + 2y\frac{dy}{dx} = 0$.`,
-          raw`Plug in $(1, 2)$ immediately: $2(1) + 2 + 1\frac{dy}{dx} + 4\frac{dy}{dx} = 0$.`,
-          raw`$$4 + 5\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = \mathbf{-\frac{4}{5}}$$`
-        ]
+          raw`Differentiate every term with respect to $x$. Remember: $xy$ requires the <strong>Product Rule</strong>, every $y$-derivative gets a $\frac{dy}{dx}$, and $\frac{d}{dx}(7) = 0$: $$2x + \left(1\cdot y + x\frac{dy}{dx}\right) + 2y\frac{dy}{dx} = 0$$`,
+          raw`Plug in $(x, y) = (1, 2)$ <strong>before</strong> solving for $\frac{dy}{dx}$ (much faster and cleaner): $$2(1) + 2 + (1)\frac{dy}{dx} + 2(2)\frac{dy}{dx} = 0$$`,
+          raw`Combine the constants and the $\frac{dy}{dx}$ terms: $$4 + 5\frac{dy}{dx} = 0$$`,
+          raw`Isolate $\frac{dy}{dx}$: $$5\frac{dy}{dx} = -4 \implies \frac{dy}{dx} = \mathbf{-\frac{4}{5}}$$`
+        ],
+        note: raw`<strong>Quick check:</strong> Verify $(1, 2)$ actually lies on the curve: $1^2 + (1)(2) + 2^2 = 1 + 2 + 4 = 7$ ✓. If you prefer symbolic form first: $\frac{dy}{dx} = -\frac{2x + y}{x + 2y} = -\frac{2 + 2}{1 + 4} = -\frac{4}{5}$.`
       },
       {
         id: 'q9',
@@ -1091,10 +1147,12 @@
         choices: [raw`$\dfrac{1}{50}$`, raw`$\dfrac{1}{5}$`, raw`$5$`, raw`$\dfrac{1}{3}$`],
         answer: 1,
         solution: [
-          raw`Use $\bigl(f^{-1}\bigr)'(4) = \dfrac{1}{f'(a)}$, where $f(a) = 4$.`,
-          raw`Test small integers: $f(1) = 1^3 + 2(1) + 1 = 4 \implies a = 1$.`,
-          raw`$f'(x) = 3x^2 + 2 \implies f'(1) = 5 \implies \bigl(f^{-1}\bigr)'(4) = \mathbf{\dfrac{1}{5}}$. (Trap: plugging $4$ into $f'$ gives $\frac{1}{50}$!)`
-        ]
+          raw`Write the inverse derivative formula: $$\bigl(f^{-1}\bigr)'(b) = \frac{1}{f'(a)} \qquad \text{where } f(a) = b$$`,
+          raw`Here $b = 4$ is an <strong>output</strong> of $f$, so solve $f(a) = 4$: $$a^3 + 2a + 1 = 4 \implies a^3 + 2a = 3$$ Testing small integers gives $a = 1$ (since $1^3 + 2(1) = 3$). Because $f'(x) = 3x^2 + 2 > 0$ everywhere, $f$ is strictly increasing and $a = 1$ is unique.`,
+          raw`Differentiate $f(x)$ and evaluate at $a = 1$: $$f'(x) = 3x^2 + 2 \implies f'(1) = 3(1)^2 + 2 = 5$$`,
+          raw`Take the reciprocal: $$\bigl(f^{-1}\bigr)'(4) = \frac{1}{f'(1)} = \mathbf{\frac{1}{5}}$$`
+        ],
+        note: raw`<strong>Trap check:</strong> Choice A ($\frac{1}{50}$) comes from plugging $4$ directly into $\frac{1}{f'(4)} = \frac{1}{3(16)+2}$. Always invert the input first: $f(\text{what}) = 4$!`
       },
 
       // UNIT 4
@@ -1112,10 +1170,13 @@
         ],
         answer: 2,
         solution: [
-          raw`$v(t) = 3t^2 - 12t + 9 = 3(t - 1)(t - 3) \implies v(2.5) = 3(1.5)(-0.5) = -2.25 < 0$.`,
-          raw`$a(t) = 6t - 12 \implies a(2.5) = 15 - 12 = +3 > 0$.`,
-          raw`Because $v(2.5)$ and $a(2.5)$ have <strong>opposite signs</strong>, the particle is <strong>slowing down</strong>.`
-        ]
+          raw`Rule: a particle is <strong>speeding up</strong> when $v(t)$ and $a(t)$ have the <strong>same sign</strong>, and <strong>slowing down</strong> when they have <strong>opposite signs</strong>.`,
+          raw`Differentiate position to get velocity, then factor for easy mental math: $$v(t) = x'(t) = 3t^2 - 12t + 9 = 3(t^2 - 4t + 3) = 3(t - 1)(t - 3)$$`,
+          raw`Evaluate $v(2.5)$: $$v(2.5) = 3(2.5 - 1)(2.5 - 3) = 3(1.5)(-0.5) = -2.25 < 0$$ (The particle is moving left.)`,
+          raw`Differentiate velocity to get acceleration and evaluate at $t = 2.5$: $$a(t) = v'(t) = 6t - 12 \implies a(2.5) = 6(2.5) - 12 = 15 - 12 = +3 > 0$$`,
+          raw`Compare signs: $v(2.5) < 0$ and $a(2.5) > 0$ have <strong>opposite signs</strong> $\implies$ the particle is <strong>slowing down</strong>.`
+        ],
+        note: raw`<strong>AP Rubric sentence:</strong> "At $t = 2.5$, the particle is slowing down because $v(2.5) < 0$ and $a(2.5) > 0$ have opposite signs."`
       },
       {
         id: 'q11',
@@ -1126,10 +1187,12 @@
         choices: [raw`$-1.5\text{ ft/s}$`, raw`$-2.0\text{ ft/s}$`, raw`$-0.75\text{ ft/s}$`, raw`$-3.0\text{ ft/s}$`],
         answer: 0,
         solution: [
-          raw`Relate variables: $x^2 + y^2 = 10^2 = 100$. Differentiate w.r.t. $t$: $2x\frac{dx}{dt} + 2y\frac{dy}{dt} = 0 \implies x\frac{dx}{dt} + y\frac{dy}{dt} = 0$.`,
-          raw`When $x = 6$, $y = \sqrt{100 - 36} = 8\text{ ft}$.`,
-          raw`$$6(2) + 8\frac{dy}{dt} = 0 \implies \frac{dy}{dt} = -\frac{12}{8} = \mathbf{-1.5\text{ ft/s}}$$`
-        ]
+          raw`Separate constants from changing variables: the ladder length $10\text{ ft}$ is <strong>constant</strong>, while base $x(t)$ and height $y(t)$ change. Connect them with Pythagoras: $$x^2 + y^2 = 10^2 = 100$$`,
+          raw`Differentiate both sides with respect to time $t$ <strong>before</strong> plugging in $x = 6$: $$2x\frac{dx}{dt} + 2y\frac{dy}{dt} = 0 \implies x\frac{dx}{dt} + y\frac{dy}{dt} = 0$$`,
+          raw`Find the instantaneous height $y$ when $x = 6$: $$6^2 + y^2 = 100 \implies y^2 = 64 \implies y = 8\text{ ft}$$`,
+          raw`Substitute $x = 6$, $y = 8$, and $\frac{dx}{dt} = 2$, then solve for $\frac{dy}{dt}$: $$6(2) + 8\frac{dy}{dt} = 0 \implies 8\frac{dy}{dt} = -12 \implies \frac{dy}{dt} = -\frac{12}{8} = \mathbf{-1.5\text{ ft/s}}$$`
+        ],
+        note: raw`<strong>Sanity check:</strong> The answer is negative because $y$ is shrinking (the top slides down). Always include units ($\text{ft/s}$) on FRQs.`
       },
       {
         id: 'q12',
@@ -1140,10 +1203,12 @@
         choices: [raw`$0$`, raw`$1$`, raw`$2$`, raw`$4$`],
         answer: 2,
         solution: [
-          raw`Verify hypotheses: $\lim_{x \to 0}(e^{2x} - 1 - 2x) = 0$ and $\lim_{x \to 0} x^2 = 0$. Apply L'Hôpital:`,
-          raw`$$\lim_{x \to 0}\frac{2e^{2x} - 2}{2x}$$`,
-          raw`Still $0$ over $0$, so apply L'Hôpital a second time: $\displaystyle\lim_{x \to 0}\frac{4e^{2x}}{2} = \frac{4}{2} = \mathbf{2}$.`
-        ]
+          raw`Check numerator and denominator limits <strong>separately</strong> (never write $= \frac{0}{0}$ on an FRQ!): $$\lim_{x \to 0}(e^{2x} - 1 - 2x) = e^0 - 1 - 0 = 0 \quad\text{and}\quad \lim_{x \to 0} x^2 = 0$$ Because both approach $0$, L'Hôpital's Rule applies.`,
+          raw`Apply L'Hôpital the first time (differentiate top and bottom separately — remember Chain Rule on $e^{2x}$!): $$\lim_{x \to 0}\frac{\frac{d}{dx}(e^{2x} - 1 - 2x)}{\frac{d}{dx}(x^2)} = \lim_{x \to 0}\frac{2e^{2x} - 2}{2x}$$`,
+          raw`Check the new limit: $\lim_{x \to 0}(2e^{2x} - 2) = 2(1) - 2 = 0$ and $\lim_{x \to 0}(2x) = 0$. Still indeterminate, so apply L'Hôpital a <strong>second time</strong>!`,
+          raw`Differentiate top and bottom again, then substitute $x = 0$: $$\lim_{x \to 0}\frac{4e^{2x}}{2} = \frac{4e^0}{2} = \frac{4}{2} = \mathbf{2}$$`
+        ],
+        note: raw`<strong>Trap check:</strong> Choice B ($1$) happens if you forget the Chain Rule factor of $2$ when differentiating $e^{2x}$.`
       },
 
       // UNIT 5
@@ -1156,10 +1221,12 @@
         choices: [raw`$c = 1$`, raw`$c = \dfrac{2}{\sqrt{3}}$`, raw`$c = \sqrt{2}$`, raw`$c = \dfrac{4}{3}$`],
         answer: 1,
         solution: [
-          raw`$f$ is a polynomial, so continuous on $[0, 2]$ and differentiable on $(0, 2)$.`,
-          raw`Average rate of change: $\dfrac{f(2) - f(0)}{2 - 0} = \dfrac{(8 - 6) - 0}{2} = 1$.`,
-          raw`Set $f'(c) = 1$: $3c^2 - 3 = 1 \implies 3c^2 = 4 \implies c = \mathbf{\dfrac{2}{\sqrt{3}}} \approx 1.155 \in (0, 2)$.`
-        ]
+          raw`Confirm MVT hypotheses: $f(x) = x^3 - 3x$ is a polynomial, so it is <strong>continuous on $[0, 2]$</strong> and <strong>differentiable on $(0, 2)$</strong>.`,
+          raw`Compute the average rate of change (secant slope) on $[0, 2]$: $$f(2) = 2^3 - 3(2) = 8 - 6 = 2, \qquad f(0) = 0$$ $$\frac{f(2) - f(0)}{2 - 0} = \frac{2 - 0}{2} = 1$$`,
+          raw`Differentiate to get $f'(c)$ and set it equal to the average rate of change: $$f'(c) = 3c^2 - 3 = 1$$`,
+          raw`Solve for $c$ and select the root inside the open interval $(0, 2)$: $$3c^2 = 4 \implies c^2 = \frac{4}{3} \implies c = \pm\frac{2}{\sqrt{3}}$$ Reject $-\frac{2}{\sqrt{3}} \notin (0, 2)$, leaving $\mathbf{c = \frac{2}{\sqrt{3}}} \approx 1.155$.`
+        ],
+        note: raw`<strong>Remember:</strong> MVT says instantaneous slope ($f'(c)$) equals average slope ($\frac{f(b)-f(a)}{b-a}$). Always check that your final $c$ lies strictly inside $(a, b)$.`
       },
       {
         id: 'q14',
@@ -1176,9 +1243,12 @@
         ],
         answer: 1,
         solution: [
-          raw`<strong>Local min of $f$</strong> occurs where $f'$ crosses from <strong>negative to positive</strong> $\implies$ <strong>$x = 3$</strong>. (At $x = -1$, $f'$ goes $+$ to $-$, which is a local max.)`,
-          raw`<strong>Point of inflection of $f$</strong> occurs where $f'$ changes from decreasing to increasing (a valley or peak of $f'$) $\implies$ <strong>$x = 1$</strong>.`
-        ]
+          raw`Translate the graph first: the plotted height is <strong>$f'(x)$</strong> (slope of $f$), and the slope of the plotted curve is <strong>$f''(x)$</strong> (concavity of $f$).`,
+          raw`Find local extrema of $f$ where $f'(x)$ crosses the $x$-axis ($f'(x) = 0$):<br>• At $x = -1$, $f'$ goes from <strong>$+$ to $-$</strong> ($f$ goes inc. to dec.) $\implies$ local <strong>maximum</strong> of $f$.<br>• At $x = 3$, $f'$ goes from <strong>$-$ to $+$</strong> ($f$ goes dec. to inc.) $\implies$ local <strong>minimum</strong> of $f$.`,
+          raw`Find points of inflection of $f$ where $f''$ changes sign — which means where $f'$ switches between decreasing and increasing:<br>• For $x < 1$, $f'$ is decreasing ($f'' < 0$, $f$ is concave down).<br>• For $x > 1$, $f'$ is increasing ($f'' > 0$, $f$ is concave up).`,
+          raw`Therefore $f$ has a <strong>local minimum at $x = 3$</strong> and a <strong>point of inflection at $x = 1$</strong>.`
+        ],
+        note: raw`<strong>Trap check:</strong> Choice A is the #1 exam trap — answering $(1, -1)$ as a local minimum forgets that the graph is $f'$, not $f$!`
       },
       {
         id: 'q15',
@@ -1194,10 +1264,12 @@
         ],
         answer: 0,
         solution: [
-          raw`Critical points: $f'(x) = 3x^2 - 6x - 9 = 3(x - 3)(x + 1) = 0 \implies x = -1,\; 3$ (both inside $[-2, 4]$).`,
-          raw`Evaluate all 4 candidates in $f(x)$: $f(-2) = 3$, $f(-1) = \mathbf{10}$, $f(3) = \mathbf{-22}$, $f(4) = -15$.`,
-          raw`Absolute max value $= \mathbf{10}$ (at $x = -1$); absolute min value $= \mathbf{-22}$ (at $x = 3$).`
-        ]
+          raw`Because $f$ is continuous on the closed interval $[-2, 4]$, use the <strong>Candidates Test</strong>: check all interior critical points AND both endpoints.`,
+          raw`Differentiate and set $f'(x) = 0$ to find critical points: $$f'(x) = 3x^2 - 6x - 9 = 3(x^2 - 2x - 3) = 3(x - 3)(x + 1) = 0 \implies x = -1,\; 3$$ Both $-1$ and $3$ lie inside $[-2, 4]$.`,
+          raw`Plug all 4 candidates ($x = -2, -1, 3, 4$) into the <strong>original</strong> function $f(x)$: $$\begin{aligned} f(-2) &= (-2)^3 - 3(-2)^2 - 9(-2) + 5 = -8 - 12 + 18 + 5 = 3 \\ f(-1) &= (-1)^3 - 3(-1)^2 - 9(-1) + 5 = -1 - 3 + 9 + 5 = \mathbf{10} \\ f(3) &= 3^3 - 3(3)^2 - 9(3) + 5 = 27 - 27 - 27 + 5 = \mathbf{-22} \\ f(4) &= 4^3 - 3(4)^2 - 9(4) + 5 = 64 - 48 - 36 + 5 = -15 \end{aligned}$$`,
+          raw`Read the highest and lowest $y$-values: <strong>Absolute Max $= 10$</strong> (at $x = -1$) and <strong>Absolute Min $= -22$</strong> (at $x = 3$).`
+        ],
+        note: raw`<strong>Wording tip:</strong> "Maximum <em>value</em>" means the $y$-value ($10$), whereas "<em>where</em> the maximum occurs" means the $x$-value ($-1$).`
       },
       {
         id: 'q16',
@@ -1208,10 +1280,13 @@
         choices: [raw`$2500\text{ ft}^2$`, raw`$4000\text{ ft}^2$`, raw`$5000\text{ ft}^2$`, raw`$10000\text{ ft}^2$`],
         answer: 2,
         solution: [
-          raw`Substitute $y = 200 - 2x$ into $A = xy$: $A(x) = 200x - 2x^2$.`,
-          raw`Set $A'(x) = 200 - 4x = 0 \implies x = 50\text{ ft}$, so $y = 100\text{ ft}$. Since $A''(x) = -4 < 0$, this is a maximum.`,
-          raw`$$A_{\max} = 50 \times 100 = \mathbf{5000\text{ ft}^2}$$`
-        ]
+          raw`Identify the two equations: maximize the <strong>objective</strong> $A = xy$ subject to the <strong>constraint</strong> $2x + y = 200$ (two sides of length $x$, one side $y$ parallel to the river).`,
+          raw`Solve the constraint for $y$ and substitute into $A$ so it depends only on $x$: $$y = 200 - 2x \implies A(x) = x(200 - 2x) = 200x - 2x^2 \quad (0 < x < 100)$$`,
+          raw`Differentiate and set $A'(x) = 0$ to find the critical point: $$A'(x) = 200 - 4x = 0 \implies 4x = 200 \implies x = 50\text{ ft}$$`,
+          raw`Verify it is a maximum (required for full FRQ credit!): $A''(x) = -4 < 0$ everywhere, so $A(x)$ is strictly concave down $\implies x = 50$ yields the absolute maximum.`,
+          raw`Find $y$ and compute the <strong>area</strong> asked for: $$y = 200 - 2(50) = 100\text{ ft} \implies A_{\max} = 50 \times 100 = \mathbf{5000\text{ ft}^2}$$`
+        ],
+        note: raw`<strong>Pattern shortcut:</strong> For a 3-sided fence against a straight boundary, the optimal shape always spends half the fencing on the two $x$-sides ($100\text{ ft} \to x = 50$) and half on the long $y$-side ($100\text{ ft}$).`
       },
 
       // UNIT 6: BOSS TRAPS
@@ -1229,9 +1304,12 @@
         ],
         answer: 0,
         solution: [
-          raw`$$L(2.1) = f(2) + f'(2)(2.1 - 2) = 5 + 3(0.1) = \mathbf{5.3}$$`,
-          raw`Because $f''(x) < 0$, $f$ is <strong>concave down</strong>, so the tangent line lies <strong>above</strong> the curve $\implies$ <strong>overestimate</strong>.`
-        ]
+          raw`Build the tangent line (linearization) at $a = 2$: $$L(x) = f(2) + f'(2)(x - 2) = 5 + 3(x - 2)$$`,
+          raw`Substitute $x = 2.1$ to approximate $f(2.1)$: $$L(2.1) = 5 + 3(2.1 - 2) = 5 + 3(0.1) = 5 + 0.3 = \mathbf{5.3}$$`,
+          raw`Determine over- vs. underestimate using the second derivative: because $f''(x) < 0$ near $x = 2$, the graph of $f$ is <strong>concave down</strong> (curving downward like a frown).`,
+          raw`A tangent line to a concave-down curve always sits <strong>above</strong> the curve, so $L(2.1) > f(2.1)$ $\implies$ <strong>overestimate</strong>.`
+        ],
+        note: raw`<strong>Quick visual check:</strong> Sketch a $\cap$ arch and draw a tangent line touching its top — the line clearly floats above the curve (overestimate). For a $\cup$ bowl ($f'' > 0$), the tangent sits below (underestimate).`
       },
       {
         id: 'q18',
@@ -1247,10 +1325,11 @@
         ],
         answer: 1,
         solution: [
-          raw`$f''(x) = 0 \implies x = 0,\; 3$. Now test the <strong>sign</strong> of $f''(x) = x^2(x - 3)$:`,
-          raw`For $x < 0$: $(+)(-) = -$. For $0 < x < 3$: $(+)(-) = -$. For $x > 3$: $(+)(+) = +$.`,
-          raw`$f''$ does <strong>not</strong> change sign at $x = 0$ (even power $x^2 \ge 0$), so there is an inflection point at <strong>$x = 3$ only</strong>.`
-        ]
+          raw`Set $f''(x) = 0$ to find all <em>possible</em> inflection points: $$x^2(x - 3) = 0 \implies x = 0 \;\text{ and }\; x = 3$$`,
+          raw`Build a sign chart for $f''(x) = x^2(x - 3)$ by testing one value in each interval:<br>• On $(-\infty, 0)$, test $x = -1$: $f''(-1) = (-1)^2(-1 - 3) = (+1)(-4) = -4 < 0$ (concave down).<br>• On $(0, 3)$, test $x = 1$: $f''(1) = (1)^2(1 - 3) = (+1)(-2) = -2 < 0$ (still concave down!).<br>• On $(3, \infty)$, test $x = 4$: $f''(4) = (4)^2(4 - 3) = (+16)(+1) = +16 > 0$ (concave up).`,
+          raw`Check where $f''(x)$ actually <strong>changes sign</strong>:<br>• At $x = 0$: $-$ to $-$ (no sign change because the even power $x^2 \ge 0$ never flips sign) $\implies$ <strong>not</strong> an inflection point.<br>• At $x = 3$: $-$ to $+$ (sign changes!) $\implies$ <strong>inflection point at $x = 3$ only</strong>.`
+        ],
+        note: raw`<strong>Golden rule:</strong> $f''(c) = 0$ alone is NEVER enough! An inflection point only exists if $f''$ changes sign across $c$.`
       }
     ];
 
@@ -1421,7 +1500,12 @@
               </span>
             </div>
             <div class="solution" id="sol-${q.id}" ${answered ? '' : 'hidden'}>
-              ${q.solution.map((line) => `<p>${line}</p>`).join('')}
+              <ol class="sol-steps">
+                ${q.solution
+                  .map((line, sIdx) => `<li class="sol-step"><span class="sol-step-label">Step ${sIdx + 1}</span><div class="sol-step-body">${line}</div></li>`)
+                  .join('')}
+              </ol>
+              ${q.note ? `<p class="sol-note">${q.note}</p>` : ''}
             </div>
           `;
 
