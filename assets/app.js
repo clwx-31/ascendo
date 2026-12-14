@@ -189,7 +189,7 @@ function slugify(str) {
 
 function formatHostPath(rawUrl) {
   try {
-    const u = new URL(rawUrl);
+    const u = new URL(rawUrl, window.location.href);
     const cleanPath = u.pathname.replace(/\/$/, '');
     return `${u.host}${cleanPath}`;
   } catch (_) {
@@ -307,7 +307,7 @@ function renderTopTabs() {
       const tab = createEl('a', 'space-tab');
       tab.href = `#/space/${encodeURIComponent(space.id)}`;
       if (state.activeSpaceId === space.id) tab.classList.add('is-active');
-      tab.appendChild(createDot(domain.accent));
+      tab.appendChild(createDot(space.temporary ? 'var(--accent)' : domain.accent));
       tab.appendChild(createEl('span', '', space.shortName || space.name));
       sectionEl.appendChild(tab);
     }
@@ -508,7 +508,7 @@ function getCurrentTheme() {
 
 function getBasePath(rawUrl) {
   try {
-    const u = new URL(rawUrl);
+    const u = new URL(rawUrl, window.location.href);
     return `${u.origin}${u.pathname}`;
   } catch (_) {
     return rawUrl;

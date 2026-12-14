@@ -50,6 +50,20 @@ export const DOMAINS = [
 
 export const DEFAULT_SPACES = [
   {
+    id: 'calc-final',
+    domain: 'study',
+    group: 'school',
+    temporary: true,
+    name: 'AP Calc Final (2h)',
+    shortName: 'Calc Final',
+    description: 'Temporary 2-hour AP Calculus AB Semester 1 crash course: Units 1–5 + 18 highest-probability questions.',
+    url: 'calc-final.html',
+    routes: [
+      { label: 'Roadmap', url: 'calc-final.html#roadmap' },
+      { label: 'Cheat Sheet', url: 'calc-final.html#cheatsheet' },
+    ],
+  },
+  {
     id: 'study-os',
     domain: 'study',
     name: 'StudyOS',

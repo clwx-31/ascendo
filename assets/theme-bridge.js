@@ -468,6 +468,11 @@ export function applyThemeToFrame(iframe, spaceId, theme) {
   }
 
   const pathname = iframe.contentWindow?.location?.pathname || '';
+  if (spaceId === 'calc-final' || pathname.endsWith('/calc-final.html')) {
+    syncRootAttributes(doc, theme);
+    return true;
+  }
+
   const tokens = THEME_TOKENS[theme] || THEME_TOKENS.dark;
 
   ensureFonts(doc);

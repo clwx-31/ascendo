@@ -1,0 +1,1478 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AP Calc AB — 2-Hour Final Crash Course</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ascendo:theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme =
+          saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --surface-2: #efeee8;
+      --surface-hover: #eae8e1;
+      --ink: #141413;
+      --ink-muted: #686762;
+      --ink-faint: #96948d;
+      --border: #e5e4dc;
+      --border-strong: #d0cec5;
+      --accent: #8c6d43;
+      --accent-wash: rgba(140, 109, 67, 0.11);
+      --good: #3c6e47;
+      --good-wash: rgba(60, 110, 71, 0.12);
+      --bad: #a63d37;
+      --bad-wash: rgba(166, 61, 55, 0.11);
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 10px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0c0c0b;
+      --surface: #141413;
+      --surface-2: #1a1a18;
+      --surface-hover: #21211e;
+      --ink: #f1f0ec;
+      --ink-muted: #989790;
+      --ink-faint: #676660;
+      --border: #252522;
+      --border-strong: #383833;
+      --accent: #d6b88d;
+      --accent-wash: rgba(214, 184, 141, 0.13);
+      --good: #7ec28b;
+      --good-wash: rgba(126, 194, 139, 0.13);
+      --bad: #e07a74;
+      --bad-wash: rgba(224, 122, 116, 0.13);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--accent-wash); color: var(--ink); }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Sticky Study Strip */
+    .strip {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .strip-top {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .timer-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .temp-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--accent-wash);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+    .timer-readout {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      min-width: 74px;
+    }
+    .pill-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--ink-muted);
+      transition: all 140ms var(--ease);
+    }
+    .pill-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .pill-btn.is-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #141311;
+      font-weight: 600;
+    }
+    .pill-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .progress-bar {
+      width: 96px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 240ms var(--ease);
+    }
+    .strip-nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .strip-nav::-webkit-scrollbar { display: none; }
+    .jump-link {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      padding: 4px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: all 130ms var(--ease);
+    }
+    .jump-link:hover { color: var(--ink); background: var(--surface-2); }
+
+    /* Main Container */
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 96px;
+    }
+
+    /* Hero */
+    .hero {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4.4vw, 42px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.1em;
+    }
+    .hero-sub {
+      margin: 0 0 22px;
+      color: var(--ink-muted);
+      max-width: 64ch;
+      font-size: 14.5px;
+    }
+
+    /* 2-Hour Pacing Grid */
+    .pacing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+    }
+    .pace-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 11px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 140ms var(--ease), transform 140ms var(--ease);
+    }
+    .pace-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .pace-card.is-done { border-color: color-mix(in srgb, var(--good) 45%, var(--border)); }
+    .pace-time {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--accent);
+    }
+    .pace-title { font-size: 13px; font-weight: 600; }
+    .pace-desc { font-size: 11.5px; color: var(--ink-muted); }
+
+    /* Unit Sections */
+    .unit {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .unit-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .unit-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .unit h2 {
+      margin: 0;
+      font-size: clamp(21px, 3vw, 27px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .done-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--ink-muted);
+      transition: all 140ms var(--ease);
+    }
+    .done-check:hover { border-color: var(--border-strong); color: var(--ink); }
+    .done-check.is-checked {
+      background: var(--good-wash);
+      border-color: color-mix(in srgb, var(--good) 45%, transparent);
+      color: var(--good);
+    }
+
+    /* Teach Cards */
+    .teach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .teach-card {
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .teach-card h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .teach-card p, .teach-card li {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .teach-card ul { margin: 6px 0 0; padding-left: 18px; }
+    .teach-card li:last-child, .teach-card p:last-child { margin-bottom: 0; }
+    .teach-card strong { color: var(--ink); font-weight: 600; }
+
+    .formula {
+      display: block;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      padding: 8px 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      overflow-x: auto;
+    }
+    .math {
+      font-family: var(--mono);
+      font-size: 0.92em;
+      color: var(--ink);
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Callouts */
+    .callout-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .callout {
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .callout strong { color: var(--ink); }
+    .callout-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .callout.is-rubric { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+    .callout.is-rubric .callout-label { color: var(--accent); }
+    .callout.is-trap { border-color: color-mix(in srgb, var(--bad) 38%, var(--border)); }
+    .callout.is-trap .callout-label { color: var(--bad); }
+
+    /* High-Probability Questions */
+    .q-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0 12px;
+    }
+    .q-section-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .q-card {
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 140ms var(--ease);
+    }
+    .q-card.is-correct { border-color: color-mix(in srgb, var(--good) 50%, var(--border)); }
+    .q-card.is-wrong { border-color: color-mix(in srgb, var(--bad) 50%, var(--border)); }
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .q-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .q-odds {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-faint);
+    }
+    .q-prompt {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .q-table {
+      width: auto;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+    .q-table th, .q-table td {
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .q-table th { background: var(--surface-2); color: var(--ink-muted); font-weight: 500; }
+
+    .q-svg {
+      display: block;
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      margin: 10px 0 14px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-align: left;
+      font-size: 13.5px;
+      transition: all 130ms var(--ease);
+    }
+    .choice:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+    .choice-letter {
+      font-family: var(--mono);
+      font-size: 11px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--surface-2);
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .choice.is-picked-right {
+      background: var(--good-wash);
+      border-color: var(--good);
+      color: var(--ink);
+    }
+    .choice.is-picked-right .choice-letter { background: var(--good); color: #0c0c0b; font-weight: 700; }
+    .choice.is-picked-wrong {
+      background: var(--bad-wash);
+      border-color: var(--bad);
+    }
+    .choice.is-picked-wrong .choice-letter { background: var(--bad); color: #fff; font-weight: 700; }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sol-toggle {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .q-status {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+    .q-status.is-right { color: var(--good); }
+    .q-status.is-wrong { color: var(--bad); }
+
+    .solution {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border-left: 2px solid var(--accent);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .solution strong { color: var(--ink); }
+    .solution p { margin: 0 0 6px; }
+    .solution p:last-child { margin-bottom: 0; }
+
+    /* Cheat Sheet Table */
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+    }
+    .cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .cheat-table td {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cheat-table tr:last-child td { border-bottom: 0; }
+    .cheat-table td:first-child { font-family: var(--mono); color: var(--ink); }
+    .cheat-table td:last-child { font-family: var(--mono); color: var(--accent); text-align: right; }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="strip">
+    <div class="strip-top">
+      <div class="timer-group">
+        <span class="temp-badge">Temp · Final Prep</span>
+        <span class="timer-readout" id="timer-display">02:00:00</span>
+        <button class="pill-btn is-primary" id="btn-timer-toggle" type="button">Start 2h</button>
+        <button class="pill-btn" id="btn-timer-reset" type="button">Reset</button>
+      </div>
+      <div class="progress-meta">
+        <span id="score-summary">0 / 18 mastered</span>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <button class="pill-btn" id="btn-filter-missed" type="button">Missed only</button>
+      </div>
+    </div>
+    <nav class="strip-nav" aria-label="Jump to block">
+      <a class="jump-link" href="#roadmap">Roadmap</a>
+      <a class="jump-link" href="#u1">01 Limits</a>
+      <a class="jump-link" href="#u2">02 Core Rules</a>
+      <a class="jump-link" href="#u3">03 Chain &amp; Implicit</a>
+      <a class="jump-link" href="#u4">04 Motion &amp; Rates</a>
+      <a class="jump-link" href="#u5">05 MVT &amp; f' Graphs</a>
+      <a class="jump-link" href="#u6">06 Final Blitz</a>
+      <a class="jump-link" href="#cheatsheet">Cheat Sheet</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="roadmap">
+      <div class="eyebrow">AP Calculus AB · Semester 1 Final · Units 1–5</div>
+      <h1>Two hours. Everything that <em>actually</em> shows up.</h1>
+      <p class="hero-sub">
+        Skip the textbook fluff. Follow the 6 timed blocks below in order: read the plain-English rules (2–3 min), memorize the exact rubric sentence that earns full credit, then solve the 18 highest-probability final exam questions. In the last 15 minutes, click <strong>Missed only</strong> and re-drill what tripped you up.
+      </p>
+
+      <div class="pacing-grid">
+        <a class="pace-card" href="#u1" data-pace="u1">
+          <span class="pace-time">0:00 – 0:20</span>
+          <span class="pace-title">01 · Limits &amp; IVT</span>
+          <span class="pace-desc">Piecewise k, −∞ roots, trig</span>
+        </a>
+        <a class="pace-card" href="#u2" data-pace="u2">
+          <span class="pace-time">0:20 – 0:35</span>
+          <span class="pace-title">02 · Core Derivatives</span>
+          <span class="pace-desc">Limit def, tables, tangents</span>
+        </a>
+        <a class="pace-card" href="#u3" data-pace="u3">
+          <span class="pace-time">0:35 – 0:55</span>
+          <span class="pace-title">03 · Chain &amp; Implicit</span>
+          <span class="pace-desc">Table chain, dy/dx, inverses</span>
+        </a>
+        <a class="pace-card" href="#u4" data-pace="u4">
+          <span class="pace-time">0:55 – 1:15</span>
+          <span class="pace-title">04 · Apps &amp; L'Hôpital</span>
+          <span class="pace-desc">Speed, ladders, 0/0 limits</span>
+        </a>
+        <a class="pace-card" href="#u5" data-pace="u5">
+          <span class="pace-time">1:15 – 1:40</span>
+          <span class="pace-title">05 · MVT &amp; f' Graphs</span>
+          <span class="pace-desc">Sign charts, extrema, opt</span>
+        </a>
+        <a class="pace-card" href="#u6" data-pace="u6">
+          <span class="pace-time">1:40 – 2:00</span>
+          <span class="pace-title">06 · Blitz &amp; Sheet</span>
+          <span class="pace-desc">Traps, review missed Qs</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- BLOCK 1: LIMITS & CONTINUITY -->
+    <!-- ================================================================== -->
+    <section class="unit" id="u1">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Block 01 · 0:00–0:20 (20 min) · Unit 1</div>
+          <h2>Limits, Continuity &amp; IVT</h2>
+        </div>
+        <button class="done-check" type="button" data-block="u1"><span>○</span> Mark block done</button>
+      </div>
+
+      <div class="teach-grid">
+        <div class="teach-card">
+          <h3>How to evaluate ANY limit fast</h3>
+          <ul>
+            <li><strong>Step 1: Plug in directly.</strong> If you get a real number, you're done.</li>
+            <li><strong>Step 2: Got 0/0?</strong> Factor &amp; cancel, multiply by conjugate (radicals), or use L'Hôpital (Block 4).</li>
+            <li><strong>Step 3: Got # / 0?</strong> Vertical asymptote → check left/right signs for <span class="math">+∞</span> or <span class="math">−∞</span>.</li>
+            <li><strong>Step 4: x → ±∞?</strong> Keep only the biggest power on top &amp; bottom.</li>
+          </ul>
+          <code class="formula">lim(x→0) sin(kx)/x = k    |    lim(x→0) (1−cos x)/x = 0</code>
+        </div>
+
+        <div class="teach-card">
+          <h3>Continuity &amp; IVT (Guaranteed FRQ)</h3>
+          <p><strong>Continuous at x = c</strong> requires ALL THREE:</p>
+          <ul>
+            <li>1. <span class="math">f(c)</span> is defined</li>
+            <li>2. <span class="math">lim(x→c⁻) f(x) = lim(x→c⁺) f(x)</span></li>
+            <li>3. That limit equals <span class="math">f(c)</span></li>
+          </ul>
+          <p style="margin-top:8px"><strong>IVT:</strong> If <span class="math">f</span> is <em>continuous</em> on <span class="math">[a, b]</span> and <span class="math">k</span> is between <span class="math">f(a)</span> and <span class="math">f(b)</span>, then <span class="math">f(c) = k</span> for some <span class="math">c ∈ (a, b)</span>.</p>
+        </div>
+      </div>
+
+      <div class="callout-row">
+        <div class="callout is-rubric">
+          <span class="callout-label">Exact AP Rubric Phrase</span>
+          "Because <strong>f is continuous on [a, b]</strong> and f(a) &lt; k &lt; f(b), by the Intermediate Value Theorem there exists c in (a, b) such that f(c) = k."
+        </div>
+        <div class="callout is-trap">
+          <span class="callout-label">#1 Trap to Avoid</span>
+          When <span class="math">x → −∞</span>, <strong>√(x²) = |x| = −x</strong> (NOT +x!). That flips the sign of horizontal asymptotes with square roots.
+        </div>
+      </div>
+
+      <div class="q-section-head">
+        <span class="q-section-title">Highest-Probability Questions · Unit 1</span>
+      </div>
+      <div class="q-list" data-unit="u1"></div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- BLOCK 2: CORE DERIVATIVES -->
+    <!-- ================================================================== -->
+    <section class="unit" id="u2">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Block 02 · 0:20–0:35 (15 min) · Unit 2</div>
+          <h2>Definition of Derivative &amp; Core Rules</h2>
+        </div>
+        <button class="done-check" type="button" data-block="u2"><span>○</span> Mark block done</button>
+      </div>
+
+      <div class="teach-grid">
+        <div class="teach-card">
+          <h3>Spot the hidden derivative</h3>
+          <p>When a limit looks ugly, check if it's just <span class="math">f'(a)</span> in disguise — never expand it!</p>
+          <code class="formula">f'(a) = lim(h→0) [f(a+h) − f(a)] / h
+f'(a) = lim(x→a) [f(x) − f(a)] / (x − a)</code>
+          <p><strong>Differentiable ⇒ Continuous</strong>, always. Continuous does NOT guarantee differentiable (corners <span class="math">|x|</span>, cusps <span class="math">x^(2/3)</span>, vertical tangents <span class="math">x^(1/3)</span>).</p>
+        </div>
+
+        <div class="teach-card">
+          <h3>Product, Quotient &amp; Tangent Line</h3>
+          <code class="formula">(fg)' = f'g + fg'
+(f/g)' = (f'g − fg') / g²
+Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
+          <p><strong>Horizontal tangent</strong> means <span class="math">f'(x) = 0</span>. <strong>Normal line</strong> uses slope <span class="math">−1 / f'(a)</span>.</p>
+        </div>
+      </div>
+
+      <div class="callout-row">
+        <div class="callout is-rubric">
+          <span class="callout-label">Fast Exam Win</span>
+          On AP finals, you do <strong>NOT</strong> need to simplify tangent lines into <span class="math">y = mx + b</span> on FRQs — point-slope <span class="math">y − y₁ = m(x − x₁)</span> gets full credit and avoids algebra errors!
+        </div>
+        <div class="callout is-trap">
+          <span class="callout-label">#1 Trap to Avoid</span>
+          In the Quotient Rule, order matters! Always <strong>low d-high MINUS high d-low</strong> over low squared — and remember derivatives of <strong>co-</strong>trig functions (<span class="math">cos, cot, csc</span>) are all <strong>negative</strong>.
+        </div>
+      </div>
+
+      <div class="q-section-head">
+        <span class="q-section-title">Highest-Probability Questions · Unit 2</span>
+      </div>
+      <div class="q-list" data-unit="u2"></div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- BLOCK 3: CHAIN, IMPLICIT, INVERSE -->
+    <!-- ================================================================== -->
+    <section class="unit" id="u3">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Block 03 · 0:35–0:55 (20 min) · Unit 3</div>
+          <h2>Chain, Implicit &amp; Inverse Derivatives</h2>
+        </div>
+        <button class="done-check" type="button" data-block="u3"><span>○</span> Mark block done</button>
+      </div>
+
+      <div class="teach-grid">
+        <div class="teach-card">
+          <h3>Chain Rule &amp; Implicit Differentiation</h3>
+          <code class="formula">d/dx [f(g(x))] = f'(g(x)) · g'(x)</code>
+          <p><strong>Implicit recipe:</strong> Differentiate term-by-term w.r.t. <span class="math">x</span>. Every time you take a derivative of a <span class="math">y</span> term, tack on <span class="math">dy/dx</span>. If you only need the slope at a point <span class="math">(x₀, y₀)</span>, <strong>plug the numbers in BEFORE solving for dy/dx</strong> — it's 3x faster!</p>
+        </div>
+
+        <div class="teach-card">
+          <h3>Inverse Function &amp; Inverse Trig</h3>
+          <code class="formula">(f⁻¹)'(b) = 1 / f'(a)   where f(a) = b</code>
+          <p>Read that twice: <span class="math">b</span> is the <strong>output</strong> of <span class="math">f</span>, so first solve <span class="math">f(a) = b</span> (usually a tiny integer like 0, 1, or 2!), THEN plug <span class="math">a</span> into <span class="math">1 / f'(a)</span>.</p>
+          <code class="formula">(arcsin x)' = 1/√(1−x²)   |   (arctan x)' = 1/(1+x²)</code>
+        </div>
+      </div>
+
+      <div class="callout-row">
+        <div class="callout is-rubric">
+          <span class="callout-label">Guaranteed Table Question</span>
+          Expect a table with <span class="math">f(x), f'(x), g(x), g'(x)</span> asking for <span class="math">d/dx[f(g(x))]</span> or <span class="math">(f⁻¹)'(b)</span>. Write the symbolic rule first before grabbing numbers from the table!
+        </div>
+        <div class="callout is-trap">
+          <span class="callout-label">#1 Trap to Avoid</span>
+          In implicit differentiation, <strong>xy needs the Product Rule</strong>: <span class="math">d/dx(xy) = y + x(dy/dx)</span>. And remember the derivative of a constant on the right side (like <span class="math">= 7</span>) is <strong>0</strong>, not 7!
+        </div>
+      </div>
+
+      <div class="q-section-head">
+        <span class="q-section-title">Highest-Probability Questions · Unit 3</span>
+      </div>
+      <div class="q-list" data-unit="u3"></div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- BLOCK 4: CONTEXTUAL APPS -->
+    <!-- ================================================================== -->
+    <section class="unit" id="u4">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Block 04 · 0:55–1:15 (20 min) · Unit 4</div>
+          <h2>Motion, Related Rates, Linearization &amp; L'Hôpital</h2>
+        </div>
+        <button class="done-check" type="button" data-block="u4"><span>○</span> Mark block done</button>
+      </div>
+
+      <div class="teach-grid">
+        <div class="teach-card">
+          <h3>Particle Motion &amp; Related Rates</h3>
+          <ul>
+            <li><strong>Position → Velocity → Acceleration:</strong> <span class="math">x(t) → v(t)=x'(t) → a(t)=v'(t)</span>.</li>
+            <li><strong>Speeding up:</strong> <span class="math">v(t)</span> and <span class="math">a(t)</span> have the <strong>SAME sign</strong>.</li>
+            <li><strong>Slowing down:</strong> <span class="math">v(t)</span> and <span class="math">a(t)</span> have <strong>OPPOSITE signs</strong>.</li>
+            <li><strong>Related Rates:</strong> Write geometry formula → differentiate w.r.t. <span class="math">t</span> <em>first</em> → plug in instantaneous values last!</li>
+          </ul>
+        </div>
+
+        <div class="teach-card">
+          <h3>Linearization &amp; L'Hôpital's Rule</h3>
+          <p><strong>Tangent approximation:</strong> <span class="math">f(x) ≈ f(a) + f'(a)(x − a)</span>.</p>
+          <ul>
+            <li>Concave UP (<span class="math">f'' &gt; 0</span>) → tangent sits below → <strong>underestimate</strong>.</li>
+            <li>Concave DOWN (<span class="math">f'' &lt; 0</span>) → tangent sits above → <strong>overestimate</strong>.</li>
+          </ul>
+          <p style="margin-top:6px"><strong>L'Hôpital:</strong> Only if top → 0 &amp; bottom → 0 (or both ±∞), then <span class="math">lim f/g = lim f'/g'</span>.</p>
+        </div>
+      </div>
+
+      <div class="callout-row">
+        <div class="callout is-rubric">
+          <span class="callout-label">Exact AP Rubric Phrase (L'Hôpital)</span>
+          Never write <span class="math">= 0/0</span>! Write: "Since <span class="math">lim(x→a) [top] = 0</span> and <span class="math">lim(x→a) [bottom] = 0</span>, by L'Hôpital's Rule..."
+        </div>
+        <div class="callout is-trap">
+          <span class="callout-label">#1 Trap to Avoid</span>
+          In Related Rates, a ladder's length is constant (<span class="math">dL/dt = 0</span>), but sliding height <span class="math">y</span> is shrinking (<span class="math">dy/dt &lt; 0</span>). Never plug in changing numbers before differentiating!
+        </div>
+      </div>
+
+      <div class="q-section-head">
+        <span class="q-section-title">Highest-Probability Questions · Unit 4</span>
+      </div>
+      <div class="q-list" data-unit="u4"></div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- BLOCK 5: ANALYTICAL APPS -->
+    <!-- ================================================================== -->
+    <section class="unit" id="u5">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Block 05 · 1:15–1:40 (25 min) · Unit 5</div>
+          <h2>MVT, Reading f' Graphs, Extrema &amp; Optimization</h2>
+        </div>
+        <button class="done-check" type="button" data-block="u5"><span>○</span> Mark block done</button>
+      </div>
+
+      <div class="teach-grid">
+        <div class="teach-card">
+          <h3>MVT &amp; Reading a Graph of f'</h3>
+          <code class="formula">MVT: f'(c) = [f(b) − f(a)] / (b − a)</code>
+          <p><strong>When the exam gives you the graph of f':</strong></p>
+          <ul>
+            <li><span class="math">f</span> increasing ⇔ <span class="math">f'</span> is <strong>above x-axis</strong> (<span class="math">f' &gt; 0</span>)</li>
+            <li>Local max of <span class="math">f</span> ⇔ <span class="math">f'</span> crosses <strong>+ to −</strong></li>
+            <li>Local min of <span class="math">f</span> ⇔ <span class="math">f'</span> crosses <strong>− to +</strong></li>
+            <li><span class="math">f</span> concave up ⇔ <span class="math">f'</span> is <strong>rising</strong> (<span class="math">f'' &gt; 0</span>)</li>
+            <li>Inflection point of <span class="math">f</span> ⇔ <span class="math">f'</span> has a <strong>peak or valley</strong>!</li>
+          </ul>
+        </div>
+
+        <div class="teach-card">
+          <h3>Candidates Test &amp; Optimization</h3>
+          <p><strong>Absolute Max / Min on closed [a, b]:</strong></p>
+          <ul>
+            <li>1. Find critical points where <span class="math">f'(x) = 0</span> or DNE inside <span class="math">(a, b)</span>.</li>
+            <li>2. Plug <strong>endpoints AND critical points</strong> into the ORIGINAL <span class="math">f(x)</span>.</li>
+            <li>3. Highest value = abs max; lowest = abs min.</li>
+          </ul>
+          <p style="margin-top:8px"><strong>Optimization:</strong> Write what to maximize/minimize → use constraint to get 1 variable → set derivative = 0 → verify max/min!</p>
+        </div>
+      </div>
+
+      <div class="callout-row">
+        <div class="callout is-rubric">
+          <span class="callout-label">Exact AP Rubric Phrase (MVT)</span>
+          "Because <strong>f is continuous on [a, b] and differentiable on (a, b)</strong>, by the Mean Value Theorem there exists c in (a, b) such that f'(c) = [f(b)−f(a)]/(b−a)."
+        </div>
+        <div class="callout is-trap">
+          <span class="callout-label">#1 Trap to Avoid</span>
+          On a <span class="math">f'</span> graph, students accidentally answer as if it's <span class="math">f</span>! Circle the label <strong>"Graph of f'"</strong> on your exam paper before answering a single part.
+        </div>
+      </div>
+
+      <div class="q-section-head">
+        <span class="q-section-title">Highest-Probability Questions · Unit 5</span>
+      </div>
+      <div class="q-list" data-unit="u5"></div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- BLOCK 6: FINAL BLITZ & TRAPS -->
+    <!-- ================================================================== -->
+    <section class="unit" id="u6">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Block 06 · 1:40–2:00 (20 min) · Boss Traps &amp; Review</div>
+          <h2>Final High-Yield Traps &amp; Missed-Question Blitz</h2>
+        </div>
+        <button class="done-check" type="button" data-block="u6"><span>○</span> Mark block done</button>
+      </div>
+
+      <p class="hero-sub" style="margin-bottom:16px">
+        Finish these last two classic AP traps, then hit <strong>Missed only</strong> in the sticky bar at the top and re-solve anything you missed until you hit 18/18.
+      </p>
+
+      <div class="q-list" data-unit="u6"></div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- ONE-SCREEN CHEAT SHEET -->
+    <!-- ================================================================== -->
+    <section class="unit" id="cheatsheet" style="border-bottom:0">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Last 5 Minutes Before Walking In</div>
+          <h2>One-Screen Formula &amp; Justification Cheat Sheet</h2>
+        </div>
+      </div>
+
+      <div class="cheat-grid">
+        <div class="teach-card">
+          <h3>Must-Know Derivatives</h3>
+          <table class="cheat-table">
+            <tr><td>d/dx (xⁿ)</td><td>n·xⁿ⁻¹</td></tr>
+            <tr><td>d/dx (eˣ) / (aˣ)</td><td>eˣ  /  aˣ ln a</td></tr>
+            <tr><td>d/dx (ln x)</td><td>1 / x</td></tr>
+            <tr><td>d/dx (sin x) / (cos x)</td><td>cos x  /  −sin x</td></tr>
+            <tr><td>d/dx (tan x) / (sec x)</td><td>sec²x  /  sec x tan x</td></tr>
+            <tr><td>d/dx (cot x) / (csc x)</td><td>−csc²x  /  −csc x cot x</td></tr>
+            <tr><td>d/dx (arcsin x)</td><td>1 / √(1 − x²)</td></tr>
+            <tr><td>d/dx (arctan x)</td><td>1 / (1 + x²)</td></tr>
+          </table>
+        </div>
+
+        <div class="teach-card">
+          <h3>Theorem Hypotheses (Don't Forget!)</h3>
+          <table class="cheat-table">
+            <tr><td>IVT (value)</td><td>continuous on [a, b]</td></tr>
+            <tr><td>EVT (abs extrema)</td><td>continuous on [a, b]</td></tr>
+            <tr><td>MVT (slope)</td><td>cont [a,b] + diff (a,b)</td></tr>
+            <tr><td>Rolle's (f'=0)</td><td>MVT + f(a) = f(b)</td></tr>
+            <tr><td>L'Hôpital</td><td>lim top = lim bot = 0 or ±∞</td></tr>
+          </table>
+          <p style="margin-top:10px"><strong>Second Derivative Test:</strong> If <span class="math">f'(c) = 0</span> and <span class="math">f''(c) &lt; 0</span> → local <strong>MAX</strong>. If <span class="math">f''(c) &gt; 0</span> → local <strong>MIN</strong>.</p>
+        </div>
+
+        <div class="teach-card">
+          <h3>The 5 Instant Justifications</h3>
+          <ul>
+            <li><strong>Local max:</strong> "<span class="math">f'</span> changes from positive to negative at <span class="math">x = c</span>."</li>
+            <li><strong>Inflection pt:</strong> "<span class="math">f''</span> changes sign at <span class="math">x = c</span>" (or "<span class="math">f'</span> changes from inc to dec").</li>
+            <li><strong>Speeding up:</strong> "<span class="math">v(t)</span> and <span class="math">a(t)</span> have the same sign."</li>
+            <li><strong>Overestimate:</strong> "Tangent line lies above curve because <span class="math">f'' &lt; 0</span> (concave down)."</li>
+            <li><strong>Abs max/min:</strong> "By the Candidates Test on <span class="math">[a, b]</span>..." (show table of endpoints + crit pts!).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      // UNIT 1
+      {
+        id: 'q1',
+        unit: 'u1',
+        tag: 'Q01 · Piecewise Continuity',
+        odds: '95% chance',
+        prompt: 'Find the value of k that makes f(x) = { kx² − 3 for x ≤ 2;  3x + k for x > 2 } continuous at x = 2.',
+        choices: ['k = 1', 'k = 2', 'k = 3', 'k = 9'],
+        answer: 2,
+        solution: [
+          'For continuity at x = 2, set the left-hand limit equal to the right-hand limit:',
+          'Left limit = f(2) = k(2)² − 3 = 4k − 3.  Right limit = 3(2) + k = 6 + k.',
+          '4k − 3 = 6 + k  ⇒  3k = 9  ⇒  <strong>k = 3</strong>. (Check: both sides equal 9.)'
+        ]
+      },
+      {
+        id: 'q2',
+        unit: 'u1',
+        tag: 'Q02 · Limit at −∞ (Sign Trap)',
+        odds: '85% chance',
+        prompt: 'Evaluate lim(x → −∞) [ √(9x² + 5) / (2x − 1) ].',
+        choices: ['3/2', '−3/2', '9/2', 'Does not exist'],
+        answer: 1,
+        solution: [
+          'As x → −∞, x is NEGATIVE, so √(x²) = |x| = <strong>−x</strong>.',
+          'Top behaves like √(9x²) = 3|x| = −3x. Bottom behaves like 2x.',
+          'Ratio: (−3x) / (2x) = <strong>−3/2</strong>.'
+        ]
+      },
+      {
+        id: 'q3',
+        unit: 'u1',
+        tag: 'Q03 · Special Trig Limit',
+        odds: '80% chance',
+        prompt: 'Evaluate lim(x → 0) [ sin(5x) / (3x) ].',
+        choices: ['0', '3/5', '5/3', '1'],
+        answer: 2,
+        solution: [
+          'Rewrite using the must-know limit lim(u→0) sin(u)/u = 1:',
+          'sin(5x) / (3x) = (5/3) · [sin(5x) / (5x)] → (5/3) · 1 = <strong>5/3</strong>.'
+        ]
+      },
+
+      // UNIT 2
+      {
+        id: 'q4',
+        unit: 'u2',
+        tag: 'Q04 · Hidden Limit Definition',
+        odds: '95% chance',
+        prompt: 'Evaluate lim(h → 0) [ sin(π/3 + h) − √3/2 ] / h.',
+        choices: ['1/2', '√3/2', '−1/2', '0'],
+        answer: 0,
+        solution: [
+          'Recognize [f(a + h) − f(a)] / h where f(x) = sin(x) and a = π/3 (since sin(π/3) = √3/2).',
+          'So this limit is literally f\'(π/3) = cos(π/3) = <strong>1/2</strong>.'
+        ]
+      },
+      {
+        id: 'q5',
+        unit: 'u2',
+        tag: 'Q05 · Table Quotient Rule',
+        odds: '90% chance',
+        prompt: 'Using the table below, find h\'(2) if h(x) = f(x) / g(x).',
+        table: {
+          headers: ['x', 'f(x)', 'f\'(x)', 'g(x)', 'g\'(x)'],
+          rows: [['2', '3', '−1', '4', '2']]
+        },
+        choices: ['−1/2', '−5/8', '5/8', '−1/8'],
+        answer: 1,
+        solution: [
+          'Quotient Rule: h\'(2) = [f\'(2)g(2) − f(2)g\'(2)] / [g(2)]².',
+          'Plug in: [(−1)(4) − (3)(2)] / 4² = (−4 − 6) / 16 = −10/16 = <strong>−5/8</strong>.'
+        ]
+      },
+      {
+        id: 'q6',
+        unit: 'u2',
+        tag: 'Q06 · Tangent Line Equation',
+        odds: '95% chance',
+        prompt: 'Find the equation of the tangent line to f(x) = x³ − 3x² + 2 at x = 1.',
+        choices: ['y = −3x + 3', 'y = −3x − 3', 'y = 3x − 3', 'y = −3x + 2'],
+        answer: 0,
+        solution: [
+          'Point: f(1) = 1 − 3 + 2 = 0 → point is (1, 0).',
+          'Slope: f\'(x) = 3x² − 6x → f\'(1) = 3 − 6 = −3.',
+          'Point-slope: y − 0 = −3(x − 1) ⇒ <strong>y = −3x + 3</strong>.'
+        ]
+      },
+
+      // UNIT 3
+      {
+        id: 'q7',
+        unit: 'u3',
+        tag: 'Q07 · Table Chain Rule',
+        odds: '95% chance',
+        prompt: 'Let h(x) = f(g(x)). Using the values below, find h\'(3).',
+        table: {
+          headers: ['x', 'g(x)', 'g\'(x)', 'f(x)', 'f\'(x)'],
+          rows: [
+            ['2', '4', '−1', '7', '−4'],
+            ['3', '2', '5', '1', '6']
+          ]
+        },
+        choices: ['30', '−20', '−4', '12'],
+        answer: 1,
+        solution: [
+          'Chain Rule: h\'(3) = f\'(g(3)) · g\'(3).',
+          'First look up g(3) = 2 and g\'(3) = 5.',
+          'Then look up f\'(2) = −4 (NOT f\'(3)!). Multiply: (−4)(5) = <strong>−20</strong>.'
+        ]
+      },
+      {
+        id: 'q8',
+        unit: 'u3',
+        tag: 'Q08 · Implicit Differentiation',
+        odds: '90% chance',
+        prompt: 'If x² + xy + y² = 7, find dy/dx at the point (1, 2).',
+        choices: ['−4/5', '−3/5', '4/5', '−2/3'],
+        answer: 0,
+        solution: [
+          'Differentiate w.r.t. x (use Product Rule on xy!): 2x + (y + x·dy/dx) + 2y·dy/dx = 0.',
+          'Plug in (1, 2) immediately: 2(1) + 2 + 1·dy/dx + 4·dy/dx = 0.',
+          '4 + 5·dy/dx = 0 ⇒ <strong>dy/dx = −4/5</strong>.'
+        ]
+      },
+      {
+        id: 'q9',
+        unit: 'u3',
+        tag: 'Q09 · Inverse Function Derivative',
+        odds: '85% chance',
+        prompt: 'Let f(x) = x³ + 2x + 1. Find (f⁻¹)\'(4).',
+        choices: ['1/50', '1/5', '5', '1/3'],
+        answer: 1,
+        solution: [
+          'Formula: (f⁻¹)\'(4) = 1 / f\'(a), where f(a) = 4.',
+          'Test small integers: f(1) = 1³ + 2(1) + 1 = 4 ⇒ so a = 1.',
+          'f\'(x) = 3x² + 2 ⇒ f\'(1) = 5 ⇒ (f⁻¹)\'(4) = <strong>1/5</strong>. (Trap: plugging 4 into f\' gives 1/50!)'
+        ]
+      },
+
+      // UNIT 4
+      {
+        id: 'q10',
+        unit: 'u4',
+        tag: 'Q10 · Particle Speeding Up / Slowing Down',
+        odds: '90% chance',
+        prompt: 'A particle moves along the x-axis with position x(t) = t³ − 6t² + 9t. At t = 2.5, is it speeding up or slowing down?',
+        choices: ['Speeding up (v > 0, a > 0)', 'Speeding up (v < 0, a < 0)', 'Slowing down (v < 0, a > 0)', 'Slowing down (v > 0, a < 0)'],
+        answer: 2,
+        solution: [
+          'v(t) = 3t² − 12t + 9 = 3(t − 1)(t − 3) ⇒ v(2.5) = 3(1.5)(−0.5) = −2.25 < 0.',
+          'a(t) = 6t − 12 ⇒ a(2.5) = 15 − 12 = +3 > 0.',
+          'Because v(2.5) and a(2.5) have <strong>opposite signs</strong>, the particle is <strong>slowing down</strong>.'
+        ]
+      },
+      {
+        id: 'q11',
+        unit: 'u4',
+        tag: 'Q11 · Related Rates (Sliding Ladder)',
+        odds: '90% chance',
+        prompt: 'A 10-ft ladder leans against a vertical wall. The base slides away at 2 ft/s. How fast is the top sliding down when the base is 6 ft from the wall?',
+        choices: ['−1.5 ft/s', '−2.0 ft/s', '−0.75 ft/s', '−3.0 ft/s'],
+        answer: 0,
+        solution: [
+          'Equation: x² + y² = 10² = 100. Differentiate w.r.t. t: 2x(dx/dt) + 2y(dy/dt) = 0 ⇒ x(dx/dt) + y(dy/dt) = 0.',
+          'When x = 6, Pythagorean theorem gives y = √(100 − 36) = 8.',
+          'Plug in: 6(2) + 8(dy/dt) = 0 ⇒ dy/dt = −12/8 = <strong>−1.5 ft/s</strong>.'
+        ]
+      },
+      {
+        id: 'q12',
+        unit: 'u4',
+        tag: 'Q12 · L\'Hôpital\'s Rule (Double Apply)',
+        odds: '85% chance',
+        prompt: 'Evaluate lim(x → 0) [ (e^(2x) − 1 − 2x) / x² ].',
+        choices: ['0', '1', '2', '4'],
+        answer: 2,
+        solution: [
+          'Check: lim(top) = 1 − 1 − 0 = 0 and lim(bottom) = 0 → L\'Hôpital applies.',
+          '1st time: lim(x→0) [2e^(2x) − 2] / (2x). Still 0 over 0!',
+          '2nd time: lim(x→0) [4e^(2x)] / 2 = 4/2 = <strong>2</strong>.'
+        ]
+      },
+
+      // UNIT 5
+      {
+        id: 'q13',
+        unit: 'u5',
+        tag: 'Q13 · Mean Value Theorem',
+        odds: '90% chance',
+        prompt: 'Find the value c ∈ (0, 2) guaranteed by the Mean Value Theorem for f(x) = x³ − 3x on [0, 2].',
+        choices: ['c = 1', 'c = 2/√3', 'c = √2', 'c = 4/3'],
+        answer: 1,
+        solution: [
+          'f is a polynomial, so continuous on [0, 2] and differentiable on (0, 2).',
+          'Average rate = [f(2) − f(0)] / (2 − 0) = [(8 − 6) − 0] / 2 = 1.',
+          'Set f\'(c) = 1: 3c² − 3 = 1 ⇒ 3c² = 4 ⇒ c² = 4/3 ⇒ <strong>c = 2/√3</strong> (≈ 1.155, inside (0, 2)).'
+        ]
+      },
+      {
+        id: 'q14',
+        unit: 'u5',
+        tag: 'Q14 · Reading the Graph of f\'',
+        odds: '99% chance',
+        prompt: 'The graph below shows f\'(x) (the DERIVATIVE of f). Where does f have a local minimum, and where does f have an inflection point?',
+        svg: true,
+        choices: [
+          'Local min at x = 1; inflection at x = 3',
+          'Local min at x = 3; inflection at x = 1',
+          'Local min at x = −1; inflection at x = 1',
+          'Local min at x = 3; inflection at x = −1 and x = 3'
+        ],
+        answer: 1,
+        solution: [
+          '<strong>Local min of f</strong> occurs where f\' crosses from <strong>negative to positive</strong> → at <strong>x = 3</strong>. (At x = −1, f\' goes + to −, so that\'s a local MAX.)',
+          '<strong>Inflection point of f</strong> occurs where f\' switches from decreasing to increasing (a valley/peak of f\') → at <strong>x = 1</strong>.'
+        ]
+      },
+      {
+        id: 'q15',
+        unit: 'u5',
+        tag: 'Q15 · Candidates Test (Absolute Extrema)',
+        odds: '95% chance',
+        prompt: 'Find the absolute maximum and absolute minimum VALUES of f(x) = x³ − 3x² − 9x + 5 on [−2, 4].',
+        choices: [
+          'Max = 10, Min = −22',
+          'Max = 10, Min = −15',
+          'Max = 5, Min = −22',
+          'Max = 3, Min = −15'
+        ],
+        answer: 0,
+        solution: [
+          'Critical points: f\'(x) = 3x² − 6x − 9 = 3(x − 3)(x + 1) = 0 ⇒ x = −1, 3 (both in [−2, 4]).',
+          'Test all 4 candidates in f(x): f(−2) = 3, f(−1) = <strong>10</strong>, f(3) = <strong>−22</strong>, f(4) = −15.',
+          'Absolute max value = <strong>10</strong> (at x = −1); absolute min value = <strong>−22</strong> (at x = 3).'
+        ]
+      },
+      {
+        id: 'q16',
+        unit: 'u5',
+        tag: 'Q16 · Optimization (River Fence)',
+        odds: '85% chance',
+        prompt: 'You have 200 ft of fencing to enclose a rectangular yard using a straight river as one side (no fence needed on the river side). What is the maximum possible area?',
+        choices: ['2500 ft²', '4000 ft²', '5000 ft²', '10000 ft²'],
+        answer: 2,
+        solution: [
+          'Constraint: 2x + y = 200 ⇒ y = 200 − 2x.  Objective: A(x) = xy = 200x − 2x².',
+          'A\'(x) = 200 − 4x = 0 ⇒ x = 50 ft, so y = 200 − 100 = 100 ft. (A\'\' = −4 < 0 confirms max.)',
+          'Max Area = 50 × 100 = <strong>5000 ft²</strong>.'
+        ]
+      },
+
+      // UNIT 6: BOSS TRAPS
+      {
+        id: 'q17',
+        unit: 'u6',
+        tag: 'Q17 · Tangent Line Over/Underestimate',
+        odds: '90% chance',
+        prompt: 'Given f(2) = 5, f\'(2) = 3, and f\'\'(x) < 0 near x = 2, use the tangent line at x = 2 to approximate f(2.1). Is it an over- or underestimate?',
+        choices: [
+          '5.3, overestimate',
+          '5.3, underestimate',
+          '4.7, overestimate',
+          '5.6, underestimate'
+        ],
+        answer: 0,
+        solution: [
+          'L(2.1) = f(2) + f\'(2)(2.1 − 2) = 5 + 3(0.1) = <strong>5.3</strong>.',
+          'Because f\'\'(x) < 0, f is <strong>concave down</strong>, so the tangent line lies <strong>above</strong> the curve ⇒ <strong>overestimate</strong>.'
+        ]
+      },
+      {
+        id: 'q18',
+        unit: 'u6',
+        tag: 'Q18 · Inflection Point Sign-Change Trap',
+        odds: '90% chance',
+        prompt: 'Suppose f\'\'(x) = x²(x − 3). At which x-value(s) does the graph of f have a point of inflection?',
+        choices: [
+          'x = 0 and x = 3',
+          'x = 3 only',
+          'x = 0 only',
+          'Neither'
+        ],
+        answer: 1,
+        solution: [
+          'Set f\'\'(x) = 0 ⇒ possible points x = 0, 3. Now check SIGN CHANGES:',
+          'For x < 0: (+)(−) = −.  For 0 < x < 3: (+)(−) = −.  For x > 3: (+)(+) = +.',
+          'f\'\' does NOT change sign at x = 0 (even power x² stays positive!), so inflection point is at <strong>x = 3 only</strong>.'
+        ]
+      }
+    ];
+
+    const STORE_KEY = 'ascendo:calc-final-state';
+    const DEFAULT_SECONDS = 7200;
+
+    let appState = loadState();
+    let timerInterval = null;
+    let timerRunning = false;
+    let filterMissed = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            seconds: typeof parsed.seconds === 'number' ? parsed.seconds : DEFAULT_SECONDS,
+            answers: parsed.answers || {},
+            blocks: parsed.blocks || {},
+          };
+        }
+      } catch (_) {}
+      return { seconds: DEFAULT_SECONDS, answers: {}, blocks: {} };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+    }
+
+    // Timer
+    const timerDisplay = document.getElementById('timer-display');
+    const btnTimerToggle = document.getElementById('btn-timer-toggle');
+    const btnTimerReset = document.getElementById('btn-timer-reset');
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function renderTimer() {
+      timerDisplay.textContent = formatTime(appState.seconds);
+      btnTimerToggle.textContent = timerRunning ? 'Pause' : (appState.seconds < DEFAULT_SECONDS ? 'Resume' : 'Start 2h');
+    }
+
+    btnTimerToggle.addEventListener('click', () => {
+      timerRunning = !timerRunning;
+      if (timerRunning) {
+        timerInterval = setInterval(() => {
+          if (appState.seconds > 0) {
+            appState.seconds -= 1;
+            saveState();
+            renderTimer();
+          } else {
+            timerRunning = false;
+            clearInterval(timerInterval);
+            renderTimer();
+          }
+        }, 1000);
+      } else {
+        clearInterval(timerInterval);
+      }
+      renderTimer();
+    });
+
+    btnTimerReset.addEventListener('click', () => {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      appState.seconds = DEFAULT_SECONDS;
+      saveState();
+      renderTimer();
+    });
+
+    // Build SVG for Q14 (Graph of f'(x) with roots at -1, 3 and vertex/min at x = 1)
+    function buildDerivativeGraphSvg() {
+      // f'(x) = 0.25*(x - 1)^2 - 1  => roots at x = -1 and x = 3, min at (1, -1)
+      // Map x in [-2.6, 4.6] -> [36, 404], y in [-1.8, 2.4] -> [176, 20]
+      const mapX = (x) => 36 + ((x + 2.6) / 7.2) * 368;
+      const mapY = (y) => 176 - ((y + 1.8) / 4.2) * 156;
+      const pts = [];
+      for (let x = -2.4; x <= 4.41; x += 0.1) {
+        const y = 0.25 * (x - 1) * (x - 1) - 1;
+        pts.push(`${mapX(x).toFixed(1)},${mapY(y).toFixed(1)}`);
+      }
+      const xAxisY = mapY(0).toFixed(1);
+      const yAxisX = mapX(0).toFixed(1);
+      return `
+        <svg class="q-svg" viewBox="0 0 440 200" aria-label="Graph of f prime of x">
+          <line x1="24" y1="${xAxisY}" x2="416" y2="${xAxisY}" stroke="var(--border-strong)" stroke-width="1"/>
+          <line x1="${yAxisX}" y1="16" x2="${yAxisX}" y2="184" stroke="var(--border-strong)" stroke-width="1"/>
+          <polyline fill="none" stroke="var(--accent)" stroke-width="2.2" points="${pts.join(' ')}"/>
+          <circle cx="${mapX(-1).toFixed(1)}" cy="${xAxisY}" r="3.5" fill="var(--ink)"/>
+          <circle cx="${mapX(1).toFixed(1)}" cy="${mapY(-1).toFixed(1)}" r="3.5" fill="var(--accent)"/>
+          <circle cx="${mapX(3).toFixed(1)}" cy="${xAxisY}" r="3.5" fill="var(--ink)"/>
+          <text x="${mapX(-1).toFixed(1)}" y="${Number(xAxisY) + 16}" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--mono)" font-size="11">−1</text>
+          <text x="${mapX(1).toFixed(1)}" y="${mapY(-1) + 18}" text-anchor="middle" fill="var(--accent)" font-family="var(--mono)" font-size="11">(1, −1)</text>
+          <text x="${mapX(3).toFixed(1)}" y="${Number(xAxisY) + 16}" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--mono)" font-size="11">3</text>
+          <text x="392" y="30" text-anchor="end" fill="var(--ink)" font-family="var(--mono)" font-size="11.5" font-weight="600">y = f'(x)</text>
+        </svg>
+      `;
+    }
+
+    function renderQuestions() {
+      const letters = ['A', 'B', 'C', 'D'];
+      const units = ['u1', 'u2', 'u3', 'u4', 'u5', 'u6'];
+
+      units.forEach((unitId) => {
+        const host = document.querySelector(`.q-list[data-unit="${unitId}"]`);
+        if (!host) return;
+        host.innerHTML = '';
+
+        QUESTIONS.filter((q) => q.unit === unitId).forEach((q) => {
+          const picked = appState.answers[q.id];
+          const answered = typeof picked === 'number';
+          const isRight = answered && picked === q.answer;
+          const isWrong = answered && picked !== q.answer;
+
+          if (filterMissed && isRight) return;
+
+          const card = document.createElement('article');
+          card.className = 'q-card' + (isRight ? ' is-correct' : isWrong ? ' is-wrong' : '');
+
+          let extraHtml = '';
+          if (q.table) {
+            extraHtml += `<table class="q-table"><thead><tr>${q.table.headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${q.table.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+          }
+          if (q.svg) {
+            extraHtml += buildDerivativeGraphSvg();
+          }
+
+          card.innerHTML = `
+            <div class="q-top">
+              <span class="q-tag">${q.tag}</span>
+              <span class="q-odds">${q.odds}</span>
+            </div>
+            <p class="q-prompt">${q.prompt}</p>
+            ${extraHtml}
+            <div class="choices">
+              ${q.choices
+                .map((c, idx) => {
+                  let cls = 'choice';
+                  if (answered && idx === q.answer && (isRight || isWrong)) {
+                    cls += idx === picked ? ' is-picked-right' : '';
+                  }
+                  if (isWrong && idx === picked) cls += ' is-picked-wrong';
+                  return `<button class="${cls}" type="button" data-q="${q.id}" data-idx="${idx}"><span class="choice-letter">${letters[idx]}</span><span>${c}</span></button>`;
+                })
+                .join('')}
+            </div>
+            <div class="q-actions">
+              <button class="sol-toggle" type="button" data-sol="${q.id}">${answered ? 'Hide steps' : 'Show steps'}</button>
+              <span class="q-status ${isRight ? 'is-right' : isWrong ? 'is-wrong' : ''}">
+                ${isRight ? '✓ Mastered' : isWrong ? '✗ Try again or check steps' : 'Pick an answer'}
+              </span>
+            </div>
+            <div class="solution" id="sol-${q.id}" ${answered ? '' : 'hidden'}>
+              ${q.solution.map((line) => `<p>${line}</p>`).join('')}
+            </div>
+          `;
+
+          host.appendChild(card);
+        });
+      });
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const rightCount = QUESTIONS.filter((q) => appState.answers[q.id] === q.answer).length;
+      document.getElementById('score-summary').textContent = `${rightCount} / ${QUESTIONS.length} mastered`;
+      document.getElementById('progress-fill').style.width = `${Math.round((rightCount / QUESTIONS.length) * 100)}%`;
+
+      document.querySelectorAll('.done-check').forEach((btn) => {
+        const id = btn.dataset.block;
+        const done = Boolean(appState.blocks[id]);
+        btn.classList.toggle('is-checked', done);
+        btn.innerHTML = done ? '<span>✓</span> Block done' : '<span>○</span> Mark block done';
+        const pace = document.querySelector(`.pace-card[data-pace="${id}"]`);
+        if (pace) pace.classList.toggle('is-done', done);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const choiceBtn = e.target.closest('.choice');
+      if (choiceBtn) {
+        const qId = choiceBtn.dataset.q;
+        const idx = Number(choiceBtn.dataset.idx);
+        appState.answers[qId] = idx;
+        saveState();
+        renderQuestions();
+        return;
+      }
+
+      const solBtn = e.target.closest('.sol-toggle');
+      if (solBtn) {
+        const box = document.getElementById(`sol-${solBtn.dataset.sol}`);
+        if (box) {
+          const willShow = box.hidden;
+          box.hidden = !willShow;
+          solBtn.textContent = willShow ? 'Hide steps' : 'Show steps';
+        }
+        return;
+      }
+
+      const doneBtn = e.target.closest('.done-check');
+      if (doneBtn) {
+        const id = doneBtn.dataset.block;
+        appState.blocks[id] = !appState.blocks[id];
+        saveState();
+        updateProgress();
+      }
+    });
+
+    const btnFilterMissed = document.getElementById('btn-filter-missed');
+    btnFilterMissed.addEventListener('click', () => {
+      filterMissed = !filterMissed;
+      btnFilterMissed.classList.toggle('is-active', filterMissed);
+      btnFilterMissed.textContent = filterMissed ? 'Show all 18' : 'Missed only';
+      renderQuestions();
+    });
+
+    renderTimer();
+    renderQuestions();
+  </script>
+</body>
+</html>
