@@ -5,13 +5,15 @@
 :root {
   --bg: #f7f7f5;
   --surface: #ffffff;
-  --surface-hover: #f0efe9;
+  --surface-hover: #efeee8;
   --surface-subtle: #efeee8;
   --ink: #141413;
-  --ink-muted: #6c6b66;
-  --ink-faint: #9c9a93;
-  --border: #e6e5de;
-  --border-strong: #d4d2c9;
+  --ink-muted: #686762;
+  --ink-faint: #96948d;
+  --accent: #8c6d43;
+  --accent-wash: rgba(140, 109, 67, 0.11);
+  --border: #e5e4dc;
+  --border-strong: #d0cec5;
   --shadow-modal: 0 24px 64px -16px rgba(20, 20, 19, 0.16), 0 0 0 1px var(--border);
   --backdrop: rgba(20, 20, 19, 0.28);
 
@@ -28,13 +30,15 @@
 :root[data-theme="dark"] {
   --bg: #0c0c0b;
   --surface: #141413;
-  --surface-hover: #1c1c1a;
-  --surface-subtle: #181816;
+  --surface-hover: #20201d;
+  --surface-subtle: #1a1a18;
   --ink: #f1f0ec;
-  --ink-muted: #93928b;
-  --ink-faint: #63625d;
-  --border: #232320;
-  --border-strong: #33332e;
+  --ink-muted: #989790;
+  --ink-faint: #676660;
+  --accent: #d6b88d;
+  --accent-wash: rgba(214, 184, 141, 0.13);
+  --border: #252522;
+  --border-strong: #383833;
   --shadow-modal: 0 28px 80px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--border-strong);
   --backdrop: rgba(0, 0, 0, 0.56);
 }
@@ -77,6 +81,11 @@ body.is-focus .topbar {
 body.is-focus .workspace-view {
   height: 100dvh;
   top: 0;
+}
+
+::selection {
+  background: var(--accent-wash);
+  color: var(--ink);
 }
 
 a {
@@ -182,7 +191,7 @@ kbd {
 }
 
 .brand-dot {
-  color: var(--ink-faint);
+  color: var(--accent);
 }
 
 .space-tabs {
@@ -512,7 +521,12 @@ kbd {
   margin-bottom: 40px;
 }
 
-.hero-meta {
+.hero-met::selection {
+  background: var(--accent-wash);
+  color: var(--ink);
+}
+
+a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -920,10 +934,16 @@ kbd {
   border: 0;
   background: var(--bg);
   display: none;
+  opacity: 1;
+  transition: opacity 140ms var(--ease);
 }
 
 .space-frame.is-active {
   display: block;
+}
+
+.space-frame.is-theming {
+  opacity: 0;
 }
 
 /* Focus Mode Pill */

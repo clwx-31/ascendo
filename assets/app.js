@@ -1,5 +1,6 @@
 import { GROUPS, DOMAINS, DEFAULT_SPACES, SITE_CONFIG } from './spaces.js';
 import { createPlayground } from './playground.js';
+import { applyThemeToFrame } from './theme-bridge.js';
 
 const STORAGE_THEME = 'ascendo:theme';
 const STORAGE_CUSTOM_SPACES = 'ascendo:custom-spaces';
@@ -474,6 +475,27 @@ function setLoader(visible) {
   els.workspaceLoader.classList.toggle('is-loading', visible);
 }
 
+function getCurrentTheme() {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+
+function getBasePath(rawUrl) {
+  try {
+    const u = new URL(rawUrl);
+    return `${u.origin}${u.pathname}`;
+  } catch (_) {
+    return rawUrl;
+  }
+}
+
+function syncThemeToAllFrames(theme) {
+  for (const [spaceId, record] of state.frames.entries()) {
+    if (record.loaded) {
+      applyThemeToFrame(record.iframe, spaceId, theme);
+    }
+  }
+}
+
 function mountOrSwitchFrame(space, targetUrl, forceReload = false) {
   let record = state.frames.get(space.id);
 
@@ -490,7 +512,7 @@ function mountOrSwitchFrame(space, targetUrl, forceReload = false) {
 
   if (!record) {
     const iframe = document.createElement('iframe');
-    iframe.className = 'space-frame is-active';
+    iframe.className = 'space-frame is-active is-theming';
     iframe.title = space.name;
     iframe.setAttribute('allow', 'autoplay; fullscreen; clipboard-read; clipboard-write');
     iframe.referrerPolicy = 'no-referrer-when-downgrade';
@@ -501,6 +523,13 @@ function mountOrSwitchFrame(space, targetUrl, forceReload = false) {
     setLoader(true);
     iframe.addEventListener('load', () => {
       nextRecord.loaded = true;
+      const theme = getCurrentTheme();
+      applyThemeToFrame(iframe, space.id, theme);
+      requestAnimationFrame(() => {
+        iframe.classList.remove('is-theming');
+      });
+      // Re-sync shortly after SPA hydration if needed
+      setTimeout(() => applyThemeToFrame(iframe, space.id, getCurrentTheme()), 220);
       if (state.activeSpaceId === space.id) {
         setLoader(false);
       }
@@ -513,11 +542,19 @@ function mountOrSwitchFrame(space, targetUrl, forceReload = false) {
 
   record.iframe.classList.add('is-active');
   if (targetUrl && record.currentUrl !== targetUrl) {
+    const isHashOnlyChange = getBasePath(record.currentUrl) === getBasePath(targetUrl);
     record.currentUrl = targetUrl;
-    record.loaded = false;
-    setLoader(true);
+    if (!isHashOnlyChange) {
+      record.loaded = false;
+      record.iframe.classList.add('is-theming');
+      setLoader(true);
+    }
     record.iframe.src = targetUrl;
+    if (isHashOnlyChange) {
+      applyThemeToFrame(record.iframe, space.id, getCurrentTheme());
+    }
   } else {
+    applyThemeToFrame(record.iframe, space.id, getCurrentTheme());
     setLoader(!record.loaded);
   }
 }
@@ -935,9 +972,10 @@ async function copyCustomConfig() {
    ========================================================================== */
 
 function toggleTheme() {
-  const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  const current = getCurrentTheme();
   const next = current === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
+  syncThemeToAllFrames(next);
   try {
     localStorage.setItem(STORAGE_THEME, next);
   } catch (_) {}
