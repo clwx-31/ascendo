@@ -7,6 +7,13 @@ const STORAGE_THEME = 'ascendo:theme';
 const STORAGE_CUSTOM_SPACES = 'ascendo:custom-spaces';
 const STORAGE_LANDING_MODE = 'ascendo:landing-mode';
 const LANDING_MODES = ['space', 'orbits', 'harmonics', 'waves', 'life'];
+const MODE_LABELS = {
+  space: 'Space',
+  orbits: 'Orbits',
+  harmonics: 'Harmonics',
+  waves: 'Waves',
+  life: 'Life',
+};
 const FALLBACK_ACCENTS = ['#6b6e70', '#7c6a5a', '#635d8a', '#5a7870', '#8c6565'];
 
 function loadLandingMode() {
@@ -43,6 +50,10 @@ const els = {
   btnExternal: document.getElementById('btn-external'),
   btnDirectory: document.getElementById('btn-directory'),
   btnPalette: document.getElementById('btn-palette'),
+  modeMenuWrap: document.getElementById('mode-menu-wrap'),
+  btnModeMenu: document.getElementById('btn-mode-menu'),
+  modeTriggerLabel: document.getElementById('mode-trigger-label'),
+  modePopover: document.getElementById('mode-popover'),
   btnTheme: document.getElementById('btn-theme'),
   landingView: document.getElementById('landing-view'),
   spaceCanvas: document.getElementById('space-canvas'),
@@ -616,6 +627,23 @@ function stopLandingEngines() {
   if (playground) playground.stop();
 }
 
+function closeModeMenu() {
+  els.modePopover.hidden = true;
+  els.btnModeMenu.setAttribute('aria-expanded', 'false');
+}
+
+function toggleModeMenu() {
+  const nextOpen = els.modePopover.hidden;
+  els.modePopover.hidden = !nextOpen;
+  els.btnModeMenu.setAttribute('aria-expanded', String(nextOpen));
+}
+
+function updatePauseLabel(isPaused) {
+  els.btnLandingPause.classList.toggle('is-paused', isPaused);
+  const label = els.btnLandingPause.querySelector('.pause-label');
+  if (label) label.textContent = isPaused ? 'Resume' : 'Pause';
+}
+
 function syncLandingUi() {
   const isSpace = state.landingMode === 'space';
   els.spaceCanvas.hidden = !isSpace;
@@ -623,18 +651,20 @@ function syncLandingUi() {
   els.spaceScore.hidden = !isSpace;
   els.spaceHint.hidden = !isSpace;
   els.mathReadout.hidden = isSpace;
+  els.modeMenuWrap.hidden = state.view !== 'landing';
+  els.modeTriggerLabel.textContent = MODE_LABELS[state.landingMode] || 'Space';
 
-  const buttons = els.landingModes.querySelectorAll('.landing-mode-btn');
+  const buttons = els.landingModes.querySelectorAll('.mode-option');
   buttons.forEach((btn) => {
     const active = btn.dataset.mode === state.landingMode;
     btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-selected', String(active));
+    btn.setAttribute('aria-checked', String(active));
   });
 
   const isPaused = isSpace
     ? Boolean(spaceGame && spaceGame.isPaused())
     : Boolean(playground && playground.isPaused());
-  els.btnLandingPause.classList.toggle('is-paused', isPaused);
+  updatePauseLabel(isPaused);
 }
 
 function startActiveLandingEngine() {
@@ -721,7 +751,9 @@ function applyRouteFromHash() {
     state.activeSpaceId = null;
     state.activeRouteIndex = 0;
     setFocusMode(false);
+    closeModeMenu();
     stopLandingEngines();
+    els.modeMenuWrap.hidden = true;
     els.body.classList.remove('is-workspace', 'is-landing');
     els.landingView.hidden = true;
     els.indexView.hidden = false;
@@ -775,7 +807,9 @@ function applyRouteFromHash() {
   state.activeSpaceId = space.id;
   state.activeRouteIndex = routeIndex;
 
+  closeModeMenu();
   stopLandingEngines();
+  els.modeMenuWrap.hidden = true;
   els.body.classList.remove('is-landing');
   els.body.classList.add('is-workspace');
   els.landingView.hidden = true;
@@ -1109,6 +1143,11 @@ function handleGlobalKeydown(e) {
       closeAddModal();
       return;
     }
+    if (!els.modePopover.hidden) {
+      e.preventDefault();
+      closeModeMenu();
+      return;
+    }
     if (state.focusMode) {
       e.preventDefault();
       setFocusMode(false);
@@ -1194,9 +1233,7 @@ function init() {
     scoreEl: els.spaceScore,
     hintEl: els.spaceHint,
     onPauseChange: (isPaused) => {
-      if (state.landingMode === 'space') {
-        els.btnLandingPause.classList.toggle('is-paused', isPaused);
-      }
+      if (state.landingMode === 'space') updatePauseLabel(isPaused);
     },
   });
 
@@ -1205,19 +1242,35 @@ function init() {
     readoutEl: els.mathReadout,
     onModeChange: () => syncLandingUi(),
     onPauseChange: (isPaused) => {
-      if (state.landingMode !== 'space') {
-        els.btnLandingPause.classList.toggle('is-paused', isPaused);
-      }
+      if (state.landingMode !== 'space') updatePauseLabel(isPaused);
     },
   });
 
+  els.btnModeMenu.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleModeMenu();
+  });
+
   els.landingModes.addEventListener('click', (e) => {
-    const btn = e.target.closest('.landing-mode-btn');
+    const btn = e.target.closest('.mode-option');
     if (!btn || !btn.dataset.mode) return;
     setLandingMode(btn.dataset.mode);
+    closeModeMenu();
   });
-  els.btnLandingPause.addEventListener('click', toggleLandingPause);
-  els.btnLandingReset.addEventListener('click', resetLandingCurrent);
+  els.btnLandingPause.addEventListener('click', () => {
+    toggleLandingPause();
+    closeModeMenu();
+  });
+  els.btnLandingReset.addEventListener('click', () => {
+    resetLandingCurrent();
+    closeModeMenu();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!els.modePopover.hidden && !els.modeMenuWrap.contains(e.target)) {
+      closeModeMenu();
+    }
+  });
 
   els.btnDirectory.addEventListener('click', () => {
     state.activeFilter = 'all';

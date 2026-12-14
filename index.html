@@ -77,6 +77,51 @@
         <span class="cmd-kbd">⌘K</span>
       </button>
 
+      <div class="mode-menu-wrap" id="mode-menu-wrap">
+        <button class="mode-trigger" id="btn-mode-menu" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mode-popover" title="Switch interactive canvas ([ / ])">
+          <span class="mode-trigger-dot" aria-hidden="true"></span>
+          <span id="mode-trigger-label">Space</span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+
+        <div class="mode-popover" id="mode-popover" role="menu" aria-label="Interactive modes" hidden>
+          <div class="mode-popover-list" id="landing-modes">
+            <button class="mode-option is-active" type="button" data-mode="space" role="menuitemradio" aria-checked="true">
+              <span>Space</span>
+              <span class="mode-option-sub">flight &amp; asteroids</span>
+            </button>
+            <button class="mode-option" type="button" data-mode="orbits" role="menuitemradio" aria-checked="false">
+              <span>Orbits</span>
+              <span class="mode-option-sub">slingshot gravity</span>
+            </button>
+            <button class="mode-option" type="button" data-mode="harmonics" role="menuitemradio" aria-checked="false">
+              <span>Harmonics</span>
+              <span class="mode-option-sub">harmonograph</span>
+            </button>
+            <button class="mode-option" type="button" data-mode="waves" role="menuitemradio" aria-checked="false">
+              <span>Waves</span>
+              <span class="mode-option-sub">interference</span>
+            </button>
+            <button class="mode-option" type="button" data-mode="life" role="menuitemradio" aria-checked="false">
+              <span>Life</span>
+              <span class="mode-option-sub">automaton</span>
+            </button>
+          </div>
+          <div class="mode-popover-foot">
+            <button class="mode-foot-btn" id="btn-landing-pause" type="button">
+              <span class="pause-label">Pause</span>
+              <kbd>P</kbd>
+            </button>
+            <button class="mode-foot-btn" id="btn-landing-reset" type="button">
+              <span>Reset</span>
+              <kbd>R</kbd>
+            </button>
+          </div>
+        </div>
+      </div>
+
       <button class="icon-btn" id="btn-theme" type="button" title="Toggle theme" aria-label="Toggle color theme">
         <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"/>
@@ -96,35 +141,7 @@
 
       <div class="space-score" id="space-score" aria-live="off">000</div>
       <div class="space-hint" id="space-hint">move to fly · click / space to fire · wasd</div>
-
-      <div class="landing-hud">
-        <div class="landing-readout" id="math-readout" hidden></div>
-
-        <div class="landing-dock" role="toolbar" aria-label="Interactive mode controls">
-          <div class="landing-modes" id="landing-modes" role="tablist" aria-label="Interactive mode">
-            <button class="landing-mode-btn is-active" type="button" data-mode="space" role="tab" aria-selected="true">Space</button>
-            <button class="landing-mode-btn" type="button" data-mode="orbits" role="tab" aria-selected="false">Orbits</button>
-            <button class="landing-mode-btn" type="button" data-mode="harmonics" role="tab" aria-selected="false">Harmonics</button>
-            <button class="landing-mode-btn" type="button" data-mode="waves" role="tab" aria-selected="false">Waves</button>
-            <button class="landing-mode-btn" type="button" data-mode="life" role="tab" aria-selected="false">Life</button>
-          </div>
-          <span class="landing-dock-sep" aria-hidden="true"></span>
-          <button class="landing-icon-btn" id="btn-landing-pause" type="button" title="Pause / resume" aria-label="Pause or resume">
-            <svg class="icon-pause" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <path d="M8 5v14M16 5v14"/>
-            </svg>
-            <svg class="icon-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M7 5.5v13l11-6.5-11-6.5Z"/>
-            </svg>
-          </button>
-          <button class="landing-icon-btn" id="btn-landing-reset" type="button" title="Reset (R)" aria-label="Reset">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
-              <path d="M21 3v6h-6"/>
-            </svg>
-          </button>
-        </div>
-      </div>
+      <div class="landing-readout" id="math-readout" hidden></div>
     </section>
 
     <section class="index-view" id="index-view" aria-label="Life index" hidden>
