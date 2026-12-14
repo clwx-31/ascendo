@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ascendo — Everything, in one quiet place</title>
+  <meta name="description" content="A minimalist personal hub uniting study, calisthenics, drumming, and travel in one workspace.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0c0b" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ascendo:theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#stage">Skip to content</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="#/" aria-label="Ascendo home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-word">ascendo<span class="brand-dot">.</span></span>
+      </a>
+    </div>
+
+    <nav class="space-tabs" id="space-tabs" aria-label="Spaces"></nav>
+
+    <div class="topbar-right">
+      <div class="workspace-controls" id="workspace-controls" hidden>
+        <div class="route-switcher" id="route-switcher" hidden></div>
+        <button class="icon-btn" id="btn-reload" type="button" title="Reload space" aria-label="Reload space">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <path d="M21 3v6h-6"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-focus" type="button" title="Focus mode (F)" aria-label="Toggle focus mode">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+          </svg>
+        </button>
+        <a class="icon-btn" id="btn-external" href="#" target="_blank" rel="noopener noreferrer" title="Open in new tab" aria-label="Open space in new tab">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10"/>
+          </svg>
+        </a>
+        <span class="topbar-sep" aria-hidden="true"></span>
+      </div>
+
+      <button class="cmd-btn" id="btn-palette" type="button" aria-label="Open command palette">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+        <span class="cmd-kbd">⌘K</span>
+      </button>
+
+      <button class="icon-btn" id="btn-theme" type="button" title="Toggle theme" aria-label="Toggle color theme">
+        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+        </svg>
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <section class="index-view" id="index-view" aria-label="Life index">
+      <div class="index-inner">
+        <header class="hero">
+          <div class="hero-meta">
+            <time id="today-date"></time>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span id="space-count"></span>
+          </div>
+          <h1 class="hero-title">Everything, in one <em>quiet</em> place.</h1>
+          <p class="hero-sub">Study, training, craft, and the places still ahead.</p>
+        </header>
+
+        <div class="toolbar">
+          <div class="domain-filters" id="domain-filters" role="tablist" aria-label="Filter by domain"></div>
+          <button class="subtle-btn" id="btn-add-space" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>Add space</span>
+          </button>
+        </div>
+
+        <div class="directory" id="directory"></div>
+
+        <footer class="index-footer">
+          <div class="shortcuts-hint" aria-label="Keyboard shortcuts">
+            <span><kbd>1</kbd>–<kbd>5</kbd> open</span>
+            <span><kbd>0</kbd> index</span>
+            <span><kbd>F</kbd> focus</span>
+            <span><kbd>⌘K</kbd> jump</span>
+          </div>
+          <div class="footer-actions">
+            <button class="text-btn" id="btn-export-config" type="button" hidden>Copy config</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <section class="workspace-view" id="workspace-view" aria-label="Active workspace" hidden>
+      <div class="workspace-loader" id="workspace-loader" aria-hidden="true"></div>
+      <div class="frame-stack" id="frame-stack"></div>
+
+      <div class="focus-pill" id="focus-pill" hidden>
+        <button class="focus-pill-btn" id="btn-exit-focus" type="button">
+          <span class="focus-dot" aria-hidden="true"></span>
+          <span>ascendo</span>
+          <kbd>Esc</kbd>
+        </button>
+        <a class="focus-pill-link" href="#/" title="Back to index" aria-label="Back to index">Index</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Command Palette -->
+  <div class="modal-backdrop" id="palette-backdrop" hidden>
+    <div class="modal palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input id="palette-input" type="text" placeholder="Jump to a space, route, or action…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="palette-list" role="listbox"></ul>
+      <div class="palette-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> open</span>
+        <span><kbd>⇧↵</kbd> new tab</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Space Modal -->
+  <div class="modal-backdrop" id="add-backdrop" hidden>
+    <div class="modal add-modal" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+      <div class="modal-head">
+        <h2 id="add-modal-title">Add a space</h2>
+        <button class="icon-btn" id="btn-close-add" type="button" aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-note">Saved locally in this browser. Copy the config anytime to commit it into <code>assets/spaces.js</code>.</p>
+      <form class="add-form" id="add-form">
+        <label class="field">
+          <span>Name</span>
+          <input name="name" type="text" required placeholder="e.g. Reading Log" maxlength="40">
+        </label>
+        <label class="field">
+          <span>URL</span>
+          <input name="url" type="url" required placeholder="https://...">
+        </label>
+        <label class="field">
+          <span>Domain</span>
+          <input name="domain" type="text" required list="domain-suggestions" placeholder="Study, Body, Music, Travel, or new…">
+          <datalist id="domain-suggestions"></datalist>
+        </label>
+        <label class="field">
+          <span>One-line description</span>
+          <input name="description" type="text" placeholder="What lives here?" maxlength="140">
+        </label>
+        <div class="form-actions">
+          <button class="subtle-btn" id="btn-cancel-add" type="button">Cancel</button>
+          <button class="primary-btn" type="submit">Add to index</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
