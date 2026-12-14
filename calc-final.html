@@ -8,6 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script>
     (() => {
       try {
@@ -70,12 +73,18 @@
       color: var(--ink);
       font-family: var(--sans);
       font-size: 14.5px;
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     ::selection { background: var(--accent-wash); color: var(--ink); }
     button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
     a { color: inherit; text-decoration: none; }
+
+    /* KaTeX typography harmony */
+    .katex { font-size: 1.04em; color: var(--ink); }
+    .katex-display { margin: 0.55em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+    .choice .katex { font-size: 1em; }
+    .cheat-table td:last-child .katex { color: var(--accent); }
 
     /* Sticky Study Strip */
     .strip {
@@ -301,7 +310,7 @@
     /* Teach Cards */
     .teach-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -326,26 +335,15 @@
     .teach-card li:last-child, .teach-card p:last-child { margin-bottom: 0; }
     .teach-card strong { color: var(--ink); font-weight: 600; }
 
-    .formula {
-      display: block;
-      font-family: var(--mono);
-      font-size: 12.5px;
-      padding: 8px 10px;
-      margin: 8px 0;
-      border-radius: 6px;
+    .formula-box {
+      padding: 10px 12px;
+      margin: 10px 0;
+      border-radius: 8px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--ink);
       overflow-x: auto;
     }
-    .math {
-      font-family: var(--mono);
-      font-size: 0.92em;
-      color: var(--ink);
-      background: var(--surface-2);
-      padding: 1px 5px;
-      border-radius: 4px;
-    }
+    .formula-box .katex-display { margin: 0.25em 0; }
 
     /* Callouts */
     .callout-row {
@@ -435,11 +433,10 @@
       width: auto;
       border-collapse: collapse;
       margin: 10px 0 14px;
-      font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 13px;
     }
     .q-table th, .q-table td {
-      padding: 5px 12px;
+      padding: 6px 14px;
       border: 1px solid var(--border);
       text-align: center;
     }
@@ -458,7 +455,7 @@
 
     .choices {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 8px;
       margin-bottom: 10px;
     }
@@ -466,7 +463,7 @@
       display: flex;
       align-items: center;
       gap: 9px;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -531,7 +528,7 @@
       color: var(--ink-muted);
     }
     .solution strong { color: var(--ink); }
-    .solution p { margin: 0 0 6px; }
+    .solution p { margin: 0 0 8px; }
     .solution p:last-child { margin-bottom: 0; }
 
     /* Cheat Sheet Table */
@@ -546,20 +543,12 @@
       font-size: 13px;
     }
     .cheat-table td {
-      padding: 6px 0;
+      padding: 7px 0;
       border-bottom: 1px solid var(--border);
+      vertical-align: middle;
     }
     .cheat-table tr:last-child td { border-bottom: 0; }
-    .cheat-table td:first-child { font-family: var(--mono); color: var(--ink); }
-    .cheat-table td:last-child { font-family: var(--mono); color: var(--accent); text-align: right; }
-
-    .filter-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
+    .cheat-table td:last-child { text-align: right; }
 
     [hidden] { display: none !important; }
   </style>
@@ -603,7 +592,7 @@
         <a class="pace-card" href="#u1" data-pace="u1">
           <span class="pace-time">0:00 – 0:20</span>
           <span class="pace-title">01 · Limits &amp; IVT</span>
-          <span class="pace-desc">Piecewise k, −∞ roots, trig</span>
+          <span class="pace-desc">Piecewise $k$, $-\infty$ roots, trig</span>
         </a>
         <a class="pace-card" href="#u2" data-pace="u2">
           <span class="pace-time">0:20 – 0:35</span>
@@ -613,16 +602,16 @@
         <a class="pace-card" href="#u3" data-pace="u3">
           <span class="pace-time">0:35 – 0:55</span>
           <span class="pace-title">03 · Chain &amp; Implicit</span>
-          <span class="pace-desc">Table chain, dy/dx, inverses</span>
+          <span class="pace-desc">Table chain, $\frac{dy}{dx}$, inverses</span>
         </a>
         <a class="pace-card" href="#u4" data-pace="u4">
           <span class="pace-time">0:55 – 1:15</span>
           <span class="pace-title">04 · Apps &amp; L'Hôpital</span>
-          <span class="pace-desc">Speed, ladders, 0/0 limits</span>
+          <span class="pace-desc">Speed, ladders, $\frac{0}{0}$ limits</span>
         </a>
         <a class="pace-card" href="#u5" data-pace="u5">
           <span class="pace-time">1:15 – 1:40</span>
-          <span class="pace-title">05 · MVT &amp; f' Graphs</span>
+          <span class="pace-title">05 · MVT &amp; $f'$ Graphs</span>
           <span class="pace-desc">Sign charts, extrema, opt</span>
         </a>
         <a class="pace-card" href="#u6" data-pace="u6">
@@ -650,33 +639,35 @@
           <h3>How to evaluate ANY limit fast</h3>
           <ul>
             <li><strong>Step 1: Plug in directly.</strong> If you get a real number, you're done.</li>
-            <li><strong>Step 2: Got 0/0?</strong> Factor &amp; cancel, multiply by conjugate (radicals), or use L'Hôpital (Block 4).</li>
-            <li><strong>Step 3: Got # / 0?</strong> Vertical asymptote → check left/right signs for <span class="math">+∞</span> or <span class="math">−∞</span>.</li>
-            <li><strong>Step 4: x → ±∞?</strong> Keep only the biggest power on top &amp; bottom.</li>
+            <li><strong>Step 2: Indeterminate $0/0$?</strong> Factor &amp; cancel, multiply by conjugate (radicals), or use L'Hôpital (Block 4).</li>
+            <li><strong>Step 3: Nonzero over $0$?</strong> Vertical asymptote $\Rightarrow$ check left/right signs for $+\infty$ or $-\infty$.</li>
+            <li><strong>Step 4: $x \to \pm\infty$?</strong> Keep only the highest power on top &amp; bottom.</li>
           </ul>
-          <code class="formula">lim(x→0) sin(kx)/x = k    |    lim(x→0) (1−cos x)/x = 0</code>
+          <div class="formula-box">
+            $$\lim_{x \to 0}\frac{\sin(kx)}{x} = k \qquad\text{and}\qquad \lim_{x \to 0}\frac{1 - \cos x}{x} = 0$$
+          </div>
         </div>
 
         <div class="teach-card">
           <h3>Continuity &amp; IVT (Guaranteed FRQ)</h3>
-          <p><strong>Continuous at x = c</strong> requires ALL THREE:</p>
+          <p><strong>Continuous at $x = c$</strong> requires ALL THREE:</p>
           <ul>
-            <li>1. <span class="math">f(c)</span> is defined</li>
-            <li>2. <span class="math">lim(x→c⁻) f(x) = lim(x→c⁺) f(x)</span></li>
-            <li>3. That limit equals <span class="math">f(c)</span></li>
+            <li>$f(c)$ is defined</li>
+            <li>$\displaystyle\lim_{x \to c^-} f(x) = \lim_{x \to c^+} f(x)$</li>
+            <li>$\displaystyle\lim_{x \to c} f(x) = f(c)$</li>
           </ul>
-          <p style="margin-top:8px"><strong>IVT:</strong> If <span class="math">f</span> is <em>continuous</em> on <span class="math">[a, b]</span> and <span class="math">k</span> is between <span class="math">f(a)</span> and <span class="math">f(b)</span>, then <span class="math">f(c) = k</span> for some <span class="math">c ∈ (a, b)</span>.</p>
+          <p style="margin-top:8px"><strong>IVT:</strong> If $f$ is <em>continuous</em> on $[a, b]$ and $k$ lies between $f(a)$ and $f(b)$, then there exists $c \in (a, b)$ such that $f(c) = k$.</p>
         </div>
       </div>
 
       <div class="callout-row">
         <div class="callout is-rubric">
           <span class="callout-label">Exact AP Rubric Phrase</span>
-          "Because <strong>f is continuous on [a, b]</strong> and f(a) &lt; k &lt; f(b), by the Intermediate Value Theorem there exists c in (a, b) such that f(c) = k."
+          "Because <strong>$f$ is continuous on $[a, b]$</strong> and $f(a) < k < f(b)$, by the Intermediate Value Theorem there exists $c \in (a, b)$ such that $f(c) = k$."
         </div>
         <div class="callout is-trap">
           <span class="callout-label">#1 Trap to Avoid</span>
-          When <span class="math">x → −∞</span>, <strong>√(x²) = |x| = −x</strong> (NOT +x!). That flips the sign of horizontal asymptotes with square roots.
+          When $x \to -\infty$, <strong>$\sqrt{x^2} = |x| = -x$</strong> (NOT $+x$). That flips the sign of horizontal asymptotes containing square roots.
         </div>
       </div>
 
@@ -701,29 +692,31 @@
       <div class="teach-grid">
         <div class="teach-card">
           <h3>Spot the hidden derivative</h3>
-          <p>When a limit looks ugly, check if it's just <span class="math">f'(a)</span> in disguise — never expand it!</p>
-          <code class="formula">f'(a) = lim(h→0) [f(a+h) − f(a)] / h
-f'(a) = lim(x→a) [f(x) − f(a)] / (x − a)</code>
-          <p><strong>Differentiable ⇒ Continuous</strong>, always. Continuous does NOT guarantee differentiable (corners <span class="math">|x|</span>, cusps <span class="math">x^(2/3)</span>, vertical tangents <span class="math">x^(1/3)</span>).</p>
+          <p>When a limit looks ugly, check if it's just $f'(a)$ in disguise — never expand it:</p>
+          <div class="formula-box">
+            $$f'(a) = \lim_{h \to 0}\frac{f(a+h) - f(a)}{h} = \lim_{x \to a}\frac{f(x) - f(a)}{x - a}$$
+          </div>
+          <p><strong>Differentiable $\Rightarrow$ Continuous</strong>, always. Continuous does NOT guarantee differentiable (corners $|x|$, cusps $x^{2/3}$, vertical tangents $x^{1/3}$).</p>
         </div>
 
         <div class="teach-card">
           <h3>Product, Quotient &amp; Tangent Line</h3>
-          <code class="formula">(fg)' = f'g + fg'
-(f/g)' = (f'g − fg') / g²
-Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
-          <p><strong>Horizontal tangent</strong> means <span class="math">f'(x) = 0</span>. <strong>Normal line</strong> uses slope <span class="math">−1 / f'(a)</span>.</p>
+          <div class="formula-box">
+            $$(fg)' = f'g + fg' \qquad \left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}$$
+            $$\text{Tangent at } x = a:\quad y - f(a) = f'(a)(x - a)$$
+          </div>
+          <p><strong>Horizontal tangent</strong> means $f'(x) = 0$. <strong>Normal line</strong> uses slope $-\dfrac{1}{f'(a)}$.</p>
         </div>
       </div>
 
       <div class="callout-row">
         <div class="callout is-rubric">
           <span class="callout-label">Fast Exam Win</span>
-          On AP finals, you do <strong>NOT</strong> need to simplify tangent lines into <span class="math">y = mx + b</span> on FRQs — point-slope <span class="math">y − y₁ = m(x − x₁)</span> gets full credit and avoids algebra errors!
+          On AP FRQs, you do <strong>NOT</strong> need to simplify tangent lines into $y = mx + b$ — point-slope $y - y_1 = m(x - x_1)$ gets full credit and avoids algebra slips.
         </div>
         <div class="callout is-trap">
           <span class="callout-label">#1 Trap to Avoid</span>
-          In the Quotient Rule, order matters! Always <strong>low d-high MINUS high d-low</strong> over low squared — and remember derivatives of <strong>co-</strong>trig functions (<span class="math">cos, cot, csc</span>) are all <strong>negative</strong>.
+          In the Quotient Rule, order matters: always $f'g - fg'$ over $g^2$ — and every <strong>co-</strong>trig derivative ($\cos x, \cot x, \csc x$) is <strong>negative</strong>.
         </div>
       </div>
 
@@ -748,26 +741,30 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
       <div class="teach-grid">
         <div class="teach-card">
           <h3>Chain Rule &amp; Implicit Differentiation</h3>
-          <code class="formula">d/dx [f(g(x))] = f'(g(x)) · g'(x)</code>
-          <p><strong>Implicit recipe:</strong> Differentiate term-by-term w.r.t. <span class="math">x</span>. Every time you take a derivative of a <span class="math">y</span> term, tack on <span class="math">dy/dx</span>. If you only need the slope at a point <span class="math">(x₀, y₀)</span>, <strong>plug the numbers in BEFORE solving for dy/dx</strong> — it's 3x faster!</p>
+          <div class="formula-box">
+            $$\frac{d}{dx}\bigl[f(g(x))\bigr] = f'(g(x))\cdot g'(x)$$
+          </div>
+          <p><strong>Implicit recipe:</strong> Differentiate term-by-term w.r.t. $x$. Every time you differentiate a $y$ term, multiply by $\frac{dy}{dx}$. If you only need the slope at a point $(x_0, y_0)$, <strong>plug the numbers in BEFORE solving for $\frac{dy}{dx}$</strong>.</p>
         </div>
 
         <div class="teach-card">
           <h3>Inverse Function &amp; Inverse Trig</h3>
-          <code class="formula">(f⁻¹)'(b) = 1 / f'(a)   where f(a) = b</code>
-          <p>Read that twice: <span class="math">b</span> is the <strong>output</strong> of <span class="math">f</span>, so first solve <span class="math">f(a) = b</span> (usually a tiny integer like 0, 1, or 2!), THEN plug <span class="math">a</span> into <span class="math">1 / f'(a)</span>.</p>
-          <code class="formula">(arcsin x)' = 1/√(1−x²)   |   (arctan x)' = 1/(1+x²)</code>
+          <div class="formula-box">
+            $$\bigl(f^{-1}\bigr)'(b) = \frac{1}{f'(a)} \quad \text{where } f(a) = b$$
+            $$\frac{d}{dx}(\arcsin x) = \frac{1}{\sqrt{1 - x^2}}, \qquad \frac{d}{dx}(\arctan x) = \frac{1}{1 + x^2}$$
+          </div>
+          <p>$b$ is the <strong>output</strong> of $f$: solve $f(a) = b$ first (usually $a \in \{0, \pm 1, \pm 2\}$), then evaluate $\frac{1}{f'(a)}$.</p>
         </div>
       </div>
 
       <div class="callout-row">
         <div class="callout is-rubric">
           <span class="callout-label">Guaranteed Table Question</span>
-          Expect a table with <span class="math">f(x), f'(x), g(x), g'(x)</span> asking for <span class="math">d/dx[f(g(x))]</span> or <span class="math">(f⁻¹)'(b)</span>. Write the symbolic rule first before grabbing numbers from the table!
+          Expect a table of $f(x), f'(x), g(x), g'(x)$ asking for $\frac{d}{dx}[f(g(x))]$ or $(f^{-1})'(b)$. Write the symbolic formula before grabbing numbers from the table.
         </div>
         <div class="callout is-trap">
           <span class="callout-label">#1 Trap to Avoid</span>
-          In implicit differentiation, <strong>xy needs the Product Rule</strong>: <span class="math">d/dx(xy) = y + x(dy/dx)</span>. And remember the derivative of a constant on the right side (like <span class="math">= 7</span>) is <strong>0</strong>, not 7!
+          In implicit differentiation, <strong>$xy$ needs the Product Rule</strong>: $\frac{d}{dx}(xy) = y + x\frac{dy}{dx}$. And the derivative of a constant on the right side (like $= 7$) is <strong>$0$</strong>!
         </div>
       </div>
 
@@ -793,32 +790,34 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         <div class="teach-card">
           <h3>Particle Motion &amp; Related Rates</h3>
           <ul>
-            <li><strong>Position → Velocity → Acceleration:</strong> <span class="math">x(t) → v(t)=x'(t) → a(t)=v'(t)</span>.</li>
-            <li><strong>Speeding up:</strong> <span class="math">v(t)</span> and <span class="math">a(t)</span> have the <strong>SAME sign</strong>.</li>
-            <li><strong>Slowing down:</strong> <span class="math">v(t)</span> and <span class="math">a(t)</span> have <strong>OPPOSITE signs</strong>.</li>
-            <li><strong>Related Rates:</strong> Write geometry formula → differentiate w.r.t. <span class="math">t</span> <em>first</em> → plug in instantaneous values last!</li>
+            <li><strong>Position $\to$ Velocity $\to$ Acceleration:</strong> $x(t) \to v(t) = x'(t) \to a(t) = v'(t)$.</li>
+            <li><strong>Speeding up:</strong> $v(t)$ and $a(t)$ have the <strong>same sign</strong> ($v \cdot a > 0$).</li>
+            <li><strong>Slowing down:</strong> $v(t)$ and $a(t)$ have <strong>opposite signs</strong> ($v \cdot a < 0$).</li>
+            <li><strong>Related Rates:</strong> Write geometry formula $\to$ differentiate w.r.t. $t$ <em>before</em> plugging in changing values $\to$ solve with units.</li>
           </ul>
         </div>
 
         <div class="teach-card">
           <h3>Linearization &amp; L'Hôpital's Rule</h3>
-          <p><strong>Tangent approximation:</strong> <span class="math">f(x) ≈ f(a) + f'(a)(x − a)</span>.</p>
+          <div class="formula-box">
+            $$L(x) = f(a) + f'(a)(x - a)$$
+          </div>
           <ul>
-            <li>Concave UP (<span class="math">f'' &gt; 0</span>) → tangent sits below → <strong>underestimate</strong>.</li>
-            <li>Concave DOWN (<span class="math">f'' &lt; 0</span>) → tangent sits above → <strong>overestimate</strong>.</li>
+            <li>Concave UP ($f'' > 0$) $\Rightarrow$ tangent lies below $\Rightarrow$ <strong>underestimate</strong>.</li>
+            <li>Concave DOWN ($f'' < 0$) $\Rightarrow$ tangent lies above $\Rightarrow$ <strong>overestimate</strong>.</li>
+            <li><strong>L'Hôpital:</strong> If $\lim f = \lim g = 0$ (or both $\pm\infty$), then $\displaystyle\lim \frac{f(x)}{g(x)} = \lim \frac{f'(x)}{g'(x)}$.</li>
           </ul>
-          <p style="margin-top:6px"><strong>L'Hôpital:</strong> Only if top → 0 &amp; bottom → 0 (or both ±∞), then <span class="math">lim f/g = lim f'/g'</span>.</p>
         </div>
       </div>
 
       <div class="callout-row">
         <div class="callout is-rubric">
           <span class="callout-label">Exact AP Rubric Phrase (L'Hôpital)</span>
-          Never write <span class="math">= 0/0</span>! Write: "Since <span class="math">lim(x→a) [top] = 0</span> and <span class="math">lim(x→a) [bottom] = 0</span>, by L'Hôpital's Rule..."
+          Never write $= \frac{0}{0}$! Write separately: "Since $\lim_{x \to a} f(x) = 0$ and $\lim_{x \to a} g(x) = 0$, by L'Hôpital's Rule..."
         </div>
         <div class="callout is-trap">
           <span class="callout-label">#1 Trap to Avoid</span>
-          In Related Rates, a ladder's length is constant (<span class="math">dL/dt = 0</span>), but sliding height <span class="math">y</span> is shrinking (<span class="math">dy/dt &lt; 0</span>). Never plug in changing numbers before differentiating!
+          In Related Rates, a ladder's length is constant ($\frac{dL}{dt} = 0$), while height $y$ shrinks ($\frac{dy}{dt} < 0$). Never substitute changing numbers before differentiating!
         </div>
       </div>
 
@@ -835,45 +834,46 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
       <div class="unit-head">
         <div>
           <div class="unit-kicker">Block 05 · 1:15–1:40 (25 min) · Unit 5</div>
-          <h2>MVT, Reading f' Graphs, Extrema &amp; Optimization</h2>
+          <h2>MVT, Reading $f'$ Graphs, Extrema &amp; Optimization</h2>
         </div>
         <button class="done-check" type="button" data-block="u5"><span>○</span> Mark block done</button>
       </div>
 
       <div class="teach-grid">
         <div class="teach-card">
-          <h3>MVT &amp; Reading a Graph of f'</h3>
-          <code class="formula">MVT: f'(c) = [f(b) − f(a)] / (b − a)</code>
-          <p><strong>When the exam gives you the graph of f':</strong></p>
+          <h3>MVT &amp; Reading a Graph of $f'$</h3>
+          <div class="formula-box">
+            $$f'(c) = \frac{f(b) - f(a)}{b - a} \quad \text{for some } c \in (a, b)$$
+          </div>
           <ul>
-            <li><span class="math">f</span> increasing ⇔ <span class="math">f'</span> is <strong>above x-axis</strong> (<span class="math">f' &gt; 0</span>)</li>
-            <li>Local max of <span class="math">f</span> ⇔ <span class="math">f'</span> crosses <strong>+ to −</strong></li>
-            <li>Local min of <span class="math">f</span> ⇔ <span class="math">f'</span> crosses <strong>− to +</strong></li>
-            <li><span class="math">f</span> concave up ⇔ <span class="math">f'</span> is <strong>rising</strong> (<span class="math">f'' &gt; 0</span>)</li>
-            <li>Inflection point of <span class="math">f</span> ⇔ <span class="math">f'</span> has a <strong>peak or valley</strong>!</li>
+            <li>$f$ increasing $\iff f'$ is <strong>above $x$-axis</strong> ($f' > 0$)</li>
+            <li>Local max of $f \iff f'$ crosses <strong>$+$ to $-$</strong></li>
+            <li>Local min of $f \iff f'$ crosses <strong>$-$ to $+$</strong></li>
+            <li>$f$ concave up $\iff f'$ is <strong>increasing</strong> ($f'' > 0$)</li>
+            <li>Inflection point of $f \iff f'$ has a <strong>local max or min</strong></li>
           </ul>
         </div>
 
         <div class="teach-card">
           <h3>Candidates Test &amp; Optimization</h3>
-          <p><strong>Absolute Max / Min on closed [a, b]:</strong></p>
+          <p><strong>Absolute Max / Min on closed $[a, b]$:</strong></p>
           <ul>
-            <li>1. Find critical points where <span class="math">f'(x) = 0</span> or DNE inside <span class="math">(a, b)</span>.</li>
-            <li>2. Plug <strong>endpoints AND critical points</strong> into the ORIGINAL <span class="math">f(x)</span>.</li>
-            <li>3. Highest value = abs max; lowest = abs min.</li>
+            <li>Find critical points where $f'(x) = 0$ or $f'(x)$ DNE inside $(a, b)$.</li>
+            <li>Evaluate the <strong>original</strong> $f(x)$ at both <strong>endpoints AND critical points</strong>.</li>
+            <li>Largest value = absolute max; smallest = absolute min.</li>
           </ul>
-          <p style="margin-top:8px"><strong>Optimization:</strong> Write what to maximize/minimize → use constraint to get 1 variable → set derivative = 0 → verify max/min!</p>
+          <p style="margin-top:8px"><strong>Optimization:</strong> Write objective formula $\to$ use constraint to reduce to 1 variable $\to$ set derivative $= 0$ $\to$ justify max/min.</p>
         </div>
       </div>
 
       <div class="callout-row">
         <div class="callout is-rubric">
           <span class="callout-label">Exact AP Rubric Phrase (MVT)</span>
-          "Because <strong>f is continuous on [a, b] and differentiable on (a, b)</strong>, by the Mean Value Theorem there exists c in (a, b) such that f'(c) = [f(b)−f(a)]/(b−a)."
+          "Because <strong>$f$ is continuous on $[a, b]$ and differentiable on $(a, b)$</strong>, by the Mean Value Theorem there exists $c \in (a, b)$ such that $f'(c) = \frac{f(b) - f(a)}{b - a}$."
         </div>
         <div class="callout is-trap">
           <span class="callout-label">#1 Trap to Avoid</span>
-          On a <span class="math">f'</span> graph, students accidentally answer as if it's <span class="math">f</span>! Circle the label <strong>"Graph of f'"</strong> on your exam paper before answering a single part.
+          On an $f'$ graph, students accidentally answer as if it's $f$! Circle the label <strong>"Graph of $f'$"</strong> on your exam before answering a single part.
         </div>
       </div>
 
@@ -917,37 +917,37 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         <div class="teach-card">
           <h3>Must-Know Derivatives</h3>
           <table class="cheat-table">
-            <tr><td>d/dx (xⁿ)</td><td>n·xⁿ⁻¹</td></tr>
-            <tr><td>d/dx (eˣ) / (aˣ)</td><td>eˣ  /  aˣ ln a</td></tr>
-            <tr><td>d/dx (ln x)</td><td>1 / x</td></tr>
-            <tr><td>d/dx (sin x) / (cos x)</td><td>cos x  /  −sin x</td></tr>
-            <tr><td>d/dx (tan x) / (sec x)</td><td>sec²x  /  sec x tan x</td></tr>
-            <tr><td>d/dx (cot x) / (csc x)</td><td>−csc²x  /  −csc x cot x</td></tr>
-            <tr><td>d/dx (arcsin x)</td><td>1 / √(1 − x²)</td></tr>
-            <tr><td>d/dx (arctan x)</td><td>1 / (1 + x²)</td></tr>
+            <tr><td>$\frac{d}{dx}(x^n)$</td><td>$nx^{n-1}$</td></tr>
+            <tr><td>$\frac{d}{dx}(e^x),\; \frac{d}{dx}(a^x)$</td><td>$e^x,\; a^x \ln a$</td></tr>
+            <tr><td>$\frac{d}{dx}(\ln x)$</td><td>$\frac{1}{x}$</td></tr>
+            <tr><td>$\frac{d}{dx}(\sin x),\; \frac{d}{dx}(\cos x)$</td><td>$\cos x,\; -\sin x$</td></tr>
+            <tr><td>$\frac{d}{dx}(\tan x),\; \frac{d}{dx}(\sec x)$</td><td>$\sec^2 x,\; \sec x \tan x$</td></tr>
+            <tr><td>$\frac{d}{dx}(\cot x),\; \frac{d}{dx}(\csc x)$</td><td>$-\csc^2 x,\; -\csc x \cot x$</td></tr>
+            <tr><td>$\frac{d}{dx}(\arcsin x)$</td><td>$\frac{1}{\sqrt{1 - x^2}}$</td></tr>
+            <tr><td>$\frac{d}{dx}(\arctan x)$</td><td>$\frac{1}{1 + x^2}$</td></tr>
           </table>
         </div>
 
         <div class="teach-card">
           <h3>Theorem Hypotheses (Don't Forget!)</h3>
           <table class="cheat-table">
-            <tr><td>IVT (value)</td><td>continuous on [a, b]</td></tr>
-            <tr><td>EVT (abs extrema)</td><td>continuous on [a, b]</td></tr>
-            <tr><td>MVT (slope)</td><td>cont [a,b] + diff (a,b)</td></tr>
-            <tr><td>Rolle's (f'=0)</td><td>MVT + f(a) = f(b)</td></tr>
-            <tr><td>L'Hôpital</td><td>lim top = lim bot = 0 or ±∞</td></tr>
+            <tr><td>IVT (value)</td><td>continuous on $[a, b]$</td></tr>
+            <tr><td>EVT (abs extrema)</td><td>continuous on $[a, b]$</td></tr>
+            <tr><td>MVT (slope)</td><td>cont. $[a,b]$, diff. $(a,b)$</td></tr>
+            <tr><td>Rolle's ($f'=0$)</td><td>MVT + $f(a) = f(b)$</td></tr>
+            <tr><td>L'Hôpital</td><td>$\lim f = \lim g = 0$ or $\pm\infty$</td></tr>
           </table>
-          <p style="margin-top:10px"><strong>Second Derivative Test:</strong> If <span class="math">f'(c) = 0</span> and <span class="math">f''(c) &lt; 0</span> → local <strong>MAX</strong>. If <span class="math">f''(c) &gt; 0</span> → local <strong>MIN</strong>.</p>
+          <p style="margin-top:10px"><strong>Second Derivative Test:</strong> If $f'(c) = 0$ and $f''(c) < 0 \Rightarrow$ local <strong>MAX</strong>. If $f''(c) > 0 \Rightarrow$ local <strong>MIN</strong>.</p>
         </div>
 
         <div class="teach-card">
           <h3>The 5 Instant Justifications</h3>
           <ul>
-            <li><strong>Local max:</strong> "<span class="math">f'</span> changes from positive to negative at <span class="math">x = c</span>."</li>
-            <li><strong>Inflection pt:</strong> "<span class="math">f''</span> changes sign at <span class="math">x = c</span>" (or "<span class="math">f'</span> changes from inc to dec").</li>
-            <li><strong>Speeding up:</strong> "<span class="math">v(t)</span> and <span class="math">a(t)</span> have the same sign."</li>
-            <li><strong>Overestimate:</strong> "Tangent line lies above curve because <span class="math">f'' &lt; 0</span> (concave down)."</li>
-            <li><strong>Abs max/min:</strong> "By the Candidates Test on <span class="math">[a, b]</span>..." (show table of endpoints + crit pts!).</li>
+            <li><strong>Local max:</strong> "$f'$ changes from positive to negative at $x = c$."</li>
+            <li><strong>Inflection pt:</strong> "$f''$ changes sign at $x = c$" (or "$f'$ changes from inc. to dec.").</li>
+            <li><strong>Speeding up:</strong> "$v(t)$ and $a(t)$ have the same sign."</li>
+            <li><strong>Overestimate:</strong> "Tangent lies above curve because $f'' < 0$ (concave down)."</li>
+            <li><strong>Abs max/min:</strong> "By the Candidates Test on $[a, b]$..." (show table of endpoints + crit pts!).</li>
           </ul>
         </div>
       </div>
@@ -955,6 +955,8 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
   </main>
 
   <script>
+    const raw = String.raw;
+
     const QUESTIONS = [
       // UNIT 1
       {
@@ -962,13 +964,13 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u1',
         tag: 'Q01 · Piecewise Continuity',
         odds: '95% chance',
-        prompt: 'Find the value of k that makes f(x) = { kx² − 3 for x ≤ 2;  3x + k for x > 2 } continuous at x = 2.',
-        choices: ['k = 1', 'k = 2', 'k = 3', 'k = 9'],
+        prompt: raw`Find the value of $k$ that makes $f(x)$ continuous at $x = 2$: $$f(x) = \begin{cases} kx^2 - 3, & x \le 2 \\ 3x + k, & x > 2 \end{cases}$$`,
+        choices: [raw`$k = 1$`, raw`$k = 2$`, raw`$k = 3$`, raw`$k = 9$`],
         answer: 2,
         solution: [
-          'For continuity at x = 2, set the left-hand limit equal to the right-hand limit:',
-          'Left limit = f(2) = k(2)² − 3 = 4k − 3.  Right limit = 3(2) + k = 6 + k.',
-          '4k − 3 = 6 + k  ⇒  3k = 9  ⇒  <strong>k = 3</strong>. (Check: both sides equal 9.)'
+          raw`For continuity at $x = 2$, set the left-hand limit equal to the right-hand limit:`,
+          raw`$$\lim_{x \to 2^-} f(x) = f(2) = k(2)^2 - 3 = 4k - 3, \qquad \lim_{x \to 2^+} f(x) = 3(2) + k = 6 + k$$`,
+          raw`Solve: $4k - 3 = 6 + k \implies 3k = 9 \implies$ <strong>$k = 3$</strong>. (Both sides equal $9$.)`
         ]
       },
       {
@@ -976,13 +978,12 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u1',
         tag: 'Q02 · Limit at −∞ (Sign Trap)',
         odds: '85% chance',
-        prompt: 'Evaluate lim(x → −∞) [ √(9x² + 5) / (2x − 1) ].',
-        choices: ['3/2', '−3/2', '9/2', 'Does not exist'],
+        prompt: raw`Evaluate the limit: $$\lim_{x \to -\infty} \frac{\sqrt{9x^2 + 5}}{2x - 1}$$`,
+        choices: [raw`$\dfrac{3}{2}$`, raw`$-\dfrac{3}{2}$`, raw`$\dfrac{9}{2}$`, 'Does not exist'],
         answer: 1,
         solution: [
-          'As x → −∞, x is NEGATIVE, so √(x²) = |x| = <strong>−x</strong>.',
-          'Top behaves like √(9x²) = 3|x| = −3x. Bottom behaves like 2x.',
-          'Ratio: (−3x) / (2x) = <strong>−3/2</strong>.'
+          raw`As $x \to -\infty$, $x < 0$, so $\sqrt{x^2} = |x| = \mathbf{-x}$.`,
+          raw`$$\lim_{x \to -\infty} \frac{\sqrt{9x^2 + 5}}{2x - 1} = \lim_{x \to -\infty} \frac{-x\sqrt{9 + \frac{5}{x^2}}}{x\left(2 - \frac{1}{x}\right)} = \mathbf{-\frac{3}{2}}$$`
         ]
       },
       {
@@ -990,12 +991,12 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u1',
         tag: 'Q03 · Special Trig Limit',
         odds: '80% chance',
-        prompt: 'Evaluate lim(x → 0) [ sin(5x) / (3x) ].',
-        choices: ['0', '3/5', '5/3', '1'],
+        prompt: raw`Evaluate the trigonometric limit: $$\lim_{x \to 0} \frac{\sin(5x)}{3x}$$`,
+        choices: [raw`$0$`, raw`$\dfrac{3}{5}$`, raw`$\dfrac{5}{3}$`, raw`$1$`],
         answer: 2,
         solution: [
-          'Rewrite using the must-know limit lim(u→0) sin(u)/u = 1:',
-          'sin(5x) / (3x) = (5/3) · [sin(5x) / (5x)] → (5/3) · 1 = <strong>5/3</strong>.'
+          raw`Rewrite using $\displaystyle\lim_{u \to 0}\frac{\sin u}{u} = 1$:`,
+          raw`$$\lim_{x \to 0}\frac{\sin(5x)}{3x} = \frac{5}{3}\lim_{x \to 0}\frac{\sin(5x)}{5x} = \frac{5}{3}(1) = \mathbf{\frac{5}{3}}$$`
         ]
       },
 
@@ -1005,12 +1006,12 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u2',
         tag: 'Q04 · Hidden Limit Definition',
         odds: '95% chance',
-        prompt: 'Evaluate lim(h → 0) [ sin(π/3 + h) − √3/2 ] / h.',
-        choices: ['1/2', '√3/2', '−1/2', '0'],
+        prompt: raw`Evaluate the limit by recognizing a derivative: $$\lim_{h \to 0} \frac{\sin\left(\frac{\pi}{3} + h\right) - \frac{\sqrt{3}}{2}}{h}$$`,
+        choices: [raw`$\dfrac{1}{2}$`, raw`$\dfrac{\sqrt{3}}{2}$`, raw`$-\dfrac{1}{2}$`, raw`$0$`],
         answer: 0,
         solution: [
-          'Recognize [f(a + h) − f(a)] / h where f(x) = sin(x) and a = π/3 (since sin(π/3) = √3/2).',
-          'So this limit is literally f\'(π/3) = cos(π/3) = <strong>1/2</strong>.'
+          raw`Match $\displaystyle\lim_{h \to 0}\frac{f(a+h) - f(a)}{h}$ with $f(x) = \sin x$ and $a = \frac{\pi}{3}$ (since $\sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}$).`,
+          raw`Therefore the limit equals $f'\!\left(\frac{\pi}{3}\right) = \cos\!\left(\frac{\pi}{3}\right) = \mathbf{\frac{1}{2}}$.`
         ]
       },
       {
@@ -1018,16 +1019,16 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u2',
         tag: 'Q05 · Table Quotient Rule',
         odds: '90% chance',
-        prompt: 'Using the table below, find h\'(2) if h(x) = f(x) / g(x).',
+        prompt: raw`Using the table below, find $h'(2)$ if $h(x) = \dfrac{f(x)}{g(x)}$.`,
         table: {
-          headers: ['x', 'f(x)', 'f\'(x)', 'g(x)', 'g\'(x)'],
-          rows: [['2', '3', '−1', '4', '2']]
+          headers: [raw`$x$`, raw`$f(x)$`, raw`$f'(x)$`, raw`$g(x)$`, raw`$g'(x)$`],
+          rows: [[raw`$2$`, raw`$3$`, raw`$-1$`, raw`$4$`, raw`$2$`]]
         },
-        choices: ['−1/2', '−5/8', '5/8', '−1/8'],
+        choices: [raw`$-\dfrac{1}{2}$`, raw`$-\dfrac{5}{8}$`, raw`$\dfrac{5}{8}$`, raw`$-\dfrac{1}{8}$`],
         answer: 1,
         solution: [
-          'Quotient Rule: h\'(2) = [f\'(2)g(2) − f(2)g\'(2)] / [g(2)]².',
-          'Plug in: [(−1)(4) − (3)(2)] / 4² = (−4 − 6) / 16 = −10/16 = <strong>−5/8</strong>.'
+          raw`Quotient Rule: $h'(2) = \dfrac{f'(2)g(2) - f(2)g'(2)}{\bigl[g(2)\bigr]^2}$.`,
+          raw`$$h'(2) = \frac{(-1)(4) - (3)(2)}{4^2} = \frac{-4 - 6}{16} = -\frac{10}{16} = \mathbf{-\frac{5}{8}}$$`
         ]
       },
       {
@@ -1035,13 +1036,13 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u2',
         tag: 'Q06 · Tangent Line Equation',
         odds: '95% chance',
-        prompt: 'Find the equation of the tangent line to f(x) = x³ − 3x² + 2 at x = 1.',
-        choices: ['y = −3x + 3', 'y = −3x − 3', 'y = 3x − 3', 'y = −3x + 2'],
+        prompt: raw`Find the equation of the line tangent to $f(x) = x^3 - 3x^2 + 2$ at $x = 1$.`,
+        choices: [raw`$y = -3x + 3$`, raw`$y = -3x - 3$`, raw`$y = 3x - 3$`, raw`$y = -3x + 2$`],
         answer: 0,
         solution: [
-          'Point: f(1) = 1 − 3 + 2 = 0 → point is (1, 0).',
-          'Slope: f\'(x) = 3x² − 6x → f\'(1) = 3 − 6 = −3.',
-          'Point-slope: y − 0 = −3(x − 1) ⇒ <strong>y = −3x + 3</strong>.'
+          raw`Point: $f(1) = 1 - 3 + 2 = 0 \implies (1, 0)$.`,
+          raw`Slope: $f'(x) = 3x^2 - 6x \implies f'(1) = 3 - 6 = -3$.`,
+          raw`Point-slope form: $y - 0 = -3(x - 1) \implies$ <strong>$y = -3x + 3$</strong>.`
         ]
       },
 
@@ -1051,20 +1052,20 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u3',
         tag: 'Q07 · Table Chain Rule',
         odds: '95% chance',
-        prompt: 'Let h(x) = f(g(x)). Using the values below, find h\'(3).',
+        prompt: raw`Let $h(x) = f(g(x))$. Using the table below, find $h'(3)$.`,
         table: {
-          headers: ['x', 'g(x)', 'g\'(x)', 'f(x)', 'f\'(x)'],
+          headers: [raw`$x$`, raw`$g(x)$`, raw`$g'(x)$`, raw`$f(x)$`, raw`$f'(x)$`],
           rows: [
-            ['2', '4', '−1', '7', '−4'],
-            ['3', '2', '5', '1', '6']
+            [raw`$2$`, raw`$4$`, raw`$-1$`, raw`$7$`, raw`$-4$`],
+            [raw`$3$`, raw`$2$`, raw`$5$`, raw`$1$`, raw`$6$`]
           ]
         },
-        choices: ['30', '−20', '−4', '12'],
+        choices: [raw`$30$`, raw`$-20$`, raw`$-4$`, raw`$12$`],
         answer: 1,
         solution: [
-          'Chain Rule: h\'(3) = f\'(g(3)) · g\'(3).',
-          'First look up g(3) = 2 and g\'(3) = 5.',
-          'Then look up f\'(2) = −4 (NOT f\'(3)!). Multiply: (−4)(5) = <strong>−20</strong>.'
+          raw`Chain Rule: $h'(3) = f'\bigl(g(3)\bigr)\cdot g'(3)$.`,
+          raw`From the table, $g(3) = 2$ and $g'(3) = 5$, so we need $f'(2) = -4$ (not $f'(3)$!).`,
+          raw`$$h'(3) = f'(2)\cdot 5 = (-4)(5) = \mathbf{-20}$$`
         ]
       },
       {
@@ -1072,13 +1073,13 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u3',
         tag: 'Q08 · Implicit Differentiation',
         odds: '90% chance',
-        prompt: 'If x² + xy + y² = 7, find dy/dx at the point (1, 2).',
-        choices: ['−4/5', '−3/5', '4/5', '−2/3'],
+        prompt: raw`If $x^2 + xy + y^2 = 7$, find $\dfrac{dy}{dx}$ at the point $(1, 2)$.`,
+        choices: [raw`$-\dfrac{4}{5}$`, raw`$-\dfrac{3}{5}$`, raw`$\dfrac{4}{5}$`, raw`$-\dfrac{2}{3}$`],
         answer: 0,
         solution: [
-          'Differentiate w.r.t. x (use Product Rule on xy!): 2x + (y + x·dy/dx) + 2y·dy/dx = 0.',
-          'Plug in (1, 2) immediately: 2(1) + 2 + 1·dy/dx + 4·dy/dx = 0.',
-          '4 + 5·dy/dx = 0 ⇒ <strong>dy/dx = −4/5</strong>.'
+          raw`Differentiate w.r.t. $x$ (use Product Rule on $xy$): $2x + \left(y + x\frac{dy}{dx}\right) + 2y\frac{dy}{dx} = 0$.`,
+          raw`Plug in $(1, 2)$ immediately: $2(1) + 2 + 1\frac{dy}{dx} + 4\frac{dy}{dx} = 0$.`,
+          raw`$$4 + 5\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = \mathbf{-\frac{4}{5}}$$`
         ]
       },
       {
@@ -1086,13 +1087,13 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u3',
         tag: 'Q09 · Inverse Function Derivative',
         odds: '85% chance',
-        prompt: 'Let f(x) = x³ + 2x + 1. Find (f⁻¹)\'(4).',
-        choices: ['1/50', '1/5', '5', '1/3'],
+        prompt: raw`Let $f(x) = x^3 + 2x + 1$. Find $\bigl(f^{-1}\bigr)'(4)$.`,
+        choices: [raw`$\dfrac{1}{50}$`, raw`$\dfrac{1}{5}$`, raw`$5$`, raw`$\dfrac{1}{3}$`],
         answer: 1,
         solution: [
-          'Formula: (f⁻¹)\'(4) = 1 / f\'(a), where f(a) = 4.',
-          'Test small integers: f(1) = 1³ + 2(1) + 1 = 4 ⇒ so a = 1.',
-          'f\'(x) = 3x² + 2 ⇒ f\'(1) = 5 ⇒ (f⁻¹)\'(4) = <strong>1/5</strong>. (Trap: plugging 4 into f\' gives 1/50!)'
+          raw`Use $\bigl(f^{-1}\bigr)'(4) = \dfrac{1}{f'(a)}$, where $f(a) = 4$.`,
+          raw`Test small integers: $f(1) = 1^3 + 2(1) + 1 = 4 \implies a = 1$.`,
+          raw`$f'(x) = 3x^2 + 2 \implies f'(1) = 5 \implies \bigl(f^{-1}\bigr)'(4) = \mathbf{\dfrac{1}{5}}$. (Trap: plugging $4$ into $f'$ gives $\frac{1}{50}$!)`
         ]
       },
 
@@ -1102,13 +1103,18 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u4',
         tag: 'Q10 · Particle Speeding Up / Slowing Down',
         odds: '90% chance',
-        prompt: 'A particle moves along the x-axis with position x(t) = t³ − 6t² + 9t. At t = 2.5, is it speeding up or slowing down?',
-        choices: ['Speeding up (v > 0, a > 0)', 'Speeding up (v < 0, a < 0)', 'Slowing down (v < 0, a > 0)', 'Slowing down (v > 0, a < 0)'],
+        prompt: raw`A particle moves along the $x$-axis with position $x(t) = t^3 - 6t^2 + 9t$. At $t = 2.5$, is the particle speeding up or slowing down?`,
+        choices: [
+          raw`Speeding up ($v > 0,\; a > 0$)`,
+          raw`Speeding up ($v < 0,\; a < 0$)`,
+          raw`Slowing down ($v < 0,\; a > 0$)`,
+          raw`Slowing down ($v > 0,\; a < 0$)`
+        ],
         answer: 2,
         solution: [
-          'v(t) = 3t² − 12t + 9 = 3(t − 1)(t − 3) ⇒ v(2.5) = 3(1.5)(−0.5) = −2.25 < 0.',
-          'a(t) = 6t − 12 ⇒ a(2.5) = 15 − 12 = +3 > 0.',
-          'Because v(2.5) and a(2.5) have <strong>opposite signs</strong>, the particle is <strong>slowing down</strong>.'
+          raw`$v(t) = 3t^2 - 12t + 9 = 3(t - 1)(t - 3) \implies v(2.5) = 3(1.5)(-0.5) = -2.25 < 0$.`,
+          raw`$a(t) = 6t - 12 \implies a(2.5) = 15 - 12 = +3 > 0$.`,
+          raw`Because $v(2.5)$ and $a(2.5)$ have <strong>opposite signs</strong>, the particle is <strong>slowing down</strong>.`
         ]
       },
       {
@@ -1116,13 +1122,13 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u4',
         tag: 'Q11 · Related Rates (Sliding Ladder)',
         odds: '90% chance',
-        prompt: 'A 10-ft ladder leans against a vertical wall. The base slides away at 2 ft/s. How fast is the top sliding down when the base is 6 ft from the wall?',
-        choices: ['−1.5 ft/s', '−2.0 ft/s', '−0.75 ft/s', '−3.0 ft/s'],
+        prompt: raw`A $10\text{ ft}$ ladder leans against a vertical wall. The base slides away at $\dfrac{dx}{dt} = 2\text{ ft/s}$. Find $\dfrac{dy}{dt}$ when $x = 6\text{ ft}$.`,
+        choices: [raw`$-1.5\text{ ft/s}$`, raw`$-2.0\text{ ft/s}$`, raw`$-0.75\text{ ft/s}$`, raw`$-3.0\text{ ft/s}$`],
         answer: 0,
         solution: [
-          'Equation: x² + y² = 10² = 100. Differentiate w.r.t. t: 2x(dx/dt) + 2y(dy/dt) = 0 ⇒ x(dx/dt) + y(dy/dt) = 0.',
-          'When x = 6, Pythagorean theorem gives y = √(100 − 36) = 8.',
-          'Plug in: 6(2) + 8(dy/dt) = 0 ⇒ dy/dt = −12/8 = <strong>−1.5 ft/s</strong>.'
+          raw`Relate variables: $x^2 + y^2 = 10^2 = 100$. Differentiate w.r.t. $t$: $2x\frac{dx}{dt} + 2y\frac{dy}{dt} = 0 \implies x\frac{dx}{dt} + y\frac{dy}{dt} = 0$.`,
+          raw`When $x = 6$, $y = \sqrt{100 - 36} = 8\text{ ft}$.`,
+          raw`$$6(2) + 8\frac{dy}{dt} = 0 \implies \frac{dy}{dt} = -\frac{12}{8} = \mathbf{-1.5\text{ ft/s}}$$`
         ]
       },
       {
@@ -1130,13 +1136,13 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u4',
         tag: 'Q12 · L\'Hôpital\'s Rule (Double Apply)',
         odds: '85% chance',
-        prompt: 'Evaluate lim(x → 0) [ (e^(2x) − 1 − 2x) / x² ].',
-        choices: ['0', '1', '2', '4'],
+        prompt: raw`Evaluate the limit: $$\lim_{x \to 0} \frac{e^{2x} - 1 - 2x}{x^2}$$`,
+        choices: [raw`$0$`, raw`$1$`, raw`$2$`, raw`$4$`],
         answer: 2,
         solution: [
-          'Check: lim(top) = 1 − 1 − 0 = 0 and lim(bottom) = 0 → L\'Hôpital applies.',
-          '1st time: lim(x→0) [2e^(2x) − 2] / (2x). Still 0 over 0!',
-          '2nd time: lim(x→0) [4e^(2x)] / 2 = 4/2 = <strong>2</strong>.'
+          raw`Verify hypotheses: $\lim_{x \to 0}(e^{2x} - 1 - 2x) = 0$ and $\lim_{x \to 0} x^2 = 0$. Apply L'Hôpital:`,
+          raw`$$\lim_{x \to 0}\frac{2e^{2x} - 2}{2x}$$`,
+          raw`Still $0$ over $0$, so apply L'Hôpital a second time: $\displaystyle\lim_{x \to 0}\frac{4e^{2x}}{2} = \frac{4}{2} = \mathbf{2}$.`
         ]
       },
 
@@ -1146,13 +1152,13 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u5',
         tag: 'Q13 · Mean Value Theorem',
         odds: '90% chance',
-        prompt: 'Find the value c ∈ (0, 2) guaranteed by the Mean Value Theorem for f(x) = x³ − 3x on [0, 2].',
-        choices: ['c = 1', 'c = 2/√3', 'c = √2', 'c = 4/3'],
+        prompt: raw`Find the value $c \in (0, 2)$ guaranteed by the Mean Value Theorem for $f(x) = x^3 - 3x$ on $[0, 2]$.`,
+        choices: [raw`$c = 1$`, raw`$c = \dfrac{2}{\sqrt{3}}$`, raw`$c = \sqrt{2}$`, raw`$c = \dfrac{4}{3}$`],
         answer: 1,
         solution: [
-          'f is a polynomial, so continuous on [0, 2] and differentiable on (0, 2).',
-          'Average rate = [f(2) − f(0)] / (2 − 0) = [(8 − 6) − 0] / 2 = 1.',
-          'Set f\'(c) = 1: 3c² − 3 = 1 ⇒ 3c² = 4 ⇒ c² = 4/3 ⇒ <strong>c = 2/√3</strong> (≈ 1.155, inside (0, 2)).'
+          raw`$f$ is a polynomial, so continuous on $[0, 2]$ and differentiable on $(0, 2)$.`,
+          raw`Average rate of change: $\dfrac{f(2) - f(0)}{2 - 0} = \dfrac{(8 - 6) - 0}{2} = 1$.`,
+          raw`Set $f'(c) = 1$: $3c^2 - 3 = 1 \implies 3c^2 = 4 \implies c = \mathbf{\dfrac{2}{\sqrt{3}}} \approx 1.155 \in (0, 2)$.`
         ]
       },
       {
@@ -1160,18 +1166,18 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u5',
         tag: 'Q14 · Reading the Graph of f\'',
         odds: '99% chance',
-        prompt: 'The graph below shows f\'(x) (the DERIVATIVE of f). Where does f have a local minimum, and where does f have an inflection point?',
+        prompt: raw`The graph below shows $y = f'(x)$ (the <strong>derivative</strong> of $f$). Where does $f$ have a local minimum, and where does $f$ have a point of inflection?`,
         svg: true,
         choices: [
-          'Local min at x = 1; inflection at x = 3',
-          'Local min at x = 3; inflection at x = 1',
-          'Local min at x = −1; inflection at x = 1',
-          'Local min at x = 3; inflection at x = −1 and x = 3'
+          raw`Local min at $x = 1$; inflection at $x = 3$`,
+          raw`Local min at $x = 3$; inflection at $x = 1$`,
+          raw`Local min at $x = -1$; inflection at $x = 1$`,
+          raw`Local min at $x = 3$; inflection at $x = -1$ and $x = 3$`
         ],
         answer: 1,
         solution: [
-          '<strong>Local min of f</strong> occurs where f\' crosses from <strong>negative to positive</strong> → at <strong>x = 3</strong>. (At x = −1, f\' goes + to −, so that\'s a local MAX.)',
-          '<strong>Inflection point of f</strong> occurs where f\' switches from decreasing to increasing (a valley/peak of f\') → at <strong>x = 1</strong>.'
+          raw`<strong>Local min of $f$</strong> occurs where $f'$ crosses from <strong>negative to positive</strong> $\implies$ <strong>$x = 3$</strong>. (At $x = -1$, $f'$ goes $+$ to $-$, which is a local max.)`,
+          raw`<strong>Point of inflection of $f$</strong> occurs where $f'$ changes from decreasing to increasing (a valley or peak of $f'$) $\implies$ <strong>$x = 1$</strong>.`
         ]
       },
       {
@@ -1179,18 +1185,18 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u5',
         tag: 'Q15 · Candidates Test (Absolute Extrema)',
         odds: '95% chance',
-        prompt: 'Find the absolute maximum and absolute minimum VALUES of f(x) = x³ − 3x² − 9x + 5 on [−2, 4].',
+        prompt: raw`Find the absolute maximum and absolute minimum <strong>values</strong> of $f(x) = x^3 - 3x^2 - 9x + 5$ on $[-2, 4]$.`,
         choices: [
-          'Max = 10, Min = −22',
-          'Max = 10, Min = −15',
-          'Max = 5, Min = −22',
-          'Max = 3, Min = −15'
+          raw`$\text{Max} = 10,\; \text{Min} = -22$`,
+          raw`$\text{Max} = 10,\; \text{Min} = -15$`,
+          raw`$\text{Max} = 5,\; \text{Min} = -22$`,
+          raw`$\text{Max} = 3,\; \text{Min} = -15$`
         ],
         answer: 0,
         solution: [
-          'Critical points: f\'(x) = 3x² − 6x − 9 = 3(x − 3)(x + 1) = 0 ⇒ x = −1, 3 (both in [−2, 4]).',
-          'Test all 4 candidates in f(x): f(−2) = 3, f(−1) = <strong>10</strong>, f(3) = <strong>−22</strong>, f(4) = −15.',
-          'Absolute max value = <strong>10</strong> (at x = −1); absolute min value = <strong>−22</strong> (at x = 3).'
+          raw`Critical points: $f'(x) = 3x^2 - 6x - 9 = 3(x - 3)(x + 1) = 0 \implies x = -1,\; 3$ (both inside $[-2, 4]$).`,
+          raw`Evaluate all 4 candidates in $f(x)$: $f(-2) = 3$, $f(-1) = \mathbf{10}$, $f(3) = \mathbf{-22}$, $f(4) = -15$.`,
+          raw`Absolute max value $= \mathbf{10}$ (at $x = -1$); absolute min value $= \mathbf{-22}$ (at $x = 3$).`
         ]
       },
       {
@@ -1198,13 +1204,13 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u5',
         tag: 'Q16 · Optimization (River Fence)',
         odds: '85% chance',
-        prompt: 'You have 200 ft of fencing to enclose a rectangular yard using a straight river as one side (no fence needed on the river side). What is the maximum possible area?',
-        choices: ['2500 ft²', '4000 ft²', '5000 ft²', '10000 ft²'],
+        prompt: raw`You have $200\text{ ft}$ of fencing to enclose a rectangular yard using a straight river as one side ($2x + y = 200$). What is the maximum possible area $A = xy$?`,
+        choices: [raw`$2500\text{ ft}^2$`, raw`$4000\text{ ft}^2$`, raw`$5000\text{ ft}^2$`, raw`$10000\text{ ft}^2$`],
         answer: 2,
         solution: [
-          'Constraint: 2x + y = 200 ⇒ y = 200 − 2x.  Objective: A(x) = xy = 200x − 2x².',
-          'A\'(x) = 200 − 4x = 0 ⇒ x = 50 ft, so y = 200 − 100 = 100 ft. (A\'\' = −4 < 0 confirms max.)',
-          'Max Area = 50 × 100 = <strong>5000 ft²</strong>.'
+          raw`Substitute $y = 200 - 2x$ into $A = xy$: $A(x) = 200x - 2x^2$.`,
+          raw`Set $A'(x) = 200 - 4x = 0 \implies x = 50\text{ ft}$, so $y = 100\text{ ft}$. Since $A''(x) = -4 < 0$, this is a maximum.`,
+          raw`$$A_{\max} = 50 \times 100 = \mathbf{5000\text{ ft}^2}$$`
         ]
       },
 
@@ -1214,17 +1220,17 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u6',
         tag: 'Q17 · Tangent Line Over/Underestimate',
         odds: '90% chance',
-        prompt: 'Given f(2) = 5, f\'(2) = 3, and f\'\'(x) < 0 near x = 2, use the tangent line at x = 2 to approximate f(2.1). Is it an over- or underestimate?',
+        prompt: raw`Given $f(2) = 5$, $f'(2) = 3$, and $f''(x) < 0$ near $x = 2$, use the tangent line at $x = 2$ to approximate $f(2.1)$. Is it an overestimate or underestimate?`,
         choices: [
-          '5.3, overestimate',
-          '5.3, underestimate',
-          '4.7, overestimate',
-          '5.6, underestimate'
+          raw`$5.3$, overestimate`,
+          raw`$5.3$, underestimate`,
+          raw`$4.7$, overestimate`,
+          raw`$5.6$, underestimate`
         ],
         answer: 0,
         solution: [
-          'L(2.1) = f(2) + f\'(2)(2.1 − 2) = 5 + 3(0.1) = <strong>5.3</strong>.',
-          'Because f\'\'(x) < 0, f is <strong>concave down</strong>, so the tangent line lies <strong>above</strong> the curve ⇒ <strong>overestimate</strong>.'
+          raw`$$L(2.1) = f(2) + f'(2)(2.1 - 2) = 5 + 3(0.1) = \mathbf{5.3}$$`,
+          raw`Because $f''(x) < 0$, $f$ is <strong>concave down</strong>, so the tangent line lies <strong>above</strong> the curve $\implies$ <strong>overestimate</strong>.`
         ]
       },
       {
@@ -1232,18 +1238,18 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
         unit: 'u6',
         tag: 'Q18 · Inflection Point Sign-Change Trap',
         odds: '90% chance',
-        prompt: 'Suppose f\'\'(x) = x²(x − 3). At which x-value(s) does the graph of f have a point of inflection?',
+        prompt: raw`Suppose $f''(x) = x^2(x - 3)$. At which $x$-value(s) does the graph of $f$ have a point of inflection?`,
         choices: [
-          'x = 0 and x = 3',
-          'x = 3 only',
-          'x = 0 only',
+          raw`$x = 0$ and $x = 3$`,
+          raw`$x = 3$ only`,
+          raw`$x = 0$ only`,
           'Neither'
         ],
         answer: 1,
         solution: [
-          'Set f\'\'(x) = 0 ⇒ possible points x = 0, 3. Now check SIGN CHANGES:',
-          'For x < 0: (+)(−) = −.  For 0 < x < 3: (+)(−) = −.  For x > 3: (+)(+) = +.',
-          'f\'\' does NOT change sign at x = 0 (even power x² stays positive!), so inflection point is at <strong>x = 3 only</strong>.'
+          raw`$f''(x) = 0 \implies x = 0,\; 3$. Now test the <strong>sign</strong> of $f''(x) = x^2(x - 3)$:`,
+          raw`For $x < 0$: $(+)(-) = -$. For $0 < x < 3$: $(+)(-) = -$. For $x > 3$: $(+)(+) = +$.`,
+          raw`$f''$ does <strong>not</strong> change sign at $x = 0$ (even power $x^2 \ge 0$), so there is an inflection point at <strong>$x = 3$ only</strong>.`
         ]
       }
     ];
@@ -1258,9 +1264,9 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
+        const rawStore = localStorage.getItem(STORE_KEY);
+        if (rawStore) {
+          const parsed = JSON.parse(rawStore);
           return {
             seconds: typeof parsed.seconds === 'number' ? parsed.seconds : DEFAULT_SECONDS,
             answers: parsed.answers || {},
@@ -1275,6 +1281,17 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
       try {
         localStorage.setItem(STORE_KEY, JSON.stringify(appState));
       } catch (_) {}
+    }
+
+    function typesetMath(root = document.body) {
+      if (typeof window.renderMathInElement !== 'function') return;
+      window.renderMathInElement(root, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
     }
 
     // Timer
@@ -1325,8 +1342,6 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
 
     // Build SVG for Q14 (Graph of f'(x) with roots at -1, 3 and vertex/min at x = 1)
     function buildDerivativeGraphSvg() {
-      // f'(x) = 0.25*(x - 1)^2 - 1  => roots at x = -1 and x = 3, min at (1, -1)
-      // Map x in [-2.6, 4.6] -> [36, 404], y in [-1.8, 2.4] -> [176, 20]
       const mapX = (x) => 36 + ((x + 2.6) / 7.2) * 368;
       const mapY = (y) => 176 - ((y + 1.8) / 4.2) * 156;
       const pts = [];
@@ -1385,14 +1400,14 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
               <span class="q-tag">${q.tag}</span>
               <span class="q-odds">${q.odds}</span>
             </div>
-            <p class="q-prompt">${q.prompt}</p>
+            <div class="q-prompt">${q.prompt}</div>
             ${extraHtml}
             <div class="choices">
               ${q.choices
                 .map((c, idx) => {
                   let cls = 'choice';
-                  if (answered && idx === q.answer && (isRight || isWrong)) {
-                    cls += idx === picked ? ' is-picked-right' : '';
+                  if (answered && idx === q.answer && idx === picked) {
+                    cls += ' is-picked-right';
                   }
                   if (isWrong && idx === picked) cls += ' is-picked-wrong';
                   return `<button class="${cls}" type="button" data-q="${q.id}" data-idx="${idx}"><span class="choice-letter">${letters[idx]}</span><span>${c}</span></button>`;
@@ -1412,6 +1427,8 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
 
           host.appendChild(card);
         });
+
+        typesetMath(host);
       });
 
       updateProgress();
@@ -1450,6 +1467,7 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
           const willShow = box.hidden;
           box.hidden = !willShow;
           solBtn.textContent = willShow ? 'Hide steps' : 'Show steps';
+          if (willShow) typesetMath(box);
         }
         return;
       }
@@ -1473,6 +1491,8 @@ Tangent at x = a:  y − f(a) = f'(a)(x − a)</code>
 
     renderTimer();
     renderQuestions();
+    window.addEventListener('DOMContentLoaded', () => typesetMath(document.body));
+    window.addEventListener('load', () => typesetMath(document.body));
   </script>
 </body>
 </html>
