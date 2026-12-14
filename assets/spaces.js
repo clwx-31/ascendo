@@ -12,27 +12,36 @@ export const SITE_CONFIG = {
   subtitle: 'Study, training, craft, and the places still ahead.',
 };
 
+export const GROUPS = [
+  { id: 'school', label: 'School' },
+  { id: 'personal', label: 'Personal' },
+];
+
 export const DOMAINS = [
   {
     id: 'study',
+    group: 'school',
     index: '01',
     label: 'Study',
     accent: '#4a6fa5',
   },
   {
     id: 'body',
+    group: 'personal',
     index: '02',
     label: 'Body',
     accent: '#5a7a5c',
   },
   {
     id: 'music',
+    group: 'personal',
     index: '03',
     label: 'Music',
     accent: '#b36a3c',
   },
   {
     id: 'travel',
+    group: 'personal',
     index: '04',
     label: 'Travel',
     accent: '#3f7a7c',

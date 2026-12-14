@@ -1,11 +1,11 @@
-import { DOMAINS, DEFAULT_SPACES, SITE_CONFIG } from './spaces.js';
+import { GROUPS, DOMAINS, DEFAULT_SPACES, SITE_CONFIG } from './spaces.js';
 
 const STORAGE_THEME = 'ascendo:theme';
 const STORAGE_CUSTOM_SPACES = 'ascendo:custom-spaces';
 const FALLBACK_ACCENTS = ['#6b6e70', '#7c6a5a', '#635d8a', '#5a7870', '#8c6565'];
 
 const state = {
-  activeDomain: 'all',
+  activeFilter: 'all',
   activeSpaceId: null,
   activeRouteIndex: 0,
   focusMode: false,
@@ -105,6 +105,7 @@ function getAllDomains() {
       customIdx += 1;
       map.set(space.domain, {
         id: space.domain,
+        group: space.group || 'personal',
         index: String(customIdx).padStart(2, '0'),
         label: space.domainLabel || capitalize(space.domain),
         accent: FALLBACK_ACCENTS[(customIdx - 1) % FALLBACK_ACCENTS.length],
@@ -118,11 +119,17 @@ function getDomain(domainId) {
   return (
     getAllDomains().find((d) => d.id === domainId) || {
       id: domainId,
+      group: 'personal',
       index: '00',
       label: capitalize(domainId),
       accent: FALLBACK_ACCENTS[0],
     }
   );
+}
+
+function getSpaceGroup(space) {
+  if (space.group) return space.group;
+  return getDomain(space.domain).group || 'personal';
 }
 
 function getSpaceById(id) {
@@ -229,21 +236,62 @@ function renderTopTabs() {
 
   const indexTab = createEl('a', 'space-tab', 'Index');
   indexTab.href = '#/';
-  if (!state.activeSpaceId) indexTab.classList.add('is-active');
+  if (!state.activeSpaceId && state.activeFilter === 'all') {
+    indexTab.classList.add('is-active');
+  }
+  indexTab.addEventListener('click', () => {
+    state.activeFilter = 'all';
+    renderDomainFilters();
+    renderDirectory();
+  });
   els.spaceTabs.appendChild(indexTab);
 
-  els.spaceTabs.appendChild(createEl('span', 'tab-divider'));
-
   const spaces = getAllSpaces();
-  for (const space of spaces) {
-    const domain = getDomain(space.domain);
-    const tab = createEl('a', 'space-tab');
-    tab.href = `#/space/${encodeURIComponent(space.id)}`;
-    if (state.activeSpaceId === space.id) tab.classList.add('is-active');
-    tab.appendChild(createDot(domain.accent));
-    tab.appendChild(createEl('span', '', space.shortName || space.name));
-    els.spaceTabs.appendChild(tab);
+  const activeSpace = state.activeSpaceId ? getSpaceById(state.activeSpaceId) : null;
+  const activeSpaceGroup = activeSpace ? getSpaceGroup(activeSpace) : null;
+
+  for (const group of GROUPS) {
+    const groupSpaces = spaces.filter((s) => getSpaceGroup(s) === group.id);
+    if (groupSpaces.length === 0) continue;
+
+    els.spaceTabs.appendChild(createEl('span', 'tab-divider'));
+
+    const sectionEl = createEl('div', 'tab-group');
+    const labelBtn = createEl('button', 'tab-group-label', group.label);
+    labelBtn.type = 'button';
+    labelBtn.title = `Show ${group.label} spaces`;
+    const isGroupActive =
+      activeSpaceGroup === group.id ||
+      (!state.activeSpaceId && state.activeFilter === `group:${group.id}`);
+    if (isGroupActive) labelBtn.classList.add('is-active');
+
+    labelBtn.addEventListener('click', () => {
+      state.activeFilter = `group:${group.id}`;
+      renderDomainFilters();
+      renderDirectory();
+      navigateToIndex();
+    });
+    sectionEl.appendChild(labelBtn);
+
+    for (const space of groupSpaces) {
+      const domain = getDomain(space.domain);
+      const tab = createEl('a', 'space-tab');
+      tab.href = `#/space/${encodeURIComponent(space.id)}`;
+      if (state.activeSpaceId === space.id) tab.classList.add('is-active');
+      tab.appendChild(createDot(domain.accent));
+      tab.appendChild(createEl('span', '', space.shortName || space.name));
+      sectionEl.appendChild(tab);
+    }
+
+    els.spaceTabs.appendChild(sectionEl);
   }
+}
+
+function setFilter(filterKey) {
+  state.activeFilter = filterKey;
+  renderTopTabs();
+  renderDomainFilters();
+  renderDirectory();
 }
 
 function renderDomainFilters() {
@@ -253,28 +301,34 @@ function renderDomainFilters() {
   const allBtn = createEl('button', 'filter-pill', 'All');
   allBtn.type = 'button';
   allBtn.setAttribute('role', 'tab');
-  allBtn.setAttribute('aria-selected', String(state.activeDomain === 'all'));
-  if (state.activeDomain === 'all') allBtn.classList.add('is-active');
-  allBtn.addEventListener('click', () => {
-    state.activeDomain = 'all';
-    renderDomainFilters();
-    renderDirectory();
-  });
+  allBtn.setAttribute('aria-selected', String(state.activeFilter === 'all'));
+  if (state.activeFilter === 'all') allBtn.classList.add('is-active');
+  allBtn.addEventListener('click', () => setFilter('all'));
   els.domainFilters.appendChild(allBtn);
 
+  for (const group of GROUPS) {
+    const key = `group:${group.id}`;
+    const btn = createEl('button', 'filter-pill', group.label);
+    btn.type = 'button';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(state.activeFilter === key));
+    if (state.activeFilter === key) btn.classList.add('is-active');
+    btn.addEventListener('click', () => setFilter(key));
+    els.domainFilters.appendChild(btn);
+  }
+
+  els.domainFilters.appendChild(createEl('span', 'filter-divider'));
+
   for (const domain of domains) {
+    const key = `domain:${domain.id}`;
     const btn = createEl('button', 'filter-pill');
     btn.type = 'button';
     btn.setAttribute('role', 'tab');
-    btn.setAttribute('aria-selected', String(state.activeDomain === domain.id));
-    if (state.activeDomain === domain.id) btn.classList.add('is-active');
+    btn.setAttribute('aria-selected', String(state.activeFilter === key));
+    if (state.activeFilter === key) btn.classList.add('is-active');
     btn.appendChild(createDot(domain.accent));
     btn.appendChild(createEl('span', '', domain.label));
-    btn.addEventListener('click', () => {
-      state.activeDomain = domain.id;
-      renderDomainFilters();
-      renderDirectory();
-    });
+    btn.addEventListener('click', () => setFilter(key));
     els.domainFilters.appendChild(btn);
   }
 
@@ -287,20 +341,30 @@ function renderDomainFilters() {
   }
 }
 
+function matchesActiveFilter(space) {
+  if (state.activeFilter === 'all') return true;
+  if (state.activeFilter.startsWith('group:')) {
+    return getSpaceGroup(space) === state.activeFilter.slice(6);
+  }
+  if (state.activeFilter.startsWith('domain:')) {
+    return space.domain === state.activeFilter.slice(7);
+  }
+  return true;
+}
+
 function renderDirectory() {
   els.directory.replaceChildren();
 
   const spaces = getAllSpaces();
-  const domains = getAllDomains().filter(
-    (d) => state.activeDomain === 'all' || d.id === state.activeDomain
-  );
+  const visibleSpaces = spaces.filter(matchesActiveFilter);
+  const domains = getAllDomains();
 
   // Global shortcut index (1-based across all spaces)
   const globalNumber = new Map();
   spaces.forEach((s, idx) => globalNumber.set(s.id, idx + 1));
 
   for (const domain of domains) {
-    const groupSpaces = spaces.filter((s) => s.domain === domain.id);
+    const groupSpaces = visibleSpaces.filter((s) => s.domain === domain.id);
     if (groupSpaces.length === 0) continue;
 
     const section = createEl('section', 'domain-group');
@@ -572,13 +636,14 @@ function buildPaletteItems(query) {
 
   for (const space of spaces) {
     const domain = getDomain(space.domain);
+    const groupId = getSpaceGroup(space);
     items.push({
       type: 'space',
       title: space.name,
-      sub: `${domain.label} · ${space.description || formatHostPath(space.url)}`,
+      sub: `${capitalize(groupId)} · ${domain.label} · ${space.description || formatHostPath(space.url)}`,
       accent: domain.accent,
       url: space.url,
-      search: `${space.name} ${domain.label} ${space.description || ''}`.toLowerCase(),
+      search: `${space.name} ${groupId} ${domain.label} ${space.description || ''}`.toLowerCase(),
       run: () => navigateToSpace(space.id),
     });
 
@@ -590,7 +655,7 @@ function buildPaletteItems(query) {
           sub: formatHostPath(route.url),
           accent: domain.accent,
           url: route.url,
-          search: `${space.name} ${route.label} ${domain.label}`.toLowerCase(),
+          search: `${space.name} ${route.label} ${groupId} ${domain.label}`.toLowerCase(),
           run: () => navigateToSpace(space.id, idx),
         });
       });
@@ -743,6 +808,7 @@ function handleAddSpaceSubmit(e) {
   const data = new FormData(els.addForm);
   const name = String(data.get('name') || '').trim();
   const rawUrl = String(data.get('url') || '').trim();
+  const groupInput = String(data.get('group') || 'personal').trim();
   const domainInput = String(data.get('domain') || '').trim();
   const description = String(data.get('description') || '').trim();
 
@@ -755,6 +821,7 @@ function handleAddSpaceSubmit(e) {
     (d) => d.label.toLowerCase() === domainInput.toLowerCase() || d.id === slugify(domainInput)
   );
   const domainId = existingDomain ? existingDomain.id : slugify(domainInput);
+  const group = groupInput === 'school' ? 'school' : 'personal';
 
   let id = slugify(name);
   if (getSpaceById(id)) {
@@ -763,6 +830,7 @@ function handleAddSpaceSubmit(e) {
 
   const newSpace = {
     id,
+    group,
     domain: domainId,
     domainLabel: existingDomain ? existingDomain.label : domainInput,
     name,

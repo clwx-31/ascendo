@@ -175,11 +175,20 @@
           <span>URL</span>
           <input name="url" type="url" required placeholder="https://...">
         </label>
-        <label class="field">
-          <span>Domain</span>
-          <input name="domain" type="text" required list="domain-suggestions" placeholder="Study, Body, Music, Travel, or new…">
-          <datalist id="domain-suggestions"></datalist>
-        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Section</span>
+            <select name="group">
+              <option value="school">School</option>
+              <option value="personal" selected>Personal</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Domain</span>
+            <input name="domain" type="text" required list="domain-suggestions" placeholder="Study, Body, Music, Travel…">
+            <datalist id="domain-suggestions"></datalist>
+          </label>
+        </div>
         <label class="field">
           <span>One-line description</span>
           <input name="description" type="text" placeholder="What lives here?" maxlength="140">
