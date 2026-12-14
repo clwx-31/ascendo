@@ -521,12 +521,7 @@ kbd {
   margin-bottom: 40px;
 }
 
-.hero-met::selection {
-  background: var(--accent-wash);
-  color: var(--ink);
-}
-
-a {
+.hero-meta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
