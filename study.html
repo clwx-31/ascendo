@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyOS — Unified School Workspace</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ascendo:theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme =
+          saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --surface-hover: #efeee8;
+      --surface-2: #efeee8;
+      --ink: #141413;
+      --ink-muted: #686762;
+      --ink-faint: #96948d;
+      --accent: #8c6d43;
+      --accent-wash: rgba(140, 109, 67, 0.11);
+      --border: #e5e4dc;
+      --border-strong: #d0cec5;
+      --bar-h: 40px;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0c0c0b;
+      --surface: #141413;
+      --surface-hover: #20201d;
+      --surface-2: #1a1a18;
+      --ink: #f1f0ec;
+      --ink-muted: #989790;
+      --ink-faint: #676660;
+      --accent: #d6b88d;
+      --accent-wash: rgba(214, 184, 141, 0.13);
+      --border: #252522;
+      --border-strong: #383833;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .subbar {
+      height: var(--bar-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 16px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subbar-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .subbar-tabs::-webkit-scrollbar { display: none; }
+
+    .sub-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+      margin: 0 6px;
+      flex-shrink: 0;
+    }
+
+    .sub-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      padding-right: 4px;
+      white-space: nowrap;
+    }
+
+    .sub-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 6px;
+      background: none;
+      color: var(--ink-muted);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 450;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 130ms var(--ease), background-color 130ms var(--ease);
+    }
+    .sub-tab:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+    .sub-tab.is-active {
+      color: var(--ink);
+      background: var(--surface);
+      box-shadow: 0 0 0 1px var(--border);
+    }
+
+    .sub-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .sub-dot.is-core {
+      background: #4a6fa5;
+    }
+
+    .sub-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-faint);
+    }
+
+    .subbar-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .sub-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 130ms var(--ease), background-color 130ms var(--ease);
+    }
+    .sub-icon:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: calc(100dvh - var(--bar-h));
+      background: var(--bg);
+    }
+
+    .loader {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 5;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms var(--ease);
+    }
+    .loader.is-loading { opacity: 1; }
+    .loader::after {
+      content: '';
+      display: block;
+      width: 36%;
+      height: 100%;
+      background: var(--accent);
+      animation: slide 1.1s var(--ease) infinite;
+    }
+    @keyframes slide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(320%); }
+    }
+
+    .pane {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--bg);
+      display: none;
+      opacity: 1;
+      transition: opacity 140ms var(--ease);
+    }
+    .pane.is-active { display: block; }
+    .pane.is-theming { opacity: 0; }
+  </style>
+</head>
+<body>
+  <header class="subbar">
+    <nav class="subbar-tabs" id="subbar-tabs" aria-label="StudyOS modules">
+      <button class="sub-tab is-active" type="button" data-pane="main">
+        <span class="sub-dot is-core" aria-hidden="true"></span>
+        <span>StudyOS</span>
+      </button>
+      <span class="sub-sep" aria-hidden="true"></span>
+      <span class="sub-label">Finals Prep</span>
+      <button class="sub-tab" type="button" data-pane="calc">
+        <span class="sub-dot" aria-hidden="true"></span>
+        <span>AP Calc</span>
+        <span class="sub-tag">2h</span>
+      </button>
+      <button class="sub-tab" type="button" data-pane="physics">
+        <span class="sub-dot" aria-hidden="true"></span>
+        <span>IB Physics</span>
+        <span class="sub-tag">3d</span>
+      </button>
+      <button class="sub-tab" type="button" data-pane="csa">
+        <span class="sub-dot" aria-hidden="true"></span>
+        <span>AP CSA</span>
+        <span class="sub-tag">U1–3</span>
+      </button>
+    </nav>
+
+    <div class="subbar-right">
+      <a class="sub-icon" id="btn-popout" href="https://clwx-31.github.io/study-os/#" target="_blank" rel="noopener noreferrer" title="Open current view in new tab" aria-label="Open current view in new tab">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7M7 7h10v10"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="loader" id="loader" aria-hidden="true"></div>
+  </main>
+
+  <script type="module">
+    import { applyThemeToFrame } from './assets/theme-bridge.js';
+
+    const STORAGE_PANE = 'ascendo:study-pane';
+
+    const PANES = {
+      main: {
+        spaceId: 'study-os',
+        title: 'StudyOS — AP Calc AB & IB Physics SL',
+        url: 'https://clwx-31.github.io/study-os/#',
+      },
+      calc: {
+        spaceId: 'calc-final',
+        title: 'AP Calc AB — 2-Hour Final Crash Course',
+        url: 'calc-final.html',
+      },
+      physics: {
+        spaceId: 'physics-final',
+        title: 'IB Physics SL — 3-Day Final Mastery Guide',
+        url: 'physics-final.html',
+      },
+      csa: {
+        spaceId: 'csa-final',
+        title: 'AP CSA — Units 1–3 Walkthrough',
+        url: 'csa-final.html',
+      },
+    };
+
+    const stage = document.getElementById('stage');
+    const loader = document.getElementById('loader');
+    const tabsEl = document.getElementById('subbar-tabs');
+    const popout = document.getElementById('btn-popout');
+
+    const frames = new Map();
+    let activeKey = 'main';
+
+    function currentTheme() {
+      return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    }
+
+    function syncAllPanesTheme() {
+      const theme = currentTheme();
+      for (const [key, rec] of frames.entries()) {
+        if (rec.loaded) {
+          applyThemeToFrame(rec.iframe, PANES[key].spaceId, theme);
+        }
+      }
+    }
+
+    function setLoading(on) {
+      loader.classList.toggle('is-loading', on);
+    }
+
+    function activatePane(key, updateHash = true) {
+      const target = PANES[key] ? key : 'main';
+      activeKey = target;
+
+      try {
+        localStorage.setItem(STORAGE_PANE, target);
+      } catch (_) {}
+
+      if (updateHash && window.location.hash !== `#${target}`) {
+        history.replaceState(null, '', `#${target}`);
+      }
+
+      tabsEl.querySelectorAll('.sub-tab').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.pane === target);
+      });
+
+      const cfg = PANES[target];
+      popout.href = cfg.url;
+
+      for (const [k, rec] of frames.entries()) {
+        rec.iframe.classList.toggle('is-active', k === target);
+      }
+
+      let rec = frames.get(target);
+      if (!rec) {
+        const iframe = document.createElement('iframe');
+        iframe.className = 'pane is-active is-theming';
+        iframe.title = cfg.title;
+        iframe.setAttribute('allow', 'autoplay; fullscreen; clipboard-read; clipboard-write');
+        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+
+        rec = { iframe, loaded: false };
+        frames.set(target, rec);
+        setLoading(true);
+
+        iframe.addEventListener('load', () => {
+          rec.loaded = true;
+          applyThemeToFrame(iframe, cfg.spaceId, currentTheme());
+          requestAnimationFrame(() => iframe.classList.remove('is-theming'));
+          setTimeout(() => applyThemeToFrame(iframe, cfg.spaceId, currentTheme()), 220);
+          if (activeKey === target) setLoading(false);
+        });
+
+        iframe.src = cfg.url;
+        stage.appendChild(iframe);
+      } else {
+        applyThemeToFrame(rec.iframe, cfg.spaceId, currentTheme());
+        setLoading(!rec.loaded);
+      }
+    }
+
+    function readInitialPane() {
+      const hashKey = (window.location.hash || '').replace(/^#/, '');
+      if (PANES[hashKey]) return hashKey;
+      try {
+        const saved = localStorage.getItem(STORAGE_PANE);
+        if (PANES[saved]) return saved;
+      } catch (_) {}
+      return 'main';
+    }
+
+    tabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.sub-tab');
+      if (!btn || !btn.dataset.pane) return;
+      activatePane(btn.dataset.pane, true);
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hashKey = (window.location.hash || '').replace(/^#/, '');
+      if (PANES[hashKey] && hashKey !== activeKey) {
+        activatePane(hashKey, false);
+      }
+    });
+
+    // Sync nested panes live whenever Ascendo toggles light/dark theme
+    new MutationObserver(syncAllPanesTheme).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme', 'class'],
+    });
+
+    activatePane(readInitialPane(), false);
+  </script>
+</body>
+</html>

@@ -592,7 +592,7 @@ function renderWorkspaceControls(space, routeIndex) {
   els.btnExternal.href = activeUrl;
 
   els.routeSwitcher.replaceChildren();
-  if (Array.isArray(space.routes) && space.routes.length > 1) {
+  if (!space.hideTopRoutes && Array.isArray(space.routes) && space.routes.length > 1) {
     els.routeSwitcher.hidden = false;
     space.routes.forEach((route, idx) => {
       const btn = createEl('button', 'route-pill', route.label);
