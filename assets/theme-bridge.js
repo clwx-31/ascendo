@@ -468,7 +468,12 @@ export function applyThemeToFrame(iframe, spaceId, theme) {
   }
 
   const pathname = iframe.contentWindow?.location?.pathname || '';
-  if (spaceId === 'calc-final' || pathname.endsWith('/calc-final.html')) {
+  if (
+    spaceId === 'calc-final' ||
+    spaceId === 'physics-final' ||
+    pathname.endsWith('/calc-final.html') ||
+    pathname.endsWith('/physics-final.html')
+  ) {
     syncRootAttributes(doc, theme);
     return true;
   }

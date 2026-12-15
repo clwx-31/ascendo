@@ -64,6 +64,20 @@ export const DEFAULT_SPACES = [
     ],
   },
   {
+    id: 'physics-final',
+    domain: 'study',
+    group: 'school',
+    temporary: true,
+    name: 'IB Physics Final (3d)',
+    shortName: 'Physics Final',
+    description: 'Temporary 3-day IB Physics SL final guide (Mon–Wed for Thu exam): all mechanics, gravitation, and 24 worked LaTeX problems.',
+    url: 'physics-final.html',
+    routes: [
+      { label: '3-Day Plan', url: 'physics-final.html#plan' },
+      { label: 'Data Sheet', url: 'physics-final.html#cheatsheet' },
+    ],
+  },
+  {
     id: 'study-os',
     domain: 'study',
     name: 'StudyOS',

@@ -1,0 +1,1798 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IB Physics SL — 3-Day Final Mastery Guide</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ascendo:theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme =
+          saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --surface-2: #efeee8;
+      --surface-hover: #eae8e1;
+      --ink: #141413;
+      --ink-muted: #686762;
+      --ink-faint: #96948d;
+      --border: #e5e4dc;
+      --border-strong: #d0cec5;
+      --accent: #8c6d43;
+      --accent-wash: rgba(140, 109, 67, 0.11);
+      --good: #3c6e47;
+      --good-wash: rgba(60, 110, 71, 0.12);
+      --bad: #a63d37;
+      --bad-wash: rgba(166, 61, 55, 0.11);
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 10px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0c0c0b;
+      --surface: #141413;
+      --surface-2: #1a1a18;
+      --surface-hover: #21211e;
+      --ink: #f1f0ec;
+      --ink-muted: #989790;
+      --ink-faint: #676660;
+      --border: #252522;
+      --border-strong: #383833;
+      --accent: #d6b88d;
+      --accent-wash: rgba(214, 184, 141, 0.13);
+      --good: #7ec28b;
+      --good-wash: rgba(126, 194, 139, 0.13);
+      --bad: #e07a74;
+      --bad-wash: rgba(224, 122, 116, 0.13);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 116px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--accent-wash); color: var(--ink); }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .katex { font-size: 1.04em; color: var(--ink); }
+    .katex-display { margin: 0.5em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+    .choice .katex { font-size: 1em; }
+    .cheat-table td:last-child .katex { color: var(--accent); }
+
+    /* Sticky Strip */
+    .strip {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .strip-top {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .day-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .temp-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--accent-wash);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+      margin-right: 4px;
+    }
+    .pill-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--ink-muted);
+      transition: all 140ms var(--ease);
+    }
+    .pill-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .pill-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+      font-weight: 500;
+    }
+    .pill-btn.is-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #141311;
+      font-weight: 600;
+    }
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .timer-readout {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      min-width: 44px;
+    }
+    .progress-bar {
+      width: 90px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 240ms var(--ease);
+    }
+    .strip-nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .strip-nav::-webkit-scrollbar { display: none; }
+    .jump-link {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: all 130ms var(--ease);
+    }
+    .jump-link:hover { color: var(--ink); background: var(--surface-2); }
+
+    /* Main Container */
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 96px;
+    }
+
+    /* Hero */
+    .hero {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4.4vw, 42px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.1em;
+    }
+    .hero-sub {
+      margin: 0 0 22px;
+      color: var(--ink-muted);
+      max-width: 68ch;
+      font-size: 14.5px;
+    }
+
+    /* 3-Day Plan Cards */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+    .plan-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      transition: border-color 140ms var(--ease), transform 140ms var(--ease);
+    }
+    .plan-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .plan-card.is-selected { border-color: var(--accent); }
+    .plan-day {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .plan-title { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    .plan-desc { font-size: 12.5px; color: var(--ink-muted); }
+
+    /* Day Banner */
+    .day-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 34px 0 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .day-banner::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Topic Sections */
+    .unit {
+      padding: 28px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .unit-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .unit-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 4px;
+    }
+    .unit h2 {
+      margin: 0;
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .done-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--ink-muted);
+      transition: all 140ms var(--ease);
+    }
+    .done-check:hover { border-color: var(--border-strong); color: var(--ink); }
+    .done-check.is-checked {
+      background: var(--good-wash);
+      border-color: color-mix(in srgb, var(--good) 45%, transparent);
+      color: var(--good);
+    }
+
+    /* Teach Cards */
+    .teach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .teach-card {
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .teach-card h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .teach-card p, .teach-card li {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .teach-card ul { margin: 6px 0 0; padding-left: 18px; }
+    .teach-card li:last-child, .teach-card p:last-child { margin-bottom: 0; }
+    .teach-card strong { color: var(--ink); font-weight: 600; }
+
+    .formula-box {
+      padding: 10px 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .formula-box .katex-display { margin: 0.22em 0; }
+
+    /* Callouts */
+    .callout-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .callout {
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .callout strong { color: var(--ink); }
+    .callout-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .callout.is-rubric { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+    .callout.is-rubric .callout-label { color: var(--accent); }
+    .callout.is-trap { border-color: color-mix(in srgb, var(--bad) 38%, var(--border)); }
+    .callout.is-trap .callout-label { color: var(--bad); }
+
+    /* Questions */
+    .q-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 20px 0 12px;
+    }
+    .q-section-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .q-card {
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 140ms var(--ease);
+    }
+    .q-card.is-correct { border-color: color-mix(in srgb, var(--good) 50%, var(--border)); }
+    .q-card.is-wrong { border-color: color-mix(in srgb, var(--bad) 50%, var(--border)); }
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .q-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .q-odds {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-faint);
+    }
+    .q-prompt {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .q-svg {
+      display: block;
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      margin: 10px 0 14px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-align: left;
+      font-size: 13.5px;
+      transition: all 130ms var(--ease);
+    }
+    .choice:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+    .choice-letter {
+      font-family: var(--mono);
+      font-size: 11px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--surface-2);
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .choice.is-picked-right {
+      background: var(--good-wash);
+      border-color: var(--good);
+      color: var(--ink);
+    }
+    .choice.is-picked-right .choice-letter { background: var(--good); color: #0c0c0b; font-weight: 700; }
+    .choice.is-picked-wrong {
+      background: var(--bad-wash);
+      border-color: var(--bad);
+    }
+    .choice.is-picked-wrong .choice-letter { background: var(--bad); color: #fff; font-weight: 700; }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sol-toggle {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .q-status {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+    .q-status.is-right { color: var(--good); }
+    .q-status.is-wrong { color: var(--bad); }
+
+    /* Numbered Worked Solutions */
+    .solution {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border-left: 2px solid var(--accent);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .solution strong { color: var(--ink); }
+    .sol-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sol-step {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+    }
+    .sol-step-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .sol-step-body { min-width: 0; }
+    .sol-step-body .katex-display { margin: 0.4em 0 0.15em; text-align: left; }
+    .sol-note {
+      margin: 10px 0 0;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    @media (max-width: 560px) {
+      .sol-step { grid-template-columns: 1fr; gap: 2px; }
+    }
+
+    /* Cheat Sheet */
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+    }
+    .cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .cheat-table td {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .cheat-table tr:last-child td { border-bottom: 0; }
+    .cheat-table td:last-child { text-align: right; }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="strip">
+    <div class="strip-top">
+      <div class="day-tabs" id="day-filter-bar">
+        <span class="temp-badge">Temp · Thu</span>
+        <button class="pill-btn is-active" type="button" data-day="all">All 3d</button>
+        <button class="pill-btn" type="button" data-day="1">Day 1</button>
+        <button class="pill-btn" type="button" data-day="2">Day 2</button>
+        <button class="pill-btn" type="button" data-day="3">Day 3</button>
+      </div>
+      <div class="progress-meta">
+        <span class="timer-readout" id="timer-display">45:00</span>
+        <button class="pill-btn is-primary" id="btn-timer-toggle" type="button">Start</button>
+        <span id="score-summary">0 / 24 mastered</span>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <button class="pill-btn" id="btn-filter-missed" type="button">Missed only</button>
+      </div>
+    </div>
+    <nav class="strip-nav" aria-label="Jump to topic">
+      <a class="jump-link" href="#plan">Plan</a>
+      <a class="jump-link" href="#b1">01 Errors</a>
+      <a class="jump-link" href="#b2">02 Kinematics</a>
+      <a class="jump-link" href="#b3">03 Projectiles</a>
+      <a class="jump-link" href="#b4">04 Forces</a>
+      <a class="jump-link" href="#b5">05 Energy</a>
+      <a class="jump-link" href="#b6">06 Momentum</a>
+      <a class="jump-link" href="#b7">07 Circular</a>
+      <a class="jump-link" href="#b8">08 Gravity</a>
+      <a class="jump-link" href="#b9">09 Blitz</a>
+      <a class="jump-link" href="#cheatsheet">Sheet</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="plan">
+      <div class="eyebrow">IB Physics SL · Semester 1 Final · Monday → Wednesday → Thursday Exam</div>
+      <h1>Three days. Ready for <em>anything</em> on Thursday.</h1>
+      <p class="hero-sub">
+        Every high-yield topic across Measurements, Kinematics, Projectiles, Forces, Work-Energy-Power, Momentum, Circular Motion, and Gravitation — built in a calm 3-day schedule (~75–90 min/day) with 24 exam-style problems, numbered LaTeX solutions, and exact IB markscheme phrasing. Use the day buttons above to focus on one day at a time, and run <strong>Missed only</strong> on Wednesday night.
+      </p>
+
+      <div class="plan-grid">
+        <button class="plan-card" type="button" data-pick-day="1">
+          <div class="plan-day"><span>Day 1 · Monday</span><span data-day-prog="1">0 / 8</span></div>
+          <div class="plan-title">Uncertainties, Kinematics &amp; Projectiles</div>
+          <div class="plan-desc">Error propagation, linearized graphs, $v\text{-}t$ area/slope, calculus motion, 2D launch, air drag.</div>
+        </button>
+        <button class="plan-card" type="button" data-pick-day="2">
+          <div class="plan-day"><span>Day 2 · Tuesday</span><span data-day-prog="2">0 / 8</span></div>
+          <div class="plan-title">Forces, Energy, Power &amp; Momentum</div>
+          <div class="plan-desc">FBDs, inclines, elevators, pulleys, friction work, springs, $P=Fv$, impulse &amp; ballistic pendulum.</div>
+        </button>
+        <button class="plan-card" type="button" data-pick-day="3">
+          <div class="plan-day"><span>Day 3 · Wednesday</span><span data-day-prog="3">0 / 8</span></div>
+          <div class="plan-title">Circular, Gravitation &amp; Mixed Boss Blitz</div>
+          <div class="plan-desc">Vertical loops, flat curves, $g$ &amp; Kepler scaling, multi-step synthesis + missed-question re-drill.</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- DAY 1: MONDAY -->
+    <!-- ================================================================== -->
+    <div class="day-section" data-day-group="1">
+      <div class="day-banner">Day 1 · Monday — Foundations, Uncertainties, Kinematics &amp; Projectiles (~80 min)</div>
+
+      <section class="unit" id="b1">
+        <div class="unit-head">
+          <div>
+            <div class="unit-kicker">Block 01 · Day 1 · Experimental Skills &amp; Data Analysis</div>
+            <h2>Measurements, Uncertainties &amp; Linearized Graphs</h2>
+          </div>
+          <button class="done-check" type="button" data-block="b1"><span>○</span> Mark block done</button>
+        </div>
+
+        <div class="teach-grid">
+          <div class="teach-card">
+            <h3>The 3 IB Uncertainty Propagation Rules</h3>
+            <div class="formula-box">
+              $$\text{Add / Sub } (y = a \pm b):\quad \Delta y = \Delta a + \Delta b$$
+              $$\text{Mul / Div } \!\left(y = \frac{ab}{c}\right):\quad \frac{\Delta y}{y} = \frac{\Delta a}{a} + \frac{\Delta b}{b} + \frac{\Delta c}{c}$$
+              $$\text{Powers } (y = a^n):\quad \frac{\Delta y}{y} = |n|\frac{\Delta a}{a}$$
+            </div>
+            <p><strong>Golden rule:</strong> Even when you <em>subtract</em> or <em>divide</em> quantities, uncertainties ALWAYS <strong>add</strong>! Round final absolute uncertainty to 1 sig fig (and match decimal places of the value).</p>
+          </div>
+
+          <div class="teach-card">
+            <h3>Random vs. Systematic &amp; Linearization</h3>
+            <ul>
+              <li><strong>Random error:</strong> Scatter above &amp; below best-fit line. Reduced by <em>repeating &amp; averaging</em>.</li>
+              <li><strong>Systematic error:</strong> Constant shift (e.g., zero-offset). Shifts the $y$-intercept, does <strong>not</strong> change the slope, NOT reduced by averaging.</li>
+              <li><strong>Linearizing:</strong> Rewrite to match $y = mx + c$. Example: $T = 2\pi\sqrt{\frac{L}{g}} \implies T^2 = \frac{4\pi^2}{g}L$, so plot $T^2$ vs. $L$ with slope $\frac{4\pi^2}{g}$.</li>
+              <li><strong>Gradient uncertainty:</strong> $\Delta m = \dfrac{m_{\max} - m_{\min}}{2}$.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-row">
+          <div class="callout is-rubric">
+            <span class="callout-label">IB Markscheme Win (SI Base Units)</span>
+            Know the 4 mechanics base equivalents cold: $1\text{ N} = \text{kg m s}^{-2}$, $1\text{ J} = \text{kg m}^2\text{ s}^{-2}$, $1\text{ W} = \text{kg m}^2\text{ s}^{-3}$, $1\text{ Pa} = \text{kg m}^{-1}\text{ s}^{-2}$.
+          </div>
+          <div class="callout is-trap">
+            <span class="callout-label">#1 Trap to Avoid</span>
+            Constants like $\frac{1}{2}$ or $2\pi$ have <strong>zero</strong> uncertainty — never add them to $\frac{\Delta y}{y}$, and don't forget to multiply by $|n|$ for powers like $v^2$ or $\sqrt{L} = L^{1/2}$!
+          </div>
+        </div>
+
+        <div class="q-section-head"><span class="q-section-title">High-Probability Questions · Block 01</span></div>
+        <div class="q-list" data-block-q="b1"></div>
+      </section>
+
+      <section class="unit" id="b2">
+        <div class="unit-head">
+          <div>
+            <div class="unit-kicker">Block 02 · Day 1 · Topic A.1</div>
+            <h2>1D Kinematics, Motion Graphs &amp; Calculus Links</h2>
+          </div>
+          <button class="done-check" type="button" data-block="b2"><span>○</span> Mark block done</button>
+        </div>
+
+        <div class="teach-grid">
+          <div class="teach-card">
+            <h3>Calculus &amp; Graph Relationships (Always True!)</h3>
+            <div class="formula-box">
+              $$v = \frac{dx}{dt}, \qquad a = \frac{dv}{dt} = v\frac{dv}{dx}$$
+              $$\Delta x = \int_{t_1}^{t_2} v(t)\,dt, \qquad \Delta v = \int_{t_1}^{t_2} a(t)\,dt$$
+            </div>
+            <ul>
+              <li><strong>Slope</strong> of $x\text{-}t$ = velocity; <strong>Slope</strong> of $v\text{-}t$ = acceleration.</li>
+              <li><strong>Signed area</strong> under $v\text{-}t$ = <strong>displacement</strong>; <strong>absolute area</strong> = <strong>distance</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="teach-card">
+            <h3>Constant Acceleration (SUVAT — Constant $a$ ONLY!)</h3>
+            <div class="formula-box">
+              $$v = u + at \qquad s = ut + \frac{1}{2}at^2$$
+              $$v^2 = u^2 + 2as \qquad s = \frac{u + v}{2}t$$
+            </div>
+            <p><strong>Pick fast:</strong> Identify which 1 variable is <em>missing</em> from the problem (no $t \Rightarrow v^2 = u^2 + 2as$; no $a \Rightarrow s = \frac{u+v}{2}t$). If $a$ varies with $t$ or $v$, you <strong>must</strong> integrate!</p>
+          </div>
+        </div>
+
+        <div class="callout-row">
+          <div class="callout is-rubric">
+            <span class="callout-label">IB Graph Justification</span>
+            Always check axis labels FIRST! An object reverses direction when $v(t)$ <strong>crosses zero</strong> (changes sign), NOT when $v(t)$ has a corner or peak.
+          </div>
+          <div class="callout is-trap">
+            <span class="callout-label">#1 Trap to Avoid</span>
+            Never use SUVAT when acceleration isn't constant (springs, drag, curved $v\text{-}t$ graphs). Also check signs: decelerating while moving in the negative direction means $a > 0$!
+          </div>
+        </div>
+
+        <div class="q-section-head"><span class="q-section-title">High-Probability Questions · Block 02</span></div>
+        <div class="q-list" data-block-q="b2"></div>
+      </section>
+
+      <section class="unit" id="b3">
+        <div class="unit-head">
+          <div>
+            <div class="unit-kicker">Block 03 · Day 1 · Topic A.1</div>
+            <h2>2D Projectiles, Vectors &amp; Air Resistance</h2>
+          </div>
+          <button class="done-check" type="button" data-block="b3"><span>○</span> Mark block done</button>
+        </div>
+
+        <div class="teach-grid">
+          <div class="teach-card">
+            <h3>The Independence Split ($x$ and $y$ Share ONLY $t$)</h3>
+            <div class="formula-box">
+              $$x(t) = (v_0\cos\theta)\,t, \qquad v_x = v_0\cos\theta = \text{const}$$
+              $$y(t) = y_0 + (v_0\sin\theta)\,t - \frac{1}{2}gt^2, \qquad v_y = v_0\sin\theta - gt$$
+            </div>
+            <p>Total landing speed is the vector magnitude: $v = \sqrt{v_x^2 + v_y^2}$ at angle $\tan\phi = \frac{|v_y|}{v_x}$.</p>
+          </div>
+
+          <div class="teach-card">
+            <h3>Apex Facts &amp; Fluid Resistance (Paper 1 Favorite)</h3>
+            <ul>
+              <li>At the <strong>highest point (apex)</strong>: $v_y = 0$, horizontal speed is STILL $v_x = v_0\cos\theta \ne 0$, and acceleration is STILL $g = 9.8\text{ m s}^{-2}$ downward!</li>
+              <li><strong>With air resistance:</strong> Lower max height, shorter range, asymmetric path (steeper descent), and $v_x$ decreases continuously.</li>
+              <li><strong>Terminal velocity:</strong> Reached when upward drag equals weight ($F_d = mg \implies \sum F = 0 \implies a = 0$).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-row">
+          <div class="callout is-rubric">
+            <span class="callout-label">Horizontal Launch Shortcut</span>
+            Launched horizontally ($v_{0y} = 0$) from height $h$: flight time depends ONLY on height, $t = \sqrt{\frac{2h}{g}}$, and range is $R = v_0\sqrt{\frac{2h}{g}}$.
+          </div>
+          <div class="callout is-trap">
+            <span class="callout-label">#1 Trap to Avoid</span>
+            Never plug the full launch speed $v_0$ into a vertical equation! Always split into $v_{0x} = v_0\cos\theta$ and $v_{0y} = v_0\sin\theta$ first.
+          </div>
+        </div>
+
+        <div class="q-section-head"><span class="q-section-title">High-Probability Questions · Block 03</span></div>
+        <div class="q-list" data-block-q="b3"></div>
+      </section>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- DAY 2: TUESDAY -->
+    <!-- ================================================================== -->
+    <div class="day-section" data-day-group="2">
+      <div class="day-banner">Day 2 · Tuesday — Forces, Friction, Work-Energy-Power &amp; Momentum (~90 min)</div>
+
+      <section class="unit" id="b4">
+        <div class="unit-head">
+          <div>
+            <div class="unit-kicker">Block 04 · Day 2 · Topic A.2</div>
+            <h2>Newton's Laws, FBDs, Friction, Inclines &amp; Systems</h2>
+          </div>
+          <button class="done-check" type="button" data-block="b4"><span>○</span> Mark block done</button>
+        </div>
+
+        <div class="teach-grid">
+          <div class="teach-card">
+            <h3>Newton's 3 Laws &amp; Inclined Planes</h3>
+            <div class="formula-box">
+              $$\sum \vec{F} = m\vec{a} = \frac{d\vec{p}}{dt}$$
+              $$\text{Incline: } F_{\parallel} = mg\sin\theta,\quad F_{\perp} = mg\cos\theta$$
+            </div>
+            <ul>
+              <li><strong>Equilibrium ($\sum F = 0$):</strong> Includes BOTH rest AND constant velocity!</li>
+              <li><strong>Friction:</strong> Static $f_s \le \mu_s N$ (matches pull up to max); Kinetic $f_k = \mu_k N$ (always opposes sliding).</li>
+            </ul>
+          </div>
+
+          <div class="teach-card">
+            <h3>Elevators &amp; Connected Systems</h3>
+            <ul>
+              <li><strong>Apparent weight (scale reading = $N$):</strong> $N = m(g + a)$ when $\vec{a}$ points <strong>up</strong>; $N = m(g - a)$ when $\vec{a}$ points <strong>down</strong>.</li>
+              <li><strong>Pulleys / Two-block systems:</strong>
+                1. Treat both masses as one system to find $a = \dfrac{F_{\text{drive}} - F_{\text{oppose}}}{m_1 + m_2}$.
+                2. Isolate the simpler block to solve for tension $T$.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-row">
+          <div class="callout is-rubric">
+            <span class="callout-label">IB FBD Rules (Never Lose Easy Marks)</span>
+            Draw arrows starting from the center of mass (or contact surface), label with real force names (Weight $mg$, Normal $N$, Tension $T$, Friction $f$) — NEVER draw "$ma$" or "$F_{\text{net}}$" on an FBD!
+          </div>
+          <div class="callout is-trap">
+            <span class="callout-label">#1 Trap to Avoid</span>
+            Moving downward while <strong>slowing down</strong> means acceleration points <strong>UPWARD</strong> ($N > mg$)! Direction of velocity $\ne$ direction of acceleration.
+          </div>
+        </div>
+
+        <div class="q-section-head"><span class="q-section-title">High-Probability Questions · Block 04</span></div>
+        <div class="q-list" data-block-q="b4"></div>
+      </section>
+
+      <section class="unit" id="b5">
+        <div class="unit-head">
+          <div>
+            <div class="unit-kicker">Block 05 · Day 2 · Topic A.3</div>
+            <h2>Work, Energy Conservation, Springs, Power &amp; Efficiency</h2>
+          </div>
+          <button class="done-check" type="button" data-block="b5"><span>○</span> Mark block done</button>
+        </div>
+
+        <div class="teach-grid">
+          <div class="teach-card">
+            <h3>Work &amp; Conservation of Energy</h3>
+            <div class="formula-box">
+              $$W = Fs\cos\theta = \int \vec{F}\cdot d\vec{s} = \Delta E_k$$
+              $$E_k = \frac{1}{2}mv^2 = \frac{p^2}{2m}, \quad E_p = mgh, \quad E_e = \frac{1}{2}kx^2$$
+            </div>
+            <p><strong>With friction:</strong> $E_{\text{initial}} - f_k d = E_{\text{final}}$. Work is <strong>zero</strong> whenever $\vec{F} \perp \vec{v}$ (normal force, centripetal force).</p>
+          </div>
+
+          <div class="teach-card">
+            <h3>Power &amp; Efficiency</h3>
+            <div class="formula-box">
+              $$P = \frac{\Delta E}{\Delta t} = Fv\cos\theta, \qquad \eta = \frac{P_{\text{useful}}}{P_{\text{total}}} = \frac{E_{\text{useful}}}{E_{\text{total}}}$$
+            </div>
+            <p><strong>Constant-speed climb recipe:</strong> Because $a = 0$, the driving force must equal $F_{\text{drive}} = mg\sin\theta + F_{\text{drag}}$, then multiply by $v$ for useful power!</p>
+          </div>
+        </div>
+
+        <div class="callout-row">
+          <div class="callout is-rubric">
+            <span class="callout-label">When to Choose Energy Over Forces</span>
+            If the question asks for <strong>speed</strong> or <strong>height</strong> along a curved ramp, spring, or pendulum — and never mentions time $t$ — Energy is 5x faster than Newton's 2nd Law.
+          </div>
+          <div class="callout is-trap">
+            <span class="callout-label">#1 Trap to Avoid</span>
+            For efficiency $\eta$, total input power is ALWAYS <strong>larger</strong> than useful output power: $P_{\text{in}} = \dfrac{P_{\text{useful}}}{\eta}$ (don't multiply by $\eta$!).
+          </div>
+        </div>
+
+        <div class="q-section-head"><span class="q-section-title">High-Probability Questions · Block 05</span></div>
+        <div class="q-list" data-block-q="b5"></div>
+      </section>
+
+      <section class="unit" id="b6">
+        <div class="unit-head">
+          <div>
+            <div class="unit-kicker">Block 06 · Day 2 · Topic A.2</div>
+            <h2>Momentum, Impulse, Collisions &amp; Ballistic Pendulum</h2>
+          </div>
+          <button class="done-check" type="button" data-block="b6"><span>○</span> Mark block done</button>
+        </div>
+
+        <div class="teach-grid">
+          <div class="teach-card">
+            <h3>Impulse &amp; Force-Time Graphs</h3>
+            <div class="formula-box">
+              $$\vec{p} = m\vec{v}, \qquad \vec{J} = \Delta \vec{p} = \vec{F}_{\text{avg}}\Delta t = \int F\,dt$$
+            </div>
+            <ul>
+              <li><strong>Impulse = Area under the $F\text{-}t$ graph.</strong></li>
+              <li><strong>Airbag / crumple-zone explanation (classic IB 2-mark Q):</strong> Same $\Delta p$, longer collision time $\Delta t \implies$ smaller average force $F = \frac{\Delta p}{\Delta t}$.</li>
+            </ul>
+          </div>
+
+          <div class="teach-card">
+            <h3>Elastic vs. Inelastic &amp; Two-Phase Problems</h3>
+            <ul>
+              <li><strong>Total momentum $\sum\vec{p}$ is ALWAYS conserved</strong> in an isolated system (no external impulse).</li>
+              <li><strong>Elastic collision:</strong> Total $E_k$ is also conserved.</li>
+              <li><strong>Inelastic collision:</strong> $E_k$ is converted to heat/sound/deformation (most lost when objects stick together).</li>
+              <li><strong>Ballistic pendulum:</strong> Phase 1 (hit) = <strong>Momentum ONLY</strong>; Phase 2 (swing) = <strong>Energy ONLY</strong>!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-row">
+          <div class="callout is-rubric">
+            <span class="callout-label">Vector Sign Discipline</span>
+            Define a positive direction before writing a single number! A ball rebounding from $-u$ to $+v$ has $\Delta v = v - (-u) = v + u$ — rebounding doubles the impulse compared to stopping!
+          </div>
+          <div class="callout is-trap">
+            <span class="callout-label">#1 Trap to Avoid</span>
+            NEVER conserve mechanical energy across a sticky/bullet collision! Energy is NOT conserved during the impact — only momentum is.
+          </div>
+        </div>
+
+        <div class="q-section-head"><span class="q-section-title">High-Probability Questions · Block 06</span></div>
+        <div class="q-list" data-block-q="b6"></div>
+      </section>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- DAY 3: WEDNESDAY -->
+    <!-- ================================================================== -->
+    <div class="day-section" data-day-group="3">
+      <div class="day-banner">Day 3 · Wednesday — Circular Motion, Gravitation, Boss Blitz &amp; Final Polish (~85 min)</div>
+
+      <section class="unit" id="b7">
+        <div class="unit-head">
+          <div>
+            <div class="unit-kicker">Block 07 · Day 3 · Topic A.2</div>
+            <h2>Uniform &amp; Vertical Circular Motion</h2>
+          </div>
+          <button class="done-check" type="button" data-block="b7"><span>○</span> Mark block done</button>
+        </div>
+
+        <div class="teach-grid">
+          <div class="teach-card">
+            <h3>Circular Kinematics &amp; Centripetal Force</h3>
+            <div class="formula-box">
+              $$\omega = \frac{2\pi}{T} = 2\pi f, \qquad v = \omega r$$
+              $$a_c = \frac{v^2}{r} = \omega^2 r, \qquad F_c = \sum F_{\text{inward}} = \frac{mv^2}{r}$$
+            </div>
+            <p>Even at <strong>constant speed</strong>, velocity changes direction continuously $\implies$ acceleration points toward the center, and work done by $F_c$ is <strong>zero</strong>.</p>
+          </div>
+
+          <div class="teach-card">
+            <h3>Vertical Circles &amp; Flat Curves</h3>
+            <div class="formula-box">
+              $$\text{Bottom: } T - mg = \frac{mv^2}{r} \implies T_{\max} = mg + \frac{mv^2}{r}$$
+              $$\text{Top: } T + mg = \frac{mv^2}{r} \implies v_{\min} = \sqrt{gr}\; (T=0)$$
+              $$\text{Flat curve: } \mu_s mg = \frac{mv^2}{r} \implies v_{\max} = \sqrt{\mu_s g r}$$
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-row">
+          <div class="callout is-rubric">
+            <span class="callout-label">IB Explain Question</span>
+            "Why does an object moving in a circle at constant speed accelerate?" → Because velocity is a vector and its <strong>direction</strong> changes continuously, requiring a net force toward the center.
+          </div>
+          <div class="callout is-trap">
+            <span class="callout-label">#1 Trap to Avoid</span>
+            Never draw "$F_c$" as a separate force on an FBD! Real forces (tension, gravity, normal, friction) <em>provide</em> the net inward force $\frac{mv^2}{r}$.
+          </div>
+        </div>
+
+        <div class="q-section-head"><span class="q-section-title">High-Probability Questions · Block 07</span></div>
+        <div class="q-list" data-block-q="b7"></div>
+      </section>
+
+      <section class="unit" id="b8">
+        <div class="unit-head">
+          <div>
+            <div class="unit-kicker">Block 08 · Day 3 · Topic D.1</div>
+            <h2>Universal Gravitation, Fields &amp; Orbital Mechanics</h2>
+          </div>
+          <button class="done-check" type="button" data-block="b8"><span>○</span> Mark block done</button>
+        </div>
+
+        <div class="teach-grid">
+          <div class="teach-card">
+            <h3>Newton's Gravitation &amp; Field Strength</h3>
+            <div class="formula-box">
+              $$F = \frac{GMm}{r^2}, \qquad g = \frac{F}{m} = \frac{GM}{r^2}$$
+            </div>
+            <ul>
+              <li>$r$ is always <strong>center-to-center distance</strong>: $r = R_{\text{planet}} + h$.</li>
+              <li><strong>Shell Theorem:</strong> Inside a uniform planet ($r < R$), $g \propto r$ (linear); outside ($r \ge R$), $g \propto \frac{1}{r^2}$.</li>
+            </ul>
+          </div>
+
+          <div class="teach-card">
+            <h3>Circular Orbits &amp; Kepler's 3rd Law</h3>
+            <div class="formula-box">
+              $$\frac{GMm}{r^2} = \frac{mv^2}{r} \implies v_{\text{orb}} = \sqrt{\frac{GM}{r}}$$
+              $$\frac{GMm}{r^2} = m\frac{4\pi^2 r}{T^2} \implies T^2 = \frac{4\pi^2}{GM}r^3 \;\; (T^2 \propto r^3)$$
+            </div>
+            <p>Notice satellite mass $m$ cancels! Higher orbits move <strong>slower</strong> ($v \propto r^{-1/2}$) and take much <strong>longer</strong> ($T \propto r^{3/2}$).</p>
+          </div>
+        </div>
+
+        <div class="callout-row">
+          <div class="callout is-rubric">
+            <span class="callout-label">Classic IB "Show That" Derivation</span>
+            Equate $F_g = F_c$: $\frac{GMm}{r^2} = \frac{mv^2}{r}$, cancel $m$ and one $r$, and substitute $v = \frac{2\pi r}{T}$ to derive Kepler's 3rd Law in 3 lines for easy Paper 2 marks!
+          </div>
+          <div class="callout is-trap">
+            <span class="callout-label">#1 Trap to Avoid</span>
+            Watch altitude $h$ vs. radius $r$! A satellite at altitude $h = R_E$ above Earth's surface is at $r = 2R_E$, so $g$ drops to $\frac{1}{4}g$ (not $g$!).
+          </div>
+        </div>
+
+        <div class="q-section-head"><span class="q-section-title">High-Probability Questions · Block 08</span></div>
+        <div class="q-list" data-block-q="b8"></div>
+      </section>
+
+      <section class="unit" id="b9">
+        <div class="unit-head">
+          <div>
+            <div class="unit-kicker">Block 09 · Day 3 Night · Full-Exam Synthesis</div>
+            <h2>Mixed Boss Problems &amp; IB Paper 1 / Paper 2 Traps</h2>
+          </div>
+          <button class="done-check" type="button" data-block="b9"><span>○</span> Mark block done</button>
+        </div>
+
+        <p class="hero-sub" style="margin-bottom:16px">
+          These 4 problems combine multiple units the exact way tough Paper 1 and Paper 2 questions do. After finishing them, click <strong>Missed only</strong> in the sticky bar and clear every missed question before bed Wednesday night.
+        </p>
+
+        <div class="q-list" data-block-q="b9"></div>
+      </section>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- ONE-SCREEN IB DATA & COMMAND-TERM SHEET -->
+    <!-- ================================================================== -->
+    <section class="unit" id="cheatsheet" style="border-bottom:0">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Thursday Morning Quick Scan</div>
+          <h2>One-Screen Formula &amp; IB Markscheme Sheet</h2>
+        </div>
+      </div>
+
+      <div class="cheat-grid">
+        <div class="teach-card">
+          <h3>Core Equations</h3>
+          <table class="cheat-table">
+            <tr><td>Kinematics (calc)</td><td>$v=\frac{dx}{dt},\; a=\frac{dv}{dt}$</td></tr>
+            <tr><td>SUVAT (const $a$)</td><td>$v^2 = u^2 + 2as$</td></tr>
+            <tr><td>Newton's 2nd</td><td>$\sum F = ma = \frac{dp}{dt}$</td></tr>
+            <tr><td>Incline &amp; Friction</td><td>$mg\sin\theta,\; f_k = \mu_k N$</td></tr>
+            <tr><td>Work &amp; Kinetic</td><td>$W = Fs\cos\theta = \Delta E_k$</td></tr>
+            <tr><td>Energy &amp; Power</td><td>$E_k = \frac{p^2}{2m},\; P = Fv$</td></tr>
+            <tr><td>Circular</td><td>$a_c = \frac{v^2}{r} = \omega^2 r$</td></tr>
+            <tr><td>Gravity &amp; Orbits</td><td>$g = \frac{GM}{r^2},\; T^2 \propto r^3$</td></tr>
+          </table>
+        </div>
+
+        <div class="teach-card">
+          <h3>IB Command Terms</h3>
+          <ul>
+            <li><strong>State:</strong> Give a brief answer — no explanation needed.</li>
+            <li><strong>Show that:</strong> Write EVERY algebraic step cleanly and show at least 1 extra sig fig before rounding to the given value.</li>
+            <li><strong>Explain:</strong> Cause $\to$ physics law $\to$ observable effect (hit 1 point per mark!).</li>
+            <li><strong>Deduce / Hence:</strong> You MUST use the result from the previous part.</li>
+            <li><strong>Suggest:</strong> Give a valid physical reason (often error/assumption).</li>
+          </ul>
+        </div>
+
+        <div class="teach-card">
+          <h3>Thursday Exam Survival Rules</h3>
+          <ul>
+            <li><strong>Check units &amp; conversions:</strong> $\text{km h}^{-1} \div 3.6 = \text{m s}^{-1}$; $\text{cm} \to \text{m}$; $\text{g} \to \text{kg}$.</li>
+            <li><strong>Never leave a Paper 2 part blank:</strong> Writing the right formula + substitution often earns 1–2 method marks (ECF = error carried forward!).</li>
+            <li><strong>Sig figs:</strong> Match the fewest sig figs in the given data (usually 2 or 3 SF).</li>
+            <li><strong>Ratio questions:</strong> Write the formula, plug in scale factors (e.g., $2$ and $4$), ignore constants!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const raw = String.raw;
+
+    const QUESTIONS = [
+      // BLOCK 1: UNCERTAINTIES (Day 1)
+      {
+        id: 'p1', block: 'b1', day: 1,
+        tag: 'Q01 · Percentage Uncertainty (Powers)', odds: '95% chance',
+        prompt: raw`The mass $m$ of a cart is measured with a $2\%$ uncertainty and its speed $v$ is measured with a $3\%$ uncertainty. What is the percentage uncertainty in its kinetic energy $E_k = \dfrac{1}{2}mv^2$?`,
+        choices: [raw`$5\%$`, raw`$8\%$`, raw`$11\%$`, raw`$18\%$`],
+        answer: 1,
+        solution: [
+          raw`Write the fractional/percentage uncertainty rule for products and powers ($y = c\,a^p b^q$): $$\frac{\Delta y}{y} = |p|\frac{\Delta a}{a} + |q|\frac{\Delta b}{b}$$`,
+          raw`Ignore the exact constant $\frac{1}{2}$ (it has $0\%$ uncertainty) and apply exponents $1$ on $m$ and $2$ on $v$: $$\frac{\Delta E_k}{E_k} = \frac{\Delta m}{m} + 2\frac{\Delta v}{v}$$`,
+          raw`Substitute $\frac{\Delta m}{m} = 2\%$ and $\frac{\Delta v}{v} = 3\%$: $$\frac{\Delta E_k}{E_k} = 2\% + 2(3\%) = 2\% + 6\% = \mathbf{8\%}$$`
+        ],
+        note: raw`<strong>Trap check:</strong> Choice A ($5\%$) forgets the factor of $2$ from $v^2$. Choice D ($18\%$) squares the $3\%$ instead of multiplying by $2$.`
+      },
+      {
+        id: 'p2', block: 'b1', day: 1,
+        tag: 'Q02 · Systematic vs. Random Error on a Graph', odds: '90% chance',
+        prompt: raw`Theory predicts $y \propto x$ (so the line should pass through the origin). Experimental points lie tightly along a straight line with equation $y = 2.0x + 0.4$. What does this indicate?`,
+        choices: [
+          'Large random error, negligible systematic error',
+          'Small random error, significant systematic error',
+          'Both random and systematic errors are large',
+          'The gradient must be wrong by $0.4$'
+        ],
+        answer: 1,
+        solution: [
+          raw`Check the <strong>scatter</strong> around the best-fit line: because the points lie <em>tightly</em> on a straight line, the <strong>random error is small</strong>.`,
+          raw`Check the <strong>$y$-intercept</strong>: theory predicts $y = mx$ (intercept $0$), yet the graph hits $(0, +0.4)$. A constant shift across every reading is a <strong>systematic error</strong> (e.g., a zero-offset on a scale or sensor).`,
+          raw`Notice the slope ($2.0$) is unaffected by a constant vertical offset — only the intercept shifts.`
+        ],
+        note: raw`<strong>IB Markscheme phrase:</strong> "The non-zero $y$-intercept indicates a systematic error, while the small scatter about the line of best fit indicates small random error."`
+      },
+
+      // BLOCK 2: KINEMATICS (Day 1)
+      {
+        id: 'p3', block: 'b2', day: 1,
+        tag: 'Q03 · Velocity-Time Graph (Displacement vs. Distance)', odds: '95% chance',
+        prompt: raw`Use the $v\text{-}t$ graph below to find the object's total <strong>displacement</strong> and total <strong>distance</strong> traveled from $t = 0$ to $t = 8\text{ s}$.`,
+        svg: 'vt',
+        choices: [
+          raw`Displacement $= 23\text{ m}$, Distance $= 31\text{ m}$`,
+          raw`Displacement $= 31\text{ m}$, Distance $= 31\text{ m}$`,
+          raw`Displacement $= 27\text{ m}$, Distance $= 31\text{ m}$`,
+          raw`Displacement $= 23\text{ m}$, Distance $= 23\text{ m}$`
+        ],
+        answer: 0,
+        solution: [
+          raw`Recall: <strong>displacement</strong> is the <em>signed</em> area under the $v\text{-}t$ graph, while <strong>distance</strong> is the sum of the <em>magnitudes</em> of all areas.`,
+          raw`Compute each geometric region from $t = 0$ to $t = 6\text{ s}$ (above the axis, positive):<br>• $t = 0 \to 2\text{ s}$ (triangle): $A_1 = \frac{1}{2}(2)(6) = +6\text{ m}$<br>• $t = 2 \to 5\text{ s}$ (rectangle): $A_2 = (3)(6) = +18\text{ m}$<br>• $t = 5 \to 6\text{ s}$ (triangle): $A_3 = \frac{1}{2}(1)(6) = +3\text{ m}$`,
+          raw`Compute the region from $t = 6 \to 8\text{ s}$ (below the axis, negative velocity): $$A_4 = \frac{1}{2}(2)(-4) = -4\text{ m}$$`,
+          raw`Combine areas:<br>• $\text{Displacement} = 6 + 18 + 3 - 4 = \mathbf{23\text{ m}}$<br>• $\text{Distance} = 6 + 18 + 3 + |-4| = \mathbf{31\text{ m}}$`
+        ],
+        note: raw`<strong>Bonus check:</strong> Where did the object reverse direction? At $t = 6\text{ s}$, where $v(t)$ crosses zero from $+$ to $-$ (NOT at $t = 5\text{ s}$!).`
+      },
+      {
+        id: 'p4', block: 'b2', day: 1,
+        tag: 'Q04 · Constant Acceleration (Choosing SUVAT)', odds: '85% chance',
+        prompt: raw`A car traveling at $u = 20\text{ m s}^{-1}$ brakes with uniform acceleration $a = -4.0\text{ m s}^{-2}$ until it comes to rest. What is its stopping distance $s$?`,
+        choices: [raw`$25\text{ m}$`, raw`$50\text{ m}$`, raw`$80\text{ m}$`, raw`$100\text{ m}$`],
+        answer: 1,
+        solution: [
+          raw`List knowns and unknowns: $u = 20\text{ m s}^{-1}$, $v = 0$, $a = -4.0\text{ m s}^{-2}$, $s = \;?$ (time $t$ is not given or asked).`,
+          raw`Choose the time-independent SUVAT equation: $$v^2 = u^2 + 2as$$`,
+          raw`Substitute and solve for $s$: $$0^2 = (20)^2 + 2(-4.0)s \implies 0 = 400 - 8s \implies s = \frac{400}{8} = \mathbf{50\text{ m}}$$`
+        ],
+        note: raw`<strong>Sanity check:</strong> Braking takes $t = \frac{20}{4} = 5\text{ s}$ at an average speed of $10\text{ m s}^{-1}$, giving $10 \times 5 = 50\text{ m}$ ✓. Note that doubling initial speed $u$ <em>quadruples</em> stopping distance ($s \propto u^2$)!`
+      },
+      {
+        id: 'p5', block: 'b2', day: 1,
+        tag: 'Q05 · Variable Acceleration (Calculus Kinematics)', odds: '85% chance',
+        prompt: raw`A particle starts from rest at the origin ($x(0) = 0,\; v(0) = 0$) with time-varying acceleration $a(t) = 6t - 2\text{ m s}^{-2}$. Find its position $x(3)$ at $t = 3\text{ s}$.`,
+        choices: [raw`$16\text{ m}$`, raw`$18\text{ m}$`, raw`$21\text{ m}$`, raw`$27\text{ m}$`],
+        answer: 1,
+        solution: [
+          raw`Because $a(t) = 6t - 2$ is <strong>not constant</strong>, SUVAT cannot be used — integrate from $a \to v \to x$.`,
+          raw`Integrate acceleration to find velocity (using $v(0) = 0$): $$v(t) = \int_0^t (6\tau - 2)\,d\tau = \Bigl[3\tau^2 - 2\tau\Bigr]_0^t = 3t^2 - 2t$$`,
+          raw`Integrate velocity to find position (using $x(0) = 0$): $$x(t) = \int_0^t (3\tau^2 - 2\tau)\,d\tau = \Bigl[\tau^3 - \tau^2\Bigr]_0^t = t^3 - t^2$$`,
+          raw`Evaluate at $t = 3\text{ s}$: $$x(3) = 3^3 - 3^2 = 27 - 9 = \mathbf{18\text{ m}}$$`
+        ],
+        note: raw`<strong>Quick check:</strong> Differentiate $x(t) = t^3 - t^2$ twice: $x'(t) = 3t^2 - 2t$ and $x''(t) = 6t - 2$ ✓.`
+      },
+
+      // BLOCK 3: PROJECTILES (Day 1)
+      {
+        id: 'p6', block: 'b3', day: 1,
+        tag: 'Q06 · Horizontal Launch (Range & Impact Speed)', odds: '95% chance',
+        prompt: raw`A ball is launched horizontally at $v_0 = 15\text{ m s}^{-1}$ off a $20\text{ m}$ high cliff (take $g = 10\text{ m s}^{-2}$, no air resistance). Find the horizontal range $R$ and the <strong>impact speed</strong> just before hitting the ground.`,
+        choices: [
+          raw`$R = 30\text{ m},\; v = 20\text{ m s}^{-1}$`,
+          raw`$R = 30\text{ m},\; v = 25\text{ m s}^{-1}$`,
+          raw`$R = 30\text{ m},\; v = 35\text{ m s}^{-1}$`,
+          raw`$R = 45\text{ m},\; v = 25\text{ m s}^{-1}$`
+        ],
+        answer: 1,
+        solution: [
+          raw`Split into independent horizontal ($v_{0x} = 15,\; a_x = 0$) and vertical ($v_{0y} = 0,\; a_y = g = 10$ downward) motions.`,
+          raw`Use vertical motion to find flight time $t$: $$h = \frac{1}{2}gt^2 \implies 20 = \frac{1}{2}(10)t^2 = 5t^2 \implies t^2 = 4 \implies t = 2.0\text{ s}$$`,
+          raw`Find horizontal range $R$: $$R = v_{0x}\,t = (15)(2.0) = \mathbf{30\text{ m}}$$`,
+          raw`Find vertical landing velocity $v_y = gt = (10)(2.0) = 20\text{ m s}^{-1}$, then combine $v_x$ and $v_y$ using Pythagoras: $$v = \sqrt{v_x^2 + v_y^2} = \sqrt{15^2 + 20^2} = \sqrt{225 + 400} = \sqrt{625} = \mathbf{25\text{ m s}^{-1}}$$`
+        ],
+        note: raw`<strong>Trap check:</strong> Never add speeds linearly ($15 + 20 = 35$, Choice C) and don't report only $v_y = 20$ (Choice A) — impact speed is the vector magnitude $\sqrt{v_x^2 + v_y^2}$!`
+      },
+      {
+        id: 'p7', block: 'b3', day: 1,
+        tag: 'Q07 · Angled Projectile (Max Height & Flight Time)', odds: '90% chance',
+        prompt: raw`A ball is kicked from level ground at $v_0 = 20\text{ m s}^{-1}$ at $30^\circ$ above horizontal ($g = 10\text{ m s}^{-2}$). Find its maximum height $H$ and total flight time $T$.`,
+        choices: [
+          raw`$H = 5.0\text{ m},\; T = 2.0\text{ s}$`,
+          raw`$H = 10\text{ m},\; T = 2.0\text{ s}$`,
+          raw`$H = 5.0\text{ m},\; T = 1.0\text{ s}$`,
+          raw`$H = 20\text{ m},\; T = 4.0\text{ s}$`
+        ],
+        answer: 0,
+        solution: [
+          raw`Resolve the initial velocity into vertical and horizontal components: $$v_{0y} = v_0\sin 30^\circ = 20(0.5) = 10\text{ m s}^{-1}, \qquad v_{0x} = 20\cos 30^\circ \approx 17.3\text{ m s}^{-1}$$`,
+          raw`At maximum height (apex), $v_y = 0$. Find the time to reach the apex: $$0 = v_{0y} - g t_{\text{up}} \implies t_{\text{up}} = \frac{10}{10} = 1.0\text{ s}$$`,
+          raw`On level ground, ascent time equals descent time, so total flight time is: $$T = 2\,t_{\text{up}} = \mathbf{2.0\text{ s}}$$`,
+          raw`Find maximum height using $v_y^2 = v_{0y}^2 - 2gH$: $$0 = 10^2 - 2(10)H \implies 20H = 100 \implies H = \mathbf{5.0\text{ m}}$$`
+        ],
+        note: raw`<strong>Trap check:</strong> Choice D ($20\text{ m}, 4\text{ s}$) happens if you forget to multiply $v_0$ by $\sin 30^\circ = 0.5$!`
+      },
+      {
+        id: 'p8', block: 'b3', day: 1,
+        tag: 'Q08 · Air Resistance & Terminal Velocity', odds: '90% chance',
+        prompt: raw`A skydiver drops from rest from a hovering balloon in air (where upward drag increases with speed). Before opening the parachute, how do the skydiver's <strong>speed</strong> and <strong>acceleration</strong> change?`,
+        choices: [
+          'Speed increases linearly; acceleration stays constant at $g$',
+          'Speed increases to a constant value; acceleration decreases from $g$ to $0$',
+          'Speed decreases; acceleration increases from $0$ to $g$',
+          'Both speed and acceleration increase until terminal velocity'
+        ],
+        answer: 1,
+        solution: [
+          raw`Write Newton's 2nd Law taking downward as positive: $$F_{\text{net}} = mg - F_d = ma \implies a = g - \frac{F_d}{m}$$`,
+          raw`At release ($t = 0$), speed $v = 0$, so drag $F_d = 0$ and initial acceleration is $a = g$.`,
+          raw`As the skydiver speeds up, upward drag $F_d$ grows, so net downward force $(mg - F_d)$ shrinks $\implies$ <strong>acceleration decreases</strong> (while speed still increases, just more slowly).`,
+          raw`When $F_d = mg$, $F_{\text{net}} = 0 \implies a = 0$, and the skydiver falls at constant <strong>terminal velocity</strong>.`
+        ],
+        note: raw`<strong>Graph shape:</strong> On a $v\text{-}t$ graph, the curve starts with slope $g$, bends concave down, and flattens horizontally at $v_T$.`
+      },
+
+      // BLOCK 4: FORCES (Day 2)
+      {
+        id: 'p9', block: 'b4', day: 2,
+        tag: 'Q09 · Rough Inclined Plane', odds: '95% chance',
+        prompt: raw`A $5.0\text{ kg}$ block slides down a $30^\circ$ incline with kinetic friction coefficient $\mu_k = 0.20$ ($g = 9.8\text{ m s}^{-2}$). Find its acceleration $a$ down the slope.`,
+        choices: [raw`$1.96\text{ m s}^{-2}$`, raw`$3.20\text{ m s}^{-2}$`, raw`$4.90\text{ m s}^{-2}$`, raw`$6.60\text{ m s}^{-2}$`],
+        answer: 1,
+        solution: [
+          raw`Resolve weight $mg$ parallel and perpendicular to the $30^\circ$ slope: $$F_{\parallel} = mg\sin 30^\circ, \qquad F_{\perp} = mg\cos 30^\circ$$`,
+          raw`No acceleration perpendicular to the plane $\implies N = mg\cos 30^\circ$, so kinetic friction opposing motion up the slope is: $$f_k = \mu_k N = \mu_k mg\cos 30^\circ$$`,
+          raw`Apply Newton's 2nd Law parallel to the slope ($m$ cancels!): $$mg\sin 30^\circ - \mu_k mg\cos 30^\circ = ma \implies a = g(\sin 30^\circ - \mu_k\cos 30^\circ)$$`,
+          raw`Plug in $\sin 30^\circ = 0.500$, $\cos 30^\circ \approx 0.866$, $\mu_k = 0.20$, $g = 9.8$: $$a = 9.8\bigl(0.500 - 0.20(0.866)\bigr) = 9.8(0.3268) \approx \mathbf{3.20\text{ m s}^{-2}}$$`
+        ],
+        note: raw`<strong>Quick sanity check:</strong> Frictionless $30^\circ$ slope gives $g\sin 30^\circ = 4.90\text{ m s}^{-2}$ (Choice C). Friction must reduce $a$ below $4.90$!`
+      },
+      {
+        id: 'p10', block: 'b4', day: 2,
+        tag: 'Q10 · Elevator Apparent Weight (Direction Trap)', odds: '90% chance',
+        prompt: raw`A $60\text{ kg}$ student stands on a bathroom scale inside an elevator moving <strong>downward</strong> while <strong>slowing down</strong> at $2.0\text{ m s}^{-2}$ ($g = 9.8\text{ m s}^{-2}$). What force does the scale read?`,
+        choices: [raw`$468\text{ N}$`, raw`$588\text{ N}$`, raw`$708\text{ N}$`, raw`$120\text{ N}$`],
+        answer: 2,
+        solution: [
+          raw`Find the direction of acceleration $\vec{a}$ first: velocity is downward, and the elevator is <strong>slowing down</strong>, so $\vec{a}$ opposes velocity $\implies$ $\vec{a}$ points <strong>UPWARD</strong>!`,
+          raw`Take upward as positive and write Newton's 2nd Law on the student (scale reading = normal force $N$): $$N - mg = ma$$`,
+          raw`Solve for $N$: $$N = m(g + a) = 60(9.8 + 2.0) = 60(11.8) = \mathbf{708\text{ N}}$$`
+        ],
+        note: raw`<strong>Trap check:</strong> Choice A ($468\text{ N}$) uses $g - a$, which happens when speeding up downward or slowing down upward. When an elevator brakes to a stop going down, you feel <em>heavier</em>!`
+      },
+      {
+        id: 'p11', block: 'b4', day: 2,
+        tag: 'Q11 · Connected Blocks & String Tension', odds: '95% chance',
+        prompt: raw`A $3.0\text{ kg}$ block on a frictionless horizontal table is tied by a light string over a frictionless pulley to a hanging $2.0\text{ kg}$ mass ($g = 10\text{ m s}^{-2}$). Find the system acceleration $a$ and string tension $T$.`,
+        choices: [
+          raw`$a = 4.0\text{ m s}^{-2},\; T = 12\text{ N}$`,
+          raw`$a = 4.0\text{ m s}^{-2},\; T = 20\text{ N}$`,
+          raw`$a = 6.7\text{ m s}^{-2},\; T = 20\text{ N}$`,
+          raw`$a = 10\text{ m s}^{-2},\; T = 12\text{ N}$`
+        ],
+        answer: 0,
+        solution: [
+          raw`Treat both blocks together as one system (tension $T$ is internal and cancels). The only unbalanced external driving force is the hanging weight $m_2 g = (2.0)(10) = 20\text{ N}$.`,
+          raw`Find the shared acceleration using total mass $m_1 + m_2 = 5.0\text{ kg}$: $$a = \frac{F_{\text{net}}}{m_1 + m_2} = \frac{20}{3.0 + 2.0} = \mathbf{4.0\text{ m s}^{-2}}$$`,
+          raw`Isolate the $3.0\text{ kg}$ table block (tension $T$ is the ONLY horizontal force on it): $$T = m_1 a = (3.0)(4.0) = \mathbf{12\text{ N}}$$`,
+          raw`Double-check on the hanging $2.0\text{ kg}$ block: $m_2 g - T = 20 - 12 = 8\text{ N} = m_2 a = (2.0)(4.0)$ ✓!`
+        ],
+        note: raw`<strong>Trap check:</strong> Tension is ALWAYS <em>less</em> than the hanging weight ($12\text{ N} < 20\text{ N}$) whenever the hanging mass accelerates downward!`
+      },
+
+      // BLOCK 5: ENERGY & POWER (Day 2)
+      {
+        id: 'p12', block: 'b5', day: 2,
+        tag: 'Q12 · Energy Conservation with Friction', odds: '95% chance',
+        prompt: raw`A $2.0\text{ kg}$ block starts from rest at height $h = 5.0\text{ m}$ on a frictionless ramp, then slides onto a rough horizontal floor ($\mu_k = 0.25$) until stopping ($g = 10\text{ m s}^{-2}$). How far $d$ does it slide on the flat floor?`,
+        choices: [raw`$10\text{ m}$`, raw`$15\text{ m}$`, raw`$20\text{ m}$`, raw`$40\text{ m}$`],
+        answer: 2,
+        solution: [
+          raw`Track total mechanical energy from top of ramp to stopping point ($E_i + W_{\text{friction}} = E_f$):<br>• Start (rest at height $h$): $E_i = mgh$<br>• End (rest at floor level): $E_f = 0$`,
+          raw`Friction on the flat floor is $f_k = \mu_k N = \mu_k mg$, doing negative work $W_f = -f_k d = -\mu_k mg\,d$.`,
+          raw`Set energy lost equal to initial potential energy ($mg$ cancels cleanly!): $$mgh = \mu_k mg\,d \implies d = \frac{h}{\mu_k}$$`,
+          raw`Plug in $h = 5.0\text{ m}$ and $\mu_k = 0.25$: $$d = \frac{5.0}{0.25} = \mathbf{20\text{ m}}$$`
+        ],
+        note: raw`<strong>Numerical check:</strong> $E_i = 2(10)(5) = 100\text{ J}$; friction $f_k = 0.25(20) = 5\text{ N}$; stopping distance $100 / 5 = 20\text{ m}$ ✓.`
+      },
+      {
+        id: 'p13', block: 'b5', day: 2,
+        tag: 'Q13 · Elastic Spring Launcher', odds: '85% chance',
+        prompt: raw`A horizontal spring ($k = 200\text{ N m}^{-1}$) is compressed by $x = 0.30\text{ m}$ against a $0.50\text{ kg}$ block on a frictionless surface and released. What is the block's launch speed $v$?`,
+        choices: [raw`$3.0\text{ m s}^{-1}$`, raw`$6.0\text{ m s}^{-1}$`, raw`$9.0\text{ m s}^{-1}$`, raw`$12\text{ m s}^{-1}$`],
+        answer: 1,
+        solution: [
+          raw`No friction and horizontal motion $\implies$ all stored elastic potential energy converts into kinetic energy: $$\frac{1}{2}kx^2 = \frac{1}{2}mv^2$$`,
+          raw`Cancel $\frac{1}{2}$ and solve symbolically for $v$: $$v = x\sqrt{\frac{k}{m}}$$`,
+          raw`Substitute $k = 200$, $m = 0.50$, and $x = 0.30$: $$v = 0.30\sqrt{\frac{200}{0.50}} = 0.30\sqrt{400} = 0.30(20) = \mathbf{6.0\text{ m s}^{-1}}$$`
+        ],
+        note: raw`<strong>Energy check:</strong> $E_e = \frac{1}{2}(200)(0.30)^2 = 9.0\text{ J}$, and $E_k = \frac{1}{2}(0.50)(6.0)^2 = 9.0\text{ J}$ ✓.`
+      },
+      {
+        id: 'p14', block: 'b5', day: 2,
+        tag: 'Q14 · Power & Efficiency on an Incline', odds: '90% chance',
+        prompt: raw`A $1000\text{ kg}$ car drives up a hill ($\sin\theta = 0.10$) at constant speed $v = 15\text{ m s}^{-1}$ against $500\text{ N}$ of resistive drag ($g = 10\text{ m s}^{-2}$). If the engine is $25\%$ efficient, find the useful output power $P_{\text{out}}$ and total input power $P_{\text{in}}$.`,
+        choices: [
+          raw`$P_{\text{out}} = 22.5\text{ kW},\; P_{\text{in}} = 90\text{ kW}$`,
+          raw`$P_{\text{out}} = 15.0\text{ kW},\; P_{\text{in}} = 60\text{ kW}$`,
+          raw`$P_{\text{out}} = 22.5\text{ kW},\; P_{\text{in}} = 5.6\text{ kW}$`,
+          raw`$P_{\text{out}} = 7.5\text{ kW},\; P_{\text{in}} = 30\text{ kW}$`
+        ],
+        answer: 0,
+        solution: [
+          raw`Constant speed means $a = 0$, so the car's forward driving force must balance both gravity along the slope and drag: $$F_{\text{drive}} = mg\sin\theta + F_{\text{drag}} = (1000)(10)(0.10) + 500 = 1000 + 500 = 1500\text{ N}$$`,
+          raw`Compute useful mechanical power using $P = Fv$: $$P_{\text{out}} = F_{\text{drive}}\,v = (1500)(15) = 22{,}500\text{ W} = \mathbf{22.5\text{ kW}}$$`,
+          raw`Apply efficiency $\eta = \dfrac{P_{\text{out}}}{P_{\text{in}}} = 0.25$ to solve for total input power: $$P_{\text{in}} = \frac{P_{\text{out}}}{0.25} = \frac{22.5\text{ kW}}{0.25} = \mathbf{90\text{ kW}}$$`
+        ],
+        note: raw`<strong>Trap check:</strong> Choice B forgets the $500\text{ N}$ drag force; Choice C multiplies by $0.25$ instead of dividing (input power must ALWAYS exceed output power!).`
+      },
+
+      // BLOCK 6: MOMENTUM (Day 2)
+      {
+        id: 'p15', block: 'b6', day: 2,
+        tag: 'Q15 · Impulse & Rebounding Wall (Sign Flip)', odds: '95% chance',
+        prompt: raw`A $0.20\text{ kg}$ ball strikes a vertical wall perpendicularly at $10\text{ m s}^{-1}$ and rebounds straight back at $8.0\text{ m s}^{-1}$. Contact lasts $\Delta t = 0.040\text{ s}$. Find the magnitude of the average force exerted by the wall.`,
+        choices: [raw`$10\text{ N}$`, raw`$45\text{ N}$`, raw`$90\text{ N}$`, raw`$180\text{ N}$`],
+        answer: 2,
+        solution: [
+          raw`Choose the rebound direction as <strong>positive</strong>: initial velocity $u = -10\text{ m s}^{-1}$ and final velocity $v = +8.0\text{ m s}^{-1}$.`,
+          raw`Compute the change in velocity (watch the double negative!): $$\Delta v = v - u = 8.0 - (-10) = 18\text{ m s}^{-1}$$`,
+          raw`Compute impulse $J = \Delta p = m\Delta v$: $$J = (0.20)(18) = 3.6\text{ N s}$$`,
+          raw`Divide impulse by contact time $\Delta t$ for average force: $$F_{\text{avg}} = \frac{J}{\Delta t} = \frac{3.6}{0.040} = \mathbf{90\text{ N}}$$`
+        ],
+        note: raw`<strong>Trap check:</strong> Choice A ($10\text{ N}$) is what you get if you compute $10 - 8 = 2$ instead of $8 - (-10) = 18$. Rebounding reverses velocity, so speeds ADD in $|\Delta v|$!`
+      },
+      {
+        id: 'p16', block: 'b6', day: 2,
+        tag: 'Q16 · Ballistic Pendulum (Two-Phase Synthesis)', odds: '90% chance',
+        prompt: raw`A $0.020\text{ kg}$ bullet traveling horizontally at $v_0 = 200\text{ m s}^{-1}$ embeds in a stationary $0.98\text{ kg}$ pendulum block ($g = 10\text{ m s}^{-2}$). Find the maximum vertical height $h$ the block rises.`,
+        choices: [raw`$0.40\text{ m}$`, raw`$0.80\text{ m}$`, raw`$1.60\text{ m}$`, raw`$40\text{ m}$`],
+        answer: 1,
+        solution: [
+          raw`Split strictly into two phases: <strong>Phase 1 (collision)</strong> conserves momentum ONLY; <strong>Phase 2 (swing)</strong> conserves mechanical energy.`,
+          raw`<strong>Phase 1 (Collision):</strong> Set initial bullet momentum equal to combined block+bullet momentum ($m + M = 0.020 + 0.98 = 1.00\text{ kg}$): $$m v_0 = (m + M)V \implies (0.020)(200) = (1.00)V \implies V = 4.0\text{ m s}^{-1}$$`,
+          raw`<strong>Phase 2 (Swing):</strong> Convert post-collision kinetic energy into gravitational potential energy: $$\frac{1}{2}(m + M)V^2 = (m + M)gh \implies h = \frac{V^2}{2g}$$`,
+          raw`Substitute $V = 4.0\text{ m s}^{-1}$ and $g = 10\text{ m s}^{-2}$: $$h = \frac{4.0^2}{2(10)} = \frac{16}{20} = \mathbf{0.80\text{ m}}$$`
+        ],
+        note: raw`<strong>Trap check:</strong> Choice D ($40\text{ m}$) comes from skipping Phase 1 and setting $\frac{1}{2}mv_0^2 = (m+M)gh$. That fails because $98\%$ of the bullet's kinetic energy turns into heat during impact!`
+      },
+
+      // BLOCK 7: CIRCULAR MOTION (Day 3)
+      {
+        id: 'p17', block: 'b7', day: 3,
+        tag: 'Q17 · Vertical Circle (Top Min Speed & Bottom Tension)', odds: '95% chance',
+        prompt: raw`A $0.50\text{ kg}$ ball is whirled in a vertical circle of radius $r = 0.90\text{ m}$ ($g = 10\text{ m s}^{-2}$). Find (1) the minimum speed $v_{\min}$ at the <strong>top</strong> so the string stays taut, and (2) the string tension $T$ at the <strong>bottom</strong> when $v = 6.0\text{ m s}^{-1}$.`,
+        choices: [
+          raw`$v_{\min} = 3.0\text{ m s}^{-1},\; T = 25\text{ N}$`,
+          raw`$v_{\min} = 3.0\text{ m s}^{-1},\; T = 15\text{ N}$`,
+          raw`$v_{\min} = 9.0\text{ m s}^{-1},\; T = 25\text{ N}$`,
+          raw`$v_{\min} = 3.0\text{ m s}^{-1},\; T = 20\text{ N}$`
+        ],
+        answer: 0,
+        solution: [
+          raw`<strong>At the top:</strong> Both gravity and tension pull inward (downward): $T + mg = \frac{mv^2}{r}$. Minimum speed occurs just as the string goes slack ($T = 0$): $$mg = \frac{mv_{\min}^2}{r} \implies v_{\min} = \sqrt{gr} = \sqrt{(10)(0.90)} = \sqrt{9} = \mathbf{3.0\text{ m s}^{-1}}$$`,
+          raw`<strong>At the bottom:</strong> Tension pulls inward (upward) while gravity pulls outward (downward): $$T - mg = \frac{mv^2}{r} \implies T = mg + \frac{mv^2}{r}$$`,
+          raw`Substitute $m = 0.50$, $g = 10$, $v = 6.0$, and $r = 0.90$: $$T = (0.50)(10) + \frac{(0.50)(6.0)^2}{0.90} = 5.0 + \frac{18}{0.90} = 5.0 + 20 = \mathbf{25\text{ N}}$$`
+        ],
+        note: raw`<strong>Exam favorite:</strong> Tension is ALWAYS maximum at the bottom of a vertical circle — that is where a string breaks first!`
+      },
+      {
+        id: 'p18', block: 'b7', day: 3,
+        tag: 'Q18 · Flat Curve with Static Friction', odds: '85% chance',
+        prompt: raw`A car rounds a flat circular curve of radius $r = 45\text{ m}$ where the static friction coefficient between tires and road is $\mu_s = 0.50$ ($g = 10\text{ m s}^{-2}$). What is the maximum speed without skidding?`,
+        choices: [raw`$10\text{ m s}^{-1}$`, raw`$15\text{ m s}^{-1}$`, raw`$21\text{ m s}^{-1}$`, raw`$30\text{ m s}^{-1}$`],
+        answer: 1,
+        solution: [
+          raw`On a flat road, inward <strong>static friction</strong> provides the centripetal force (the tires don't slip sideways!): $$f_s = \frac{mv^2}{r}$$`,
+          raw`At maximum safe speed, static friction reaches its maximum $f_{s,\max} = \mu_s N = \mu_s mg$: $$\mu_s mg = \frac{mv_{\max}^2}{r}$$`,
+          raw`Cancel mass $m$ (safe speed doesn't depend on car mass!) and solve for $v_{\max}$: $$v_{\max} = \sqrt{\mu_s g r} = \sqrt{(0.50)(10)(45)} = \sqrt{225} = \mathbf{15\text{ m s}^{-1}}$$`
+        ],
+        note: raw`<strong>Conceptual bonus:</strong> Why does rain lower $v_{\max}$? Water reduces $\mu_s$, lowering the maximum inward friction force available.`
+      },
+
+      // BLOCK 8: GRAVITATION (Day 3)
+      {
+        id: 'p19', block: 'b8', day: 3,
+        tag: 'Q19 · Gravitational Field Scaling', odds: '95% chance',
+        prompt: raw`Planet X has <strong>twice the mass</strong> ($M_X = 2M_E$) and <strong>twice the radius</strong> ($R_X = 2R_E$) of Earth. What is the surface gravitational field strength $g_X$ in terms of Earth's $g$?`,
+        choices: [raw`$\dfrac{1}{4}g$`, raw`$\dfrac{1}{2}g$`, raw`$g$`, raw`$2g$`],
+        answer: 1,
+        solution: [
+          raw`Start with Newton's gravitational field formula at a planet's surface: $$g = \frac{GM}{R^2}$$`,
+          raw`Substitute $M_X = 2M_E$ and $R_X = 2R_E$ (be sure to square the entire denominator!): $$g_X = \frac{G(2M_E)}{(2R_E)^2} = \frac{2GM_E}{4R_E^2}$$`,
+          raw`Pull out the numerical ratio: $$g_X = \frac{2}{4}\left(\frac{GM_E}{R_E^2}\right) = \mathbf{\frac{1}{2}g}$$`
+        ],
+        note: raw`<strong>Trap check:</strong> Choice C ($g$) happens when you forget to square the factor of $2$ on the radius!`
+      },
+      {
+        id: 'p20', block: 'b8', day: 3,
+        tag: 'Q20 · Orbital Speed & Kepler\'s 3rd Law Scaling', odds: '95% chance',
+        prompt: raw`A satellite moves from a circular orbit of radius $r$ to a higher circular orbit of radius $4r$ around the same planet. How do its orbital speed $v$ and period $T$ change?`,
+        choices: [
+          raw`$v$ becomes $\dfrac{1}{2}v$;\; $T$ becomes $8T$`,
+          raw`$v$ becomes $\dfrac{1}{4}v$;\; $T$ becomes $16T$`,
+          raw`$v$ becomes $\dfrac{1}{2}v$;\; $T$ becomes $4T$`,
+          raw`$v$ becomes $2v$;\; $T$ becomes $8T$`
+        ],
+        answer: 0,
+        solution: [
+          raw`Equate gravity and centripetal force to get orbital speed: $$\frac{GMm}{r^2} = \frac{mv^2}{r} \implies v = \sqrt{\frac{GM}{r}} \propto \frac{1}{\sqrt{r}}$$`,
+          raw`Replacing $r \to 4r$ scales orbital speed by: $$v_{\text{new}} = \frac{v}{\sqrt{4}} = \mathbf{\frac{1}{2}v}$$`,
+          raw`Use Kepler's 3rd Law ($T^2 \propto r^3 \implies T \propto r^{3/2}$), or directly $T = \frac{2\pi r}{v}$: $$T_{\text{new}} = \frac{2\pi(4r)}{\frac{1}{2}v} = 8\left(\frac{2\pi r}{v}\right) = \mathbf{8T}$$`
+        ],
+        note: raw`<strong>Double-check via Kepler:</strong> $4^{3/2} = (\sqrt{4})^3 = 2^3 = 8$ ✓. Higher orbits always travel <em>slower</em> and take longer.`
+      },
+
+      // BLOCK 9: BOSS SYNTHESIS (Day 3)
+      {
+        id: 'p21', block: 'b9', day: 3,
+        tag: 'Q21 · Boss Trap: Explosion Kinetic Energy Ratio', odds: '90% chance',
+        prompt: raw`Two carts of mass $m$ and $3m$ sit at rest on a frictionless track with a compressed spring between them. When released, they fly apart. What is the kinetic energy ratio $\dfrac{E_{k,m}}{E_{k,3m}}$?`,
+        choices: [raw`$\dfrac{1}{3}$`, raw`$1$`, raw`$3$`, raw`$9$`],
+        answer: 2,
+        solution: [
+          raw`Total initial momentum is $0$. With no external horizontal forces, conservation of momentum forces the two carts to have <strong>equal magnitude</strong> momenta: $$p_m = p_{3m} = p$$`,
+          raw`Express kinetic energy in terms of momentum $p$ (this IB formula is pure magic for ratio problems!): $$E_k = \frac{1}{2}mv^2 = \frac{(mv)^2}{2m} = \frac{p^2}{2m}$$`,
+          raw`Since $p$ is identical for both carts, $E_k \propto \dfrac{1}{m}$. Form the ratio: $$\frac{E_{k,m}}{E_{k,3m}} = \frac{p^2 / (2m)}{p^2 / (2\cdot 3m)} = \frac{6m}{2m} = \mathbf{3}$$`
+        ],
+        note: raw`<strong>Intuition:</strong> The lighter cart flies away $3\times$ faster ($v_m = 3v_{3m}$), and since $E_k \propto mv^2$, $\frac{1}{3} \times 3^2 = 3$. The lighter fragment ALWAYS gets the larger share of kinetic energy!`
+      },
+      {
+        id: 'p22', block: 'b9', day: 3,
+        tag: 'Q22 · Variable Force F-x Graph → Final Speed', odds: '90% chance',
+        prompt: raw`A $2.0\text{ kg}$ block starts from rest at $x = 0$ and is pushed along a frictionless surface by the variable force $F(x)$ shown below. Find its speed at $x = 6.0\text{ m}$.`,
+        svg: 'fx',
+        choices: [raw`$4.2\text{ m s}^{-1}$`, raw`$6.0\text{ m s}^{-1}$`, raw`$9.0\text{ m s}^{-1}$`, raw`$18\text{ m s}^{-1}$`],
+        answer: 1,
+        solution: [
+          raw`Because the force varies with position, use the Work-Energy Theorem: total work equals the <strong>area under the $F\text{-}x$ graph</strong> ($W = \int F\,dx = \Delta E_k$).`,
+          raw`Compute the area in two simple shapes:<br>• $x = 0 \to 4\text{ m}$ (triangle): $W_1 = \frac{1}{2}(4)(9) = 18\text{ J}$<br>• $x = 4 \to 6\text{ m}$ (rectangle): $W_2 = (2)(9) = 18\text{ J}$`,
+          raw`Total work done is $W = 18 + 18 = 36\text{ J}$.`,
+          raw`Set $W = \Delta E_k = \frac{1}{2}mv^2 - 0$ and solve for $v$: $$36 = \frac{1}{2}(2.0)v^2 \implies v^2 = 36 \implies v = \mathbf{6.0\text{ m s}^{-1}}$$`
+        ],
+        note: raw`<strong>Don't confuse graphs!</strong> Area under $F\text{-}t$ = Impulse ($\Delta p$). Area under $F\text{-}x$ = Work ($\Delta E_k$). Always check the horizontal axis!`
+      },
+      {
+        id: 'p23', block: 'b9', day: 3,
+        tag: 'Q23 · Classic Derivation: Pendulum Bottom Tension', odds: '85% chance',
+        prompt: raw`A pendulum bob of mass $m$ on a light string of length $L$ is released from rest from a horizontal position ($\theta = 90^\circ$). What is the tension $T$ in the string at the lowest point?`,
+        choices: [raw`$mg$`, raw`$2mg$`, raw`$3mg$`, raw`$4mg$`],
+        answer: 2,
+        solution: [
+          raw`<strong>Step 1 — Energy Conservation:</strong> From horizontal to bottom, the bob drops vertical distance $h = L$. Convert $E_p$ into $E_k$: $$mgL = \frac{1}{2}mv^2 \implies v^2 = 2gL$$`,
+          raw`<strong>Step 2 — Radial Newton's 2nd Law at the bottom:</strong> Tension pulls upward (toward the pivot), weight pulls downward: $$T - mg = \frac{mv^2}{L}$$`,
+          raw`<strong>Step 3 — Substitute $v^2 = 2gL$:</strong> $$T - mg = \frac{m(2gL)}{L} = 2mg \implies T = mg + 2mg = \mathbf{3mg}$$`
+        ],
+        note: raw`<strong>Classic IB result:</strong> $T = 3mg$ is completely independent of string length $L$! Notice $1mg$ holds up the weight and $2mg$ supplies the centripetal acceleration.`
+      },
+      {
+        id: 'p24', block: 'b9', day: 3,
+        tag: 'Q24 · IB Paper 1 Killer: Newton\'s 3rd Law Pair', odds: '95% chance',
+        prompt: raw`A book rests stationary on a horizontal table. Which force is the <strong>Newton's Third Law reaction partner</strong> to Earth's downward gravitational pull on the book?`,
+        choices: [
+          'The upward normal contact force of the table on the book',
+          'The downward contact force of the book on the table',
+          'The upward gravitational pull of the book on the Earth',
+          'The upward normal force of the floor on the table'
+        ],
+        answer: 2,
+        solution: [
+          raw`A Newton's 3rd Law pair MUST satisfy three strict rules: (1) equal magnitude & opposite direction, (2) <strong>same type of force</strong> (both gravitational, or both contact), and (3) act on <strong>two different objects</strong> (swap A and B!).`,
+          raw`Here the given force is: <em>gravitational</em> force of <strong>Earth (A)</strong> on <strong>book (B)</strong> downward.`,
+          raw`Swap A and B while keeping the same force type: the <em>gravitational</em> force of the <strong>book (B)</strong> on the <strong>Earth (A)</strong> upward.`
+        ],
+        note: raw`<strong>Trap check:</strong> Choice A (normal force on the book) is the most famous physics misconception! Normal force & gravity act on the <em>same</em> object and are <em>different</em> types — they balance by Newton's <strong>1st Law</strong>, not the 3rd.`
+      }
+    ];
+
+    const STORE_KEY = 'ascendo:physics-final-state';
+    const DEFAULT_POMO = 45 * 60;
+
+    let appState = loadState();
+    let activeDay = 'all';
+    let filterMissed = false;
+    let timerRunning = false;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const rawStore = localStorage.getItem(STORE_KEY);
+        if (rawStore) {
+          const parsed = JSON.parse(rawStore);
+          return {
+            seconds: typeof parsed.seconds === 'number' ? parsed.seconds : DEFAULT_POMO,
+            answers: parsed.answers || {},
+            blocks: parsed.blocks || {},
+          };
+        }
+      } catch (_) {}
+      return { seconds: DEFAULT_POMO, answers: {}, blocks: {} };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+    }
+
+    function typesetMath(root = document.body) {
+      if (typeof window.renderMathInElement !== 'function') return;
+      window.renderMathInElement(root, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+
+    // 45-min Study Block Timer
+    const timerDisplay = document.getElementById('timer-display');
+    const btnTimerToggle = document.getElementById('btn-timer-toggle');
+
+    function formatMinSec(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function renderTimer() {
+      timerDisplay.textContent = formatMinSec(appState.seconds);
+      btnTimerToggle.textContent = timerRunning ? 'Pause' : (appState.seconds === 0 ? 'Reset 45m' : 'Start');
+    }
+
+    btnTimerToggle.addEventListener('click', () => {
+      if (appState.seconds <= 0) {
+        appState.seconds = DEFAULT_POMO;
+        saveState();
+        renderTimer();
+        return;
+      }
+      timerRunning = !timerRunning;
+      if (timerRunning) {
+        timerInterval = setInterval(() => {
+          if (appState.seconds > 0) {
+            appState.seconds -= 1;
+            saveState();
+            renderTimer();
+          } else {
+            timerRunning = false;
+            clearInterval(timerInterval);
+            renderTimer();
+          }
+        }, 1000);
+      } else {
+        clearInterval(timerInterval);
+      }
+      renderTimer();
+    });
+
+    // Inline SVG Graphs
+    function buildSvg(kind) {
+      if (kind === 'vt') {
+        // t in [0,8] -> x in [48,424]; v in [-5,7] -> y in [186,22]
+        const mx = (t) => 48 + (t / 8) * 376;
+        const my = (v) => 186 - ((v + 5) / 12) * 164;
+        const y0 = my(0).toFixed(1);
+        const pts = [[0,0],[2,6],[5,6],[6,0],[8,-4]].map(([t,v]) => `${mx(t).toFixed(1)},${my(v).toFixed(1)}`).join(' ');
+        const posPoly = `${mx(0).toFixed(1)},${y0} ${mx(2).toFixed(1)},${my(6).toFixed(1)} ${mx(5).toFixed(1)},${my(6).toFixed(1)} ${mx(6).toFixed(1)},${y0}`;
+        const negPoly = `${mx(6).toFixed(1)},${y0} ${mx(8).toFixed(1)},${my(-4).toFixed(1)} ${mx(8).toFixed(1)},${y0}`;
+        return `
+          <svg class="q-svg" viewBox="0 0 460 212" aria-label="Velocity versus time graph">
+            <polygon points="${posPoly}" fill="var(--accent-wash)"/>
+            <polygon points="${negPoly}" fill="var(--bad-wash)"/>
+            <line x1="48" y1="${y0}" x2="434" y2="${y0}" stroke="var(--border-strong)" stroke-width="1"/>
+            <line x1="48" y1="16" x2="48" y2="192" stroke="var(--border-strong)" stroke-width="1"/>
+            <polyline fill="none" stroke="var(--accent)" stroke-width="2.2" points="${pts}"/>
+            ${[2,5,6,8].map((t) => `<line x1="${mx(t).toFixed(1)}" y1="${Number(y0)-3}" x2="${mx(t).toFixed(1)}" y2="${Number(y0)+3}" stroke="var(--ink-muted)"/><text x="${mx(t).toFixed(1)}" y="${Number(y0)+16}" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--mono)" font-size="10.5">${t}</text>`).join('')}
+            <text x="40" y="${my(6)+4}" text-anchor="end" fill="var(--ink-muted)" font-family="var(--mono)" font-size="10.5">6</text>
+            <text x="40" y="${my(-4)+4}" text-anchor="end" fill="var(--ink-muted)" font-family="var(--mono)" font-size="10.5">−4</text>
+            <text x="40" y="${Number(y0)+4}" text-anchor="end" fill="var(--ink-muted)" font-family="var(--mono)" font-size="10.5">0</text>
+            <text x="58" y="24" fill="var(--ink)" font-family="var(--mono)" font-size="11">v (m/s)</text>
+            <text x="434" y="${Number(y0)-8}" text-anchor="end" fill="var(--ink)" font-family="var(--mono)" font-size="11">t (s)</text>
+          </svg>
+        `;
+      }
+      if (kind === 'fx') {
+        // x in [0,6] -> [52,418]; F in [0,11] -> [176,24]
+        const mx = (x) => 52 + (x / 6) * 366;
+        const my = (f) => 176 - (f / 11) * 152;
+        const y0 = my(0).toFixed(1);
+        const pts = [[0,0],[4,9],[6,9]].map(([x,f]) => `${mx(x).toFixed(1)},${my(f).toFixed(1)}`).join(' ');
+        const areaPoly = `${mx(0).toFixed(1)},${y0} ${pts} ${mx(6).toFixed(1)},${y0}`;
+        return `
+          <svg class="q-svg" viewBox="0 0 460 206" aria-label="Force versus position graph">
+            <polygon points="${areaPoly}" fill="var(--accent-wash)"/>
+            <line x1="52" y1="${y0}" x2="432" y2="${y0}" stroke="var(--border-strong)" stroke-width="1"/>
+            <line x1="52" y1="18" x2="52" y2="180" stroke="var(--border-strong)" stroke-width="1"/>
+            <line x1="${mx(4).toFixed(1)}" y1="${my(9).toFixed(1)}" x2="${mx(4).toFixed(1)}" y2="${y0}" stroke="var(--border-strong)" stroke-dasharray="3 4"/>
+            <polyline fill="none" stroke="var(--accent)" stroke-width="2.2" points="${pts}"/>
+            ${[0,2,4,6].map((x) => `<text x="${mx(x).toFixed(1)}" y="${Number(y0)+16}" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--mono)" font-size="10.5">${x}</text>`).join('')}
+            <text x="44" y="${my(9)+4}" text-anchor="end" fill="var(--ink-muted)" font-family="var(--mono)" font-size="10.5">9</text>
+            <text x="62" y="26" fill="var(--ink)" font-family="var(--mono)" font-size="11">F (N)</text>
+            <text x="430" y="${Number(y0)-8}" text-anchor="end" fill="var(--ink)" font-family="var(--mono)" font-size="11">x (m)</text>
+          </svg>
+        `;
+      }
+      return '';
+    }
+
+    function applyDayVisibility() {
+      document.querySelectorAll('.day-section').forEach((sec) => {
+        sec.hidden = activeDay !== 'all' && sec.dataset.dayGroup !== activeDay;
+      });
+      document.querySelectorAll('#day-filter-bar [data-day]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.day === activeDay);
+      });
+      document.querySelectorAll('.plan-card').forEach((card) => {
+        card.classList.toggle('is-selected', card.dataset.pickDay === activeDay);
+      });
+    }
+
+    function renderQuestions() {
+      const letters = ['A', 'B', 'C', 'D'];
+      const blocks = ['b1','b2','b3','b4','b5','b6','b7','b8','b9'];
+
+      blocks.forEach((blockId) => {
+        const host = document.querySelector(`.q-list[data-block-q="${blockId}"]`);
+        if (!host) return;
+        host.innerHTML = '';
+
+        QUESTIONS.filter((q) => q.block === blockId).forEach((q) => {
+          const picked = appState.answers[q.id];
+          const answered = typeof picked === 'number';
+          const isRight = answered && picked === q.answer;
+          const isWrong = answered && picked !== q.answer;
+
+          if (filterMissed && isRight) return;
+
+          const card = document.createElement('article');
+          card.className = 'q-card' + (isRight ? ' is-correct' : isWrong ? ' is-wrong' : '');
+
+          const svgHtml = q.svg ? buildSvg(q.svg) : '';
+
+          card.innerHTML = `
+            <div class="q-top">
+              <span class="q-tag">${q.tag}</span>
+              <span class="q-odds">${q.odds}</span>
+            </div>
+            <div class="q-prompt">${q.prompt}</div>
+            ${svgHtml}
+            <div class="choices">
+              ${q.choices
+                .map((c, idx) => {
+                  let cls = 'choice';
+                  if (answered && idx === q.answer && idx === picked) cls += ' is-picked-right';
+                  if (isWrong && idx === picked) cls += ' is-picked-wrong';
+                  return `<button class="${cls}" type="button" data-q="${q.id}" data-idx="${idx}"><span class="choice-letter">${letters[idx]}</span><span>${c}</span></button>`;
+                })
+                .join('')}
+            </div>
+            <div class="q-actions">
+              <button class="sol-toggle" type="button" data-sol="${q.id}">${answered ? 'Hide steps' : 'Show steps'}</button>
+              <span class="q-status ${isRight ? 'is-right' : isWrong ? 'is-wrong' : ''}">
+                ${isRight ? '✓ Mastered' : isWrong ? '✗ Try again or check steps' : 'Pick an answer'}
+              </span>
+            </div>
+            <div class="solution" id="sol-${q.id}" ${answered ? '' : 'hidden'}>
+              <ol class="sol-steps">
+                ${q.solution
+                  .map((line, sIdx) => `<li class="sol-step"><span class="sol-step-label">Step ${sIdx + 1}</span><div class="sol-step-body">${line}</div></li>`)
+                  .join('')}
+              </ol>
+              ${q.note ? `<p class="sol-note">${q.note}</p>` : ''}
+            </div>
+          `;
+
+          host.appendChild(card);
+        });
+
+        typesetMath(host);
+      });
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const rightCount = QUESTIONS.filter((q) => appState.answers[q.id] === q.answer).length;
+      document.getElementById('score-summary').textContent = `${rightCount} / ${QUESTIONS.length} mastered`;
+      document.getElementById('progress-fill').style.width = `${Math.round((rightCount / QUESTIONS.length) * 100)}%`;
+
+      [1, 2, 3].forEach((d) => {
+        const dayQs = QUESTIONS.filter((q) => q.day === d);
+        const dayRight = dayQs.filter((q) => appState.answers[q.id] === q.answer).length;
+        const el = document.querySelector(`[data-day-prog="${d}"]`);
+        if (el) el.textContent = `${dayRight} / ${dayQs.length}`;
+      });
+
+      document.querySelectorAll('.done-check').forEach((btn) => {
+        const id = btn.dataset.block;
+        const done = Boolean(appState.blocks[id]);
+        btn.classList.toggle('is-checked', done);
+        btn.innerHTML = done ? '<span>✓</span> Block done' : '<span>○</span> Mark block done';
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const dayBtn = e.target.closest('#day-filter-bar [data-day]');
+      if (dayBtn) {
+        activeDay = dayBtn.dataset.day;
+        applyDayVisibility();
+        return;
+      }
+
+      const planCard = e.target.closest('.plan-card[data-pick-day]');
+      if (planCard) {
+        activeDay = activeDay === planCard.dataset.pickDay ? 'all' : planCard.dataset.pickDay;
+        applyDayVisibility();
+        return;
+      }
+
+      const choiceBtn = e.target.closest('.choice');
+      if (choiceBtn) {
+        appState.answers[choiceBtn.dataset.q] = Number(choiceBtn.dataset.idx);
+        saveState();
+        renderQuestions();
+        return;
+      }
+
+      const solBtn = e.target.closest('.sol-toggle');
+      if (solBtn) {
+        const box = document.getElementById(`sol-${solBtn.dataset.sol}`);
+        if (box) {
+          const willShow = box.hidden;
+          box.hidden = !willShow;
+          solBtn.textContent = willShow ? 'Hide steps' : 'Show steps';
+          if (willShow) typesetMath(box);
+        }
+        return;
+      }
+
+      const doneBtn = e.target.closest('.done-check');
+      if (doneBtn) {
+        const id = doneBtn.dataset.block;
+        appState.blocks[id] = !appState.blocks[id];
+        saveState();
+        updateProgress();
+      }
+    });
+
+    const btnFilterMissed = document.getElementById('btn-filter-missed');
+    btnFilterMissed.addEventListener('click', () => {
+      filterMissed = !filterMissed;
+      btnFilterMissed.classList.toggle('is-active', filterMissed);
+      btnFilterMissed.textContent = filterMissed ? 'Show all 24' : 'Missed only';
+      renderQuestions();
+    });
+
+    renderTimer();
+    applyDayVisibility();
+    renderQuestions();
+    window.addEventListener('DOMContentLoaded', () => typesetMath(document.body));
+    window.addEventListener('load', () => typesetMath(document.body));
+  </script>
+</body>
+</html>
