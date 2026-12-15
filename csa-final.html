@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AP CSA — Units 1–3 Walkthrough</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ascendo:theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme =
+          saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --surface-2: #efeee8;
+      --surface-hover: #eae8e1;
+      --code-bg: #f0efe9;
+      --ink: #141413;
+      --ink-muted: #686762;
+      --ink-faint: #96948d;
+      --border: #e5e4dc;
+      --border-strong: #d0cec5;
+      --accent: #8c6d43;
+      --accent-wash: rgba(140, 109, 67, 0.11);
+      --good: #3c6e47;
+      --good-wash: rgba(60, 110, 71, 0.12);
+      --bad: #a63d37;
+      --bad-wash: rgba(166, 61, 55, 0.11);
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 10px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0c0c0b;
+      --surface: #141413;
+      --surface-2: #1a1a18;
+      --surface-hover: #21211e;
+      --code-bg: #111110;
+      --ink: #f1f0ec;
+      --ink-muted: #989790;
+      --ink-faint: #676660;
+      --border: #252522;
+      --border-strong: #383833;
+      --accent: #d6b88d;
+      --accent-wash: rgba(214, 184, 141, 0.13);
+      --good: #7ec28b;
+      --good-wash: rgba(126, 194, 139, 0.13);
+      --bad: #e07a74;
+      --bad-wash: rgba(224, 122, 116, 0.13);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--accent-wash); color: var(--ink); }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.89em;
+      background: var(--surface-2);
+      color: var(--ink);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      margin: 10px 0 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    /* Sticky Strip */
+    .strip {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .strip-top {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .timer-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .temp-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--accent-wash);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+    .timer-readout {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      min-width: 52px;
+    }
+    .pill-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--ink-muted);
+      transition: all 140ms var(--ease);
+    }
+    .pill-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .pill-btn.is-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #141311;
+      font-weight: 600;
+    }
+    .pill-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .progress-bar {
+      width: 96px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 240ms var(--ease);
+    }
+    .strip-nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .strip-nav::-webkit-scrollbar { display: none; }
+    .jump-link {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: all 130ms var(--ease);
+    }
+    .jump-link:hover { color: var(--ink); background: var(--surface-2); }
+
+    /* Main */
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 96px;
+    }
+    .hero {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4.4vw, 42px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.1em;
+    }
+    .hero-sub {
+      margin: 0 0 22px;
+      color: var(--ink-muted);
+      max-width: 66ch;
+      font-size: 14.5px;
+    }
+
+    .pacing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+    }
+    .pace-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 11px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 140ms var(--ease), transform 140ms var(--ease);
+    }
+    .pace-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .pace-card.is-done { border-color: color-mix(in srgb, var(--good) 45%, var(--border)); }
+    .pace-time { font-family: var(--mono); font-size: 10.5px; color: var(--accent); }
+    .pace-title { font-size: 13px; font-weight: 600; }
+    .pace-desc { font-size: 11.5px; color: var(--ink-muted); }
+
+    /* Sections */
+    .unit {
+      padding: 34px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .unit-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .unit-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .unit h2 {
+      margin: 0;
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .done-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--ink-muted);
+      transition: all 140ms var(--ease);
+    }
+    .done-check:hover { border-color: var(--border-strong); color: var(--ink); }
+    .done-check.is-checked {
+      background: var(--good-wash);
+      border-color: color-mix(in srgb, var(--good) 45%, transparent);
+      color: var(--good);
+    }
+
+    /* Teach Cards */
+    .teach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .teach-card {
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .teach-card h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .teach-card p, .teach-card li {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .teach-card ul { margin: 6px 0 0; padding-left: 18px; }
+    .teach-card li:last-child, .teach-card p:last-child { margin-bottom: 0; }
+    .teach-card strong { color: var(--ink); font-weight: 600; }
+
+    /* Callouts */
+    .callout-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .callout {
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .callout strong { color: var(--ink); }
+    .callout-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .callout.is-rubric { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+    .callout.is-rubric .callout-label { color: var(--accent); }
+    .callout.is-trap { border-color: color-mix(in srgb, var(--bad) 38%, var(--border)); }
+    .callout.is-trap .callout-label { color: var(--bad); }
+
+    /* Questions */
+    .q-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 20px 0 12px;
+    }
+    .q-section-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .q-card {
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 140ms var(--ease);
+    }
+    .q-card.is-correct { border-color: color-mix(in srgb, var(--good) 50%, var(--border)); }
+    .q-card.is-wrong { border-color: color-mix(in srgb, var(--bad) 50%, var(--border)); }
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .q-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .q-odds { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); }
+    .q-prompt {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-align: left;
+      font-size: 13px;
+      transition: all 130ms var(--ease);
+    }
+    .choice:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+    .choice-letter {
+      font-family: var(--mono);
+      font-size: 11px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--surface-2);
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .choice.is-picked-right { background: var(--good-wash); border-color: var(--good); color: var(--ink); }
+    .choice.is-picked-right .choice-letter { background: var(--good); color: #0c0c0b; font-weight: 700; }
+    .choice.is-picked-wrong { background: var(--bad-wash); border-color: var(--bad); }
+    .choice.is-picked-wrong .choice-letter { background: var(--bad); color: #fff; font-weight: 700; }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sol-toggle {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .q-status { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); }
+    .q-status.is-right { color: var(--good); }
+    .q-status.is-wrong { color: var(--bad); }
+
+    /* Numbered Worked Solutions */
+    .solution {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border-left: 2px solid var(--accent);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .solution strong { color: var(--ink); }
+    .sol-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sol-step {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+    }
+    .sol-step-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .sol-step-body { min-width: 0; }
+    .sol-note {
+      margin: 10px 0 0;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    @media (max-width: 560px) {
+      .sol-step { grid-template-columns: 1fr; gap: 2px; }
+    }
+
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="strip">
+    <div class="strip-top">
+      <div class="timer-group">
+        <span class="temp-badge">Temp · Tonight</span>
+        <span class="timer-readout" id="timer-display">60:00</span>
+        <button class="pill-btn is-primary" id="btn-timer-toggle" type="button">Start</button>
+        <button class="pill-btn" id="btn-timer-reset" type="button">Reset</button>
+      </div>
+      <div class="progress-meta">
+        <span id="score-summary">0 / 15 mastered</span>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <button class="pill-btn" id="btn-filter-missed" type="button">Missed only</button>
+      </div>
+    </div>
+    <nav class="strip-nav" aria-label="Jump to section">
+      <a class="jump-link" href="#roadmap">Overview</a>
+      <a class="jump-link" href="#c1">01 Primitives</a>
+      <a class="jump-link" href="#c2">02 Strings</a>
+      <a class="jump-link" href="#c3">03 Booleans</a>
+      <a class="jump-link" href="#c4">04 Loops</a>
+      <a class="jump-link" href="#c5">05 String Algos</a>
+      <a class="jump-link" href="#c6">06 Classes</a>
+      <a class="jump-link" href="#frq">FRQ Blueprints</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="roadmap">
+      <div class="eyebrow">AP Computer Science A · Units 1–3 Walkthrough (Up to Current Class Progress)</div>
+      <h1>Everything up to now, in one <em>clean</em> run.</h1>
+      <p class="hero-sub">
+        Covers everything through PLTW Lessons 1.1–2.3 (<strong>Unit 1: Objects &amp; Strings</strong>, <strong>Unit 2: Selection, Loops &amp; String Algorithms / Sell My Pet Food</strong>, and <strong>Unit 3: Writing Classes, References, <code>static</code> &amp; <code>this</code></strong>) — leaving Unit 4 collections for the full guide later. Work through the 6 blocks and 15 high-probability trace problems with step-by-step walkthroughs.
+      </p>
+
+      <div class="pacing-grid">
+        <a class="pace-card" href="#c1" data-pace="c1">
+          <span class="pace-time">Unit 1 · 1.1–1.11</span>
+          <span class="pace-title">01 · Primitives &amp; Math</span>
+          <span class="pace-desc">int division, casts, random</span>
+        </a>
+        <a class="pace-card" href="#c2" data-pace="c2">
+          <span class="pace-time">Unit 1 · 1.12–1.15</span>
+          <span class="pace-title">02 · Objects &amp; Strings</span>
+          <span class="pace-desc">substring, indexOf, equals</span>
+        </a>
+        <a class="pace-card" href="#c3" data-pace="c3">
+          <span class="pace-time">Unit 2 · 2.1–2.6</span>
+          <span class="pace-title">03 · Booleans &amp; if</span>
+          <span class="pace-desc">De Morgan, short-circuit</span>
+        </a>
+        <a class="pace-card" href="#c4" data-pace="c4">
+          <span class="pace-time">Unit 2 · 2.7–2.9</span>
+          <span class="pace-title">04 · Loops &amp; Algos</span>
+          <span class="pace-desc">while, for, digits, min/max</span>
+        </a>
+        <a class="pace-card" href="#c5" data-pace="c5">
+          <span class="pace-time">Unit 2 · 2.10–2.12</span>
+          <span class="pace-title">05 · String Algos</span>
+          <span class="pace-desc">reverse, count, nested trace</span>
+        </a>
+        <a class="pace-card" href="#c6" data-pace="c6">
+          <span class="pace-time">Unit 3 · 3.1–3.9</span>
+          <span class="pace-title">06 · Writing Classes</span>
+          <span class="pace-desc">constructors, static, this</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- BLOCK 1 -->
+    <section class="unit" id="c1">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Block 01 · Unit 1 (1.1–1.11)</div>
+          <h2>Primitives, Integer Division, Casting &amp; <code>Math</code></h2>
+        </div>
+        <button class="done-check" type="button" data-block="c1"><span>○</span> Mark done</button>
+      </div>
+
+      <div class="teach-grid">
+        <div class="teach-card">
+          <h3>Division, Modulo &amp; Casting</h3>
+          <ul>
+            <li><strong><code>int / int</code> truncates</strong> toward zero: <code>7 / 2 == 3</code>, <code>-7 / 2 == -3</code>.</li>
+            <li><strong>Cast BEFORE dividing</strong> to keep decimals: <code>(double) a / b</code> gives <code>3.5</code>, whereas <code>(double)(a / b)</code> gives <code>3.0</code>.</li>
+            <li><strong>Rounding positive <code>double x</code>:</strong> <code>(int)(x + 0.5)</code>. Negative: <code>(int)(x - 0.5)</code>.</li>
+            <li><strong>Modulo <code>%</code>:</strong> Remainder. <code>n % 2 == 0</code> tests even; <code>n % 10</code> grabs the last digit!</li>
+          </ul>
+        </div>
+
+        <div class="teach-card">
+          <h3><code>Math</code> Class &amp; Random Integers</h3>
+          <pre><code>// Random int in [min, max] inclusive:
+int r = (int)(Math.random() * (max - min + 1)) + min;
+
+// Other AP Quick Reference Math methods:
+Math.abs(x)      // int or double
+Math.pow(b, e)   // ALWAYS returns double
+Math.sqrt(x)     // ALWAYS returns double</code></pre>
+          <p><code>Math.random()</code> returns a <code>double</code> in <code>[0.0, 1.0)</code> — never <code>1.0</code>.</p>
+        </div>
+      </div>
+
+      <div class="callout-row">
+        <div class="callout is-trap">
+          <span class="callout-label">#1 Trap to Avoid</span>
+          <code>(int) Math.random() * 6</code> is <strong>ALWAYS 0</strong>! Casting binds tighter than <code>*</code>, so <code>(int) Math.random()</code> truncates to <code>0</code> first. Always wrap the multiplication in parentheses!
+        </div>
+        <div class="callout is-rubric">
+          <span class="callout-label">Int Overflow Note</span>
+          <code>Integer.MAX_VALUE + 1</code> wraps around to <code>Integer.MIN_VALUE</code> without crashing.
+        </div>
+      </div>
+
+      <div class="q-section-head"><span class="q-section-title">High-Probability Questions · Block 01</span></div>
+      <div class="q-list" data-sec="c1"></div>
+    </section>
+
+    <!-- BLOCK 2 -->
+    <section class="unit" id="c2">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Block 02 · Unit 1 (1.12–1.15)</div>
+          <h2>Objects, References &amp; <code>String</code> Manipulation</h2>
+        </div>
+        <button class="done-check" type="button" data-block="c2"><span>○</span> Mark done</button>
+      </div>
+
+      <div class="teach-grid">
+        <div class="teach-card">
+          <h3>Every <code>String</code> Method on the Exam</h3>
+          <pre><code>s.length()             // # of chars (valid indices: 0 to length()-1)
+s.substring(a, b)      // chars from index a up to b-1 (length = b - a)
+s.substring(a)         // from index a through the end
+s.indexOf(sub)         // first index of sub, or -1 if not found
+s.equals(other)        // true if same characters (NEVER use ==)
+s.compareTo(other)     // < 0 if s comes before other alphabetically</code></pre>
+        </div>
+
+        <div class="teach-card">
+          <h3>Immutability &amp; Left-to-Right Concatenation</h3>
+          <ul>
+            <li><strong>Strings NEVER mutate:</strong> <code>s.substring(1);</code> on a line by itself throws away the result. You must reassign: <code>s = s.substring(1);</code>.</li>
+            <li><strong>Order of <code>+</code>:</strong> Evaluates strictly left-to-right! <code>1 + 2 + "3"</code> is <code>"33"</code>, while <code>"3" + 1 + 2</code> is <code>"312"</code>.</li>
+            <li><strong><code>null</code>:</strong> Calling any method on a <code>null</code> reference throws <code>NullPointerException</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-row">
+        <div class="callout is-rubric">
+          <span class="callout-label">Single Character Idiom</span>
+          AP CSA does <strong>not</strong> test <code>charAt</code> — use <code>s.substring(i, i + 1)</code> for the 1-character String at index <code>i</code>, and compare with <code>.equals("a")</code>.
+        </div>
+        <div class="callout is-trap">
+          <span class="callout-label">#1 Trap to Avoid</span>
+          <code>s.substring(a, b)</code> stops <strong>before</strong> index <code>b</code>! And <code>s.substring(s.length())</code> returns <code>""</code> (legal!), whereas <code>s.substring(s.length() + 1)</code> crashes.
+        </div>
+      </div>
+
+      <div class="q-section-head"><span class="q-section-title">High-Probability Questions · Block 02</span></div>
+      <div class="q-list" data-sec="c2"></div>
+    </section>
+
+    <!-- BLOCK 3 -->
+    <section class="unit" id="c3">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Block 03 · Unit 2 (2.1–2.6)</div>
+          <h2>Booleans, <code>if</code>/<code>else</code>, Short-Circuit &amp; De Morgan's</h2>
+        </div>
+        <button class="done-check" type="button" data-block="c3"><span>○</span> Mark done</button>
+      </div>
+
+      <div class="teach-grid">
+        <div class="teach-card">
+          <h3>De Morgan's Laws (Guaranteed MCQ!)</h3>
+          <pre><code>!(a && b)   ===   !a || !b
+!(a || b)   ===   !a && !b
+
+// Flipping inequalities when negating:
+!(x < 5)    ===   x >= 5
+!(x >= 5)   ===   x < 5
+!(x == 5)   ===   x != 5</code></pre>
+          <p><strong>Memory trick:</strong> "Break the bar, change the sign" — distribute <code>!</code> into every piece and flip <code>&&</code> ↔ <code>||</code>.</p>
+        </div>
+
+        <div class="teach-card">
+          <h3><code>else if</code> vs. Separate <code>if</code> &amp; Short-Circuiting</h3>
+          <ul>
+            <li><strong><code>if / else if / else</code>:</strong> At most <strong>one</strong> branch executes (the first true one).</li>
+            <li><strong>Separate <code>if</code> blocks:</strong> Every true condition executes independently.</li>
+            <li><strong>Short-circuiting:</strong> In <code>A && B</code>, if <code>A</code> is <code>false</code>, <code>B</code> is <strong>never evaluated</strong>. Put safety checks (<code>x != 0</code>, <code>s != null</code>) on the LEFT!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-row">
+        <div class="callout is-trap">
+          <span class="callout-label">#1 Trap to Avoid</span>
+          Watch for a sneaky semicolon after <code>if (cond);</code> — it creates an empty body so the next line ALWAYS runs! Also, a bare <code>else</code> always binds to the <strong>nearest</strong> unmatched <code>if</code>.
+        </div>
+        <div class="callout is-rubric">
+          <span class="callout-label">Boolean Return Shortcut</span>
+          Instead of <code>if (cond) return true; else return false;</code>, you can cleanly write <code>return cond;</code>.
+        </div>
+      </div>
+
+      <div class="q-section-head"><span class="q-section-title">High-Probability Questions · Block 03</span></div>
+      <div class="q-list" data-sec="c3"></div>
+    </section>
+
+    <!-- BLOCK 4 -->
+    <section class="unit" id="c4">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Block 04 · Unit 2 (2.7–2.9)</div>
+          <h2><code>while</code> Loops, <code>for</code> Loops &amp; Standard Algorithms</h2>
+        </div>
+        <button class="done-check" type="button" data-block="c4"><span>○</span> Mark done</button>
+      </div>
+
+      <div class="teach-grid">
+        <div class="teach-card">
+          <h3>Core Loop Patterns</h3>
+          <pre><code>// 1. Digit extraction (right to left)
+while (n > 0) {
+    int digit = n % 10;
+    n /= 10;
+}
+
+// 2. Sentinel / Feed loop (stop at "NONE")
+String item = nextItem();
+while (!item.equals("NONE")) {
+    // process item
+    item = nextItem();
+}</code></pre>
+        </div>
+
+        <div class="teach-card">
+          <h3>Counting Iterations &amp; Min/Max</h3>
+          <ul>
+            <li><code>for (int i = a; i &lt; b; i++)</code> runs <strong><code>b - a</code></strong> times.</li>
+            <li><code>for (int i = a; i &lt;= b; i++)</code> runs <strong><code>b - a + 1</code></strong> times.</li>
+            <li><strong>Min / Max:</strong> Initialize <code>best</code> to the <strong>first value</strong> (or <code>Integer.MIN_VALUE</code> / <code>MAX_VALUE</code>) — NEVER <code>0</code> if inputs can be negative!</li>
+            <li><strong>Sum / Count:</strong> Initialize <code>sum = 0</code> <strong>outside</strong> (before) the loop!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-row">
+        <div class="callout is-trap">
+          <span class="callout-label">#1 Trap to Avoid</span>
+          Putting <code>else { return false; }</code> inside a search loop terminates after checking ONLY the first element! Return <code>true</code> inside the loop on a match, and put <code>return false;</code> <strong>after</strong> the loop ends.
+        </div>
+        <div class="callout is-rubric">
+          <span class="callout-label">Tracing Rule</span>
+          On every loop MCQ, draw a quick scratch-paper table: 1 column per variable, 1 row per iteration. Never trace in your head!
+        </div>
+      </div>
+
+      <div class="q-section-head"><span class="q-section-title">High-Probability Questions · Block 04</span></div>
+      <div class="q-list" data-sec="c4"></div>
+    </section>
+
+    <!-- BLOCK 5 -->
+    <section class="unit" id="c5">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Block 05 · Unit 2 (2.10–2.12 · Sell My Pet Food)</div>
+          <h2>String Algorithms, Nested Loops &amp; Tracing</h2>
+        </div>
+        <button class="done-check" type="button" data-block="c5"><span>○</span> Mark done</button>
+      </div>
+
+      <div class="teach-grid">
+        <div class="teach-card">
+          <h3>The 4 Must-Know String Algorithms</h3>
+          <pre><code>// 1. Reverse a String (prepend each char!)
+String rev = "";
+for (int i = 0; i < s.length(); i++) {
+    rev = s.substring(i, i + 1) + rev;
+}
+
+// 2. Count occurrences of target in text
+int count = 0;
+for (int i = 0; i <= text.length() - target.length(); i++) {
+    if (text.substring(i, i + target.length()).equals(target)) {
+        count++;
+    }
+}</code></pre>
+        </div>
+
+        <div class="teach-card">
+          <h3>Removing Substrings &amp; Nested Loop Counts</h3>
+          <pre><code>// 3. Remove all occurrences of bad from s
+int idx = s.indexOf(bad);
+while (idx != -1) {
+    s = s.substring(0, idx) + s.substring(idx + bad.length());
+    idx = s.indexOf(bad);
+}</code></pre>
+          <ul>
+            <li><strong>Independent nested loops:</strong> Total runs = <code>outer × inner</code>.</li>
+            <li><strong>Dependent inner loop</strong> (e.g., <code>c = r</code> to <code>n</code>): sum row-by-row (<code>n + (n - 1) + ... + 1</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-row">
+        <div class="callout is-trap">
+          <span class="callout-label">#1 Trap to Avoid</span>
+          When checking multi-character substrings of length <code>k</code>, the loop MUST stop at <code>i &lt;= s.length() - k</code> (inclusive!). Using <code>&lt;</code> misses the last valid slice; using <code>&lt; s.length()</code> throws <code>StringIndexOutOfBoundsException</code>!
+        </div>
+        <div class="callout is-rubric">
+          <span class="callout-label">Prepend vs. Append</span>
+          <code>out = ch + out</code> <strong>reverses</strong> the string. <code>out = out + ch</code> keeps original order (useful for filtering/removing vowels).
+        </div>
+      </div>
+
+      <div class="q-section-head"><span class="q-section-title">High-Probability Questions · Block 05</span></div>
+      <div class="q-list" data-sec="c5"></div>
+    </section>
+
+    <!-- BLOCK 6 -->
+    <section class="unit" id="c6">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Block 06 · Unit 3 (3.1–3.9 · Lesson 2.2 Class Writing)</div>
+          <h2>Writing Classes, Constructors, References, <code>static</code> &amp; <code>this</code></h2>
+        </div>
+        <button class="done-check" type="button" data-block="c6"><span>○</span> Mark done</button>
+      </div>
+
+      <div class="teach-grid">
+        <div class="teach-card">
+          <h3>Anatomy of a Class (FRQ 2 Shape)</h3>
+          <pre><code>public class PetFood {
+    private static int totalCreated = 0; // shared by ALL objects
+    private String brand;                // instance vars = PRIVATE
+    private double price;
+
+    public PetFood(String brand, double price) { // NO return type!
+        this.brand = brand;              // this. fixes shadowing
+        this.price = price;
+        totalCreated++;
+    }
+    public double getPrice() { return price; }
+    public void setPrice(double p) { price = p; }
+    public String toString() { return brand + ": $" + price; }
+}</code></pre>
+        </div>
+
+        <div class="teach-card">
+          <h3>Pass-by-Value, <code>static</code> &amp; Scope</h3>
+          <ul>
+            <li><strong>Primitives passed to a method:</strong> Method gets a <strong>copy</strong> — modifying the parameter NEVER changes the caller's variable.</li>
+            <li><strong>Objects passed to a method:</strong> Method gets a copy of the <strong>reference</strong> (pointing to the same object). Calling a mutator (e.g., <code>obj.setX(5)</code>) <strong>DOES</strong> change the caller's object; reassigning <code>obj = new Obj()</code> does <strong>NOT</strong>.</li>
+            <li><strong><code>static</code> rule:</strong> A <code>static</code> variable is shared across all instances. A <code>static</code> method CANNOT access non-static instance variables or use <code>this</code>!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-row">
+        <div class="callout is-trap">
+          <span class="callout-label">#1 Traps in Class Writing</span>
+          (1) Putting <code>void</code> on a constructor turns it into a normal method! (2) Writing <code>brand = brand;</code> without <code>this.</code> leaves the field <code>null</code>! (3) Forgetting <code>private</code> on instance variables loses the encapsulation rubric point!
+        </div>
+        <div class="callout is-rubric">
+          <span class="callout-label">Default Field Values</span>
+          Uninitialized instance fields default to: <code>int → 0</code>, <code>double → 0.0</code>, <code>boolean → false</code>, object/String → <code>null</code>. (Local variables inside methods have NO default and won't compile if read uninitialized!)
+        </div>
+      </div>
+
+      <div class="q-section-head"><span class="q-section-title">High-Probability Questions · Block 06</span></div>
+      <div class="q-list" data-sec="c6"></div>
+    </section>
+
+    <!-- FRQ BLUEPRINTS & CHEAT SHEET -->
+    <section class="unit" id="frq" style="border-bottom:0">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Last 10 Minutes · Exam Templates</div>
+          <h2>FRQ 1 &amp; FRQ 2 Blueprints + Top Traps Checklist</h2>
+        </div>
+      </div>
+
+      <div class="cheat-grid">
+        <div class="teach-card">
+          <h3>FRQ 1 · Methods &amp; Control Structures</h3>
+          <pre><code>public int solve(String s, int limit) {
+    int count = 0; // init BEFORE loop
+    for (int i = 0; i < s.length(); i++) {
+        String ch = s.substring(i, i + 1);
+        if (/* check helper method! */) {
+            count++;
+        }
+    }
+    return count; // RETURN, don't print!
+}</code></pre>
+          <p>Always call the <strong>given helper methods</strong> from the prompt — never rewrite them from scratch!</p>
+        </div>
+
+        <div class="teach-card">
+          <h3>FRQ 2 · Writing a Full Class</h3>
+          <ul>
+            <li>1. <code>public class ExactName</code> (match spelling/case!)</li>
+            <li>2. Every instance variable is <code>private</code>.</li>
+            <li>3. <code>public ExactName(params)</code> with <strong>no return type</strong>; initialize EVERY field.</li>
+            <li>4. Match every method signature (name, parameter types, return type) from the example table.</li>
+            <li>5. Double-check edge cases (e.g., dividing by zero when count is 0, returning instead of printing).</li>
+          </ul>
+        </div>
+
+        <div class="teach-card">
+          <h3>Final 60-Second Bug Check</h3>
+          <ul>
+            <li><code>7 / 2 == 3</code> → cast <code>(double)</code> before dividing.</li>
+            <li><code>.equals(...)</code> for Strings — NEVER <code>==</code>.</li>
+            <li>Strings are immutable → save the return value!</li>
+            <li><code>substring(a, b)</code> excludes <code>b</code>; <code>s.length()</code> has <code>()</code>.</li>
+            <li>No <code>else return false;</code> inside a search loop.</li>
+            <li><code>this.field = field;</code> in constructors; no <code>void</code> on constructors.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      // BLOCK 1
+      {
+        id: 'q1', sec: 'c1',
+        tag: 'Q01 · Integer Division & Casting', odds: '95% chance',
+        prompt: 'What is printed by the following code?',
+        code: `int a = 7;\nint b = 2;\ndouble x = (double) (a / b);\ndouble y = (double) a / b;\nSystem.out.println(x + " " + y);`,
+        choices: ['3.5 3.5', '3.0 3.5', '3.0 3.0', '3 3.5'],
+        answer: 1,
+        solution: [
+          'Evaluate <code>x</code>: parentheses run <strong>first</strong>, so <code>a / b</code> performs integer division: <code>7 / 2 == 3</code>. Then <code>(double) 3</code> widens it to <code>3.0</code>.',
+          'Evaluate <code>y</code>: casting binds tighter than division, so <code>(double) a</code> turns <code>7</code> into <code>7.0</code> FIRST, then <code>7.0 / 2 == 3.5</code>.',
+          'Printing <code>x + " " + y</code> outputs <strong><code>3.0 3.5</code></strong>.'
+        ],
+        note: '<strong>Trap check:</strong> Any <code>double</code> prints with a decimal (<code>3.0</code>, not <code>3</code>). Cast one operand BEFORE dividing to preserve the fractional part.'
+      },
+      {
+        id: 'q2', sec: 'c1',
+        tag: 'Q02 · Math.random() Integer Range', odds: '95% chance',
+        prompt: 'Which expression produces a random integer from <code>5</code> to <code>12</code> inclusive?',
+        choices: [
+          '(int) Math.random() * 8 + 5',
+          '(int)(Math.random() * 7) + 5',
+          '(int)(Math.random() * 8) + 5',
+          '(int)(Math.random() * 12) + 5'
+        ],
+        answer: 2,
+        solution: [
+          'Count how many distinct integers are in <code>[5, 12]</code> inclusive: <code>12 - 5 + 1 = 8</code>.',
+          'Multiply <code>Math.random()</code> (which is in <code>[0.0, 1.0)</code>) by <code>8</code> to get <code>[0.0, 8.0)</code>.',
+          'Cast the product with parentheses to get <code>{0, 1, 2, 3, 4, 5, 6, 7}</code>, then shift by <code>+ 5</code> to get <code>{5, 6, ..., 12}</code>: <strong><code>(int)(Math.random() * 8) + 5</code></strong>.'
+        ],
+        note: '<strong>Trap check:</strong> Choice A has no parentheses around the multiplication, so <code>(int) Math.random()</code> is always <code>0</code>, making the whole expression always <code>5</code>!'
+      },
+
+      // BLOCK 2
+      {
+        id: 'q3', sec: 'c2',
+        tag: 'Q03 · String Immutability & Concatenation Order', odds: '95% chance',
+        prompt: 'What is printed by the following code?',
+        code: `String s = "ketchup";\ns.substring(0, 4);\nSystem.out.println(1 + 2 + s.substring(4) + 3 + 4);`,
+        choices: ['3hup7', '12hup34', '3hup34', '3ketc34'],
+        answer: 2,
+        solution: [
+          'Line 2 calls <code>s.substring(0, 4);</code> without saving the result. Because Strings are <strong>immutable</strong>, <code>s</code> is still <code>"ketchup"</code>.',
+          'Find <code>s.substring(4)</code>: indices are <code>0:k, 1:e, 2:t, 3:c, 4:h, 5:u, 6:p</code>, so from index 4 to the end is <code>"hup"</code>.',
+          'Evaluate <code>+</code> strictly left-to-right: <code>1 + 2</code> adds as ints to get <code>3</code>; then <code>3 + "hup"</code> becomes <code>"3hup"</code>; once a String appears, every following <code>+</code> concatenates: <code>"3hup" + 3</code> → <code>"3hup3"</code> → <code>"3hup34"</code>.'
+        ],
+        note: '<strong>Key rule:</strong> Numbers BEFORE the first String add mathematically; numbers AFTER a String glue on as text!'
+      },
+      {
+        id: 'q4', sec: 'c2',
+        tag: 'Q04 · substring() and indexOf()', odds: '95% chance',
+        prompt: 'What is printed by the following code?',
+        code: `String w = "banana";\nint p = w.indexOf("na");\nSystem.out.println(w.substring(p, p + 3) + " " + w.indexOf("z"));`,
+        choices: ['nan -1', 'nana -1', 'ana 0', 'nan 0'],
+        answer: 0,
+        solution: [
+          'Index <code>"banana"</code> carefully: <code>0:b, 1:a, 2:n, 3:a, 4:n, 5:a</code>.',
+          '<code>w.indexOf("na")</code> returns the starting index of the <strong>first</strong> match: <code>p = 2</code>.',
+          '<code>w.substring(2, 5)</code> takes indices <code>2, 3, 4</code> (stopping BEFORE 5) → <code>"nan"</code> (always length <code>5 - 2 = 3</code>).',
+          '<code>w.indexOf("z")</code> is not found, so it returns <code>-1</code>. Output: <strong><code>nan -1</code></strong>.'
+        ],
+        note: '<strong>Fast length check:</strong> <code>substring(a, b)</code> ALWAYS has length <code>b - a</code>, so <code>substring(p, p + 3)</code> must be 3 characters long!'
+      },
+
+      // BLOCK 3
+      {
+        id: 'q5', sec: 'c3',
+        tag: 'Q05 · De Morgan\'s Laws', odds: '95% chance',
+        prompt: 'Which boolean expression is logically equivalent to <code>!(x &lt; 10 &amp;&amp; y &gt;= 5)</code>?',
+        choices: [
+          'x > 10 || y <= 5',
+          'x >= 10 && y < 5',
+          'x >= 10 || y < 5',
+          'x > 10 && y < 5'
+        ],
+        answer: 2,
+        solution: [
+          'Apply De Morgan\'s Law: distribute <code>!</code> into both parts and flip <code>&&</code> to <code>||</code>: <code>!(x < 10) || !(y >= 5)</code>.',
+          'Negate each inequality carefully (strict flips to inclusive and vice versa!):<br>• <code>!(x < 10)</code> becomes <code>x >= 10</code><br>• <code>!(y >= 5)</code> becomes <code>y < 5</code>',
+          'Combine: <strong><code>x >= 10 || y < 5</code></strong>.'
+        ],
+        note: '<strong>Trap check:</strong> Choice A forgets that the opposite of <code>&lt;</code> is <code>&gt;=</code> (not <code>&gt;</code> — you\'d miss <code>x == 10</code>!).'
+      },
+      {
+        id: 'q6', sec: 'c3',
+        tag: 'Q06 · else if vs. Separate if', odds: '90% chance',
+        prompt: 'What is printed by the following code?',
+        code: `int n = 15;\nif (n % 3 == 0) {\n    System.out.print("A");\n} else if (n % 5 == 0) {\n    System.out.print("B");\n}\nif (n > 10) {\n    System.out.print("C");\n}`,
+        choices: ['A', 'AB', 'AC', 'ABC'],
+        answer: 2,
+        solution: [
+          'Check the first chain: <code>15 % 3 == 0</code> is <code>true</code>, so it prints <code>"A"</code>.',
+          'Because the <code>if</code> branch ran, the attached <code>else if (n % 5 == 0)</code> is <strong>completely skipped</strong> (even though <code>15 % 5 == 0</code> is true!).',
+          'Next is a brand-new standalone <code>if (n > 10)</code>: <code>15 > 10</code> is <code>true</code>, so it prints <code>"C"</code>. Final output: <strong><code>AC</code></strong>.'
+        ],
+        note: '<strong>Tip:</strong> Only ONE branch inside an <code>if / else if / else</code> chain can ever execute.'
+      },
+      {
+        id: 'q7', sec: 'c3',
+        tag: 'Q07 · Short-Circuit Null & Bounds Safety', odds: '85% chance',
+        prompt: 'Which condition safely checks whether <code>String s</code> starts with <code>"A"</code> without EVER crashing if <code>s</code> is <code>null</code> or <code>""</code>?',
+        choices: [
+          's.substring(0, 1).equals("A") && s != null',
+          's != null && s.length() > 0 && s.substring(0, 1).equals("A")',
+          's != null || s.length() > 0 && s.substring(0, 1).equals("A")',
+          's.length() > 0 && s != null && s.substring(0, 1).equals("A")'
+        ],
+        answer: 1,
+        solution: [
+          'Java evaluates <code>&&</code> left-to-right and stops as soon as any part is <code>false</code> (short-circuit evaluation).',
+          '<strong>1st guard:</strong> <code>s != null</code> must come FIRST, otherwise calling <code>s.length()</code> or <code>s.substring(...)</code> on <code>null</code> throws <code>NullPointerException</code>.',
+          '<strong>2nd guard:</strong> <code>s.length() > 0</code> must come before <code>s.substring(0, 1)</code>, otherwise <code>""</code> throws <code>StringIndexOutOfBoundsException</code>.',
+          'Only <strong>Choice B</strong> puts the guards in the safe order with <code>&&</code>.'
+        ],
+        note: '<strong>Memory rule:</strong> Always check <code>null</code> first, then <code>length()</code>, then access characters.'
+      },
+
+      // BLOCK 4
+      {
+        id: 'q8', sec: 'c4',
+        tag: 'Q08 · while Loop Digit Extraction', odds: '90% chance',
+        prompt: 'What is printed by the following code?',
+        code: `int n = 4072;\nint sum = 0;\nwhile (n > 0) {\n    sum += n % 10;\n    n /= 10;\n}\nSystem.out.println(sum);`,
+        choices: ['11', '13', '14', 'Infinite loop'],
+        answer: 1,
+        solution: [
+          'Trace <code>n</code> and <code>sum</code> row by row (<code>% 10</code> peels off the last digit, <code>/= 10</code> chops it off):',
+          '• Iteration 1: <code>n = 4072</code> → <code>n % 10 = 2</code>, <code>sum = 2</code>, <code>n = 407</code><br>• Iteration 2: <code>n = 407</code> → <code>n % 10 = 7</code>, <code>sum = 9</code>, <code>n = 40</code>',
+          '• Iteration 3: <code>n = 40</code> → <code>n % 10 = 0</code>, <code>sum = 9</code>, <code>n = 4</code><br>• Iteration 4: <code>n = 4</code> → <code>n % 10 = 4</code>, <code>sum = 13</code>, <code>n = 0</code>',
+          'Now <code>n > 0</code> is <code>false</code>, the loop exits, and it prints <strong><code>13</code></strong>.'
+        ],
+        note: '<strong>Pattern:</strong> <code>while (n > 0) { d = n % 10; n /= 10; }</code> is the standard AP CSA algorithm for processing digits of a positive integer.'
+      },
+      {
+        id: 'q9', sec: 'c4',
+        tag: 'Q09 · Early return Inside Loop Trap', odds: '95% chance',
+        prompt: 'This method is supposed to return <code>true</code> if <code>s</code> contains <code>"0"</code> and <code>false</code> otherwise. What bug does it have?',
+        code: `public boolean hasZero(String s) {\n    for (int i = 0; i < s.length(); i++) {\n        if (s.substring(i, i + 1).equals("0")) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n    return false;\n}`,
+        choices: [
+          'It throws StringIndexOutOfBoundsException on the last character',
+          'It only checks the first character and exits on iteration i = 0',
+          'It uses .equals() instead of ==',
+          'It never returns true even when s starts with "0"'
+        ],
+        answer: 1,
+        solution: [
+          'Trace with <code>s = "105"</code> (which DOES contain <code>"0"</code>): on <code>i = 0</code>, <code>substring(0, 1)</code> is <code>"1"</code>.',
+          'The <code>if</code> is <code>false</code>, so it immediately enters <code>else { return false; }</code> and exits the entire method!',
+          'Indices <code>1</code> and <code>2</code> are never even visited. Fix: delete the <code>else</code> block and let the loop finish before reaching the final <code>return false;</code>.'
+        ],
+        note: '<strong>Classic AP MCQ:</strong> Whenever you see <code>if (...) return true; else return false;</code> inside a loop, that loop NEVER runs past its first iteration!'
+      },
+
+      // BLOCK 5
+      {
+        id: 'q10', sec: 'c5',
+        tag: 'Q10 · String Reversal Trace', odds: '90% chance',
+        prompt: 'What is printed by the following code?',
+        code: `String s = "java";\nString out = "";\nfor (int i = 0; i < s.length(); i++) {\n    out = s.substring(i, i + 1) + out;\n}\nSystem.out.println(out);`,
+        choices: ['java', 'avaj', 'a', 'jv'],
+        answer: 1,
+        solution: [
+          'Notice the new character is placed on the <strong>LEFT</strong> of <code>out</code> (prepending), which reverses order.',
+          'Trace each iteration of <code>i = 0, 1, 2, 3</code>:<br>• <code>i = 0</code>: <code>out = "j" + "" = "j"</code><br>• <code>i = 1</code>: <code>out = "a" + "j" = "aj"</code><br>• <code>i = 2</code>: <code>out = "v" + "aj" = "vaj"</code><br>• <code>i = 3</code>: <code>out = "a" + "vaj" = "avaj"</code>',
+          'Prints <strong><code>avaj</code></strong>.'
+        ],
+        note: '<strong>Compare:</strong> <code>out = out + ch</code> keeps <code>"java"</code>; <code>out = ch + out</code> reverses to <code>"avaj"</code>.'
+      },
+      {
+        id: 'q11', sec: 'c5',
+        tag: 'Q11 · Counting Substring Occurrences (Sell My Pet Food)', odds: '95% chance',
+        prompt: 'What is the final value of <code>count</code>?',
+        code: `String text = "ababa";\nString target = "aba";\nint count = 0;\nfor (int i = 0; i <= text.length() - target.length(); i++) {\n    if (text.substring(i, i + target.length()).equals(target)) {\n        count++;\n    }\n}`,
+        choices: ['1', '2', '3', 'StringIndexOutOfBoundsException'],
+        answer: 1,
+        solution: [
+          'Compute the loop bound: <code>text.length() = 5</code>, <code>target.length() = 3</code>, so <code>i <= 5 - 3 = 2</code> → <code>i</code> takes values <code>0, 1, 2</code>.',
+          'Trace each slice of length 3:<br>• <code>i = 0</code>: <code>text.substring(0, 3)</code> = <code>"aba"</code> → match! (<code>count = 1</code>)<br>• <code>i = 1</code>: <code>text.substring(1, 4)</code> = <code>"bab"</code> → no<br>• <code>i = 2</code>: <code>text.substring(2, 5)</code> = <code>"aba"</code> → match! (<code>count = 2</code>)',
+          'Loop stops cleanly at <code>i = 3</code> (no crash because <code>2 + 3 == 5 == text.length()</code>). Final <code>count</code> is <strong><code>2</code></strong>.'
+        ],
+        note: '<strong>Remember:</strong> This sliding window counts <em>overlapping</em> matches (<code>"ababa"</code> has <code>"aba"</code> at index 0 and index 2). If you want non-overlapping matches, advance <code>i += target.length()</code> on a match.'
+      },
+      {
+        id: 'q12', sec: 'c5',
+        tag: 'Q12 · Nested Loop Execution Count', odds: '95% chance',
+        prompt: 'What is printed by the following nested loop?',
+        code: `int total = 0;\nfor (int r = 1; r <= 4; r++) {\n    for (int c = r; c <= 4; c++) {\n        total++;\n    }\n}\nSystem.out.println(total);`,
+        choices: ['8', '10', '12', '16'],
+        answer: 1,
+        solution: [
+          'Because the inner loop starts at <code>c = r</code> (depends on outer variable <code>r</code>), count inner iterations for each value of <code>r</code>:',
+          '• <code>r = 1</code>: <code>c = 1, 2, 3, 4</code> → <code>4</code> increments<br>• <code>r = 2</code>: <code>c = 2, 3, 4</code> → <code>3</code> increments<br>• <code>r = 3</code>: <code>c = 3, 4</code> → <code>2</code> increments<br>• <code>r = 4</code>: <code>c = 4</code> → <code>1</code> increment',
+          'Sum all rows: <code>4 + 3 + 2 + 1 =</code> <strong><code>10</code></strong>.'
+        ],
+        note: '<strong>Trap check:</strong> Choice D (<code>16</code>) is for independent loops (<code>c = 1; c <= 4</code>). Always check whether the inner loop references the outer loop variable!'
+      },
+
+      // BLOCK 6
+      {
+        id: 'q13', sec: 'c6',
+        tag: 'Q13 · Constructor Parameter Shadowing', odds: '95% chance',
+        prompt: 'After running <code>PetFood pf = new PetFood("Kibble", 12.5);</code>, what are the instance variable values of <code>pf</code>?',
+        code: `public class PetFood {\n    private String brand;\n    private double price;\n    public PetFood(String brand, double p) {\n        brand = brand;\n        price = p;\n    }\n}`,
+        choices: [
+          'brand is "Kibble", price is 12.5',
+          'brand is null, price is 12.5',
+          'brand is "", price is 12.5',
+          'Compiler error because brand is used twice'
+        ],
+        answer: 1,
+        solution: [
+          'Inside the constructor, the parameter <code>brand</code> has the exact same name as the instance variable <code>brand</code>, so it <strong>shadows</strong> the field.',
+          'Therefore <code>brand = brand;</code> simply assigns the local parameter to itself — it compiles with no error, but leaves the object\'s field <code>this.brand</code> untouched at its default value: <strong><code>null</code></strong>!',
+          'Meanwhile <code>p</code> does not collide with <code>price</code>, so <code>price = p;</code> sets <code>this.price</code> to <strong><code>12.5</code></strong>.'
+        ],
+        note: '<strong>Fix:</strong> Write <code>this.brand = brand;</code> (or name the parameter <code>b</code>) so the instance field actually gets initialized!'
+      },
+      {
+        id: 'q14', sec: 'c6',
+        tag: 'Q14 · Pass-by-Value: Primitives vs. Object References', odds: '95% chance',
+        prompt: 'What is printed by the caller?',
+        code: `public static void update(int x, Counter c) {\n    x = x + 10;\n    c.increment(); // adds 1 to c's internal value\n}\n// In main:\nint num = 5;\nCounter cnt = new Counter(5);\nupdate(num, cnt);\nSystem.out.println(num + " " + cnt.getValue());`,
+        choices: ['15 6', '5 5', '5 6', '15 5'],
+        answer: 2,
+        solution: [
+          '<strong>Primitive (<code>num</code>):</strong> Java passes a copy of the value <code>5</code> into <code>x</code>. Changing <code>x</code> to <code>15</code> only affects the local parameter; <code>num</code> in <code>main</code> stays <strong><code>5</code></strong>.',
+          '<strong>Object reference (<code>cnt</code>):</strong> Java passes a copy of the <em>reference</em> pointing to the SAME <code>Counter</code> object in memory. Calling <code>c.increment()</code> mutates that shared object from <code>5</code> to <strong><code>6</code></strong>.',
+          'Output: <strong><code>5 6</code></strong>.'
+        ],
+        note: '<strong>Bonus trap:</strong> If <code>update</code> had written <code>c = new Counter(99);</code> instead of <code>c.increment()</code>, <code>cnt</code> in <code>main</code> would STILL point to the old object with value <code>5</code>!'
+      },
+      {
+        id: 'q15', sec: 'c6',
+        tag: 'Q15 · static Variables & Methods', odds: '90% chance',
+        prompt: 'What is printed by the following code?',
+        code: `public class Ticket {\n    private static int nextId = 100;\n    private int id;\n    public Ticket() {\n        id = nextId;\n        nextId++;\n    }\n    public int getId() { return id; }\n    public static int getNextId() { return nextId; }\n}\n// In main:\nTicket a = new Ticket();\nTicket b = new Ticket();\nTicket c = new Ticket();\nSystem.out.println(a.getId() + " " + c.getId() + " " + Ticket.getNextId());`,
+        choices: ['100 100 101', '100 102 102', '100 102 103', '101 103 103'],
+        answer: 2,
+        solution: [
+          'Because <code>nextId</code> is <strong><code>static</code></strong>, there is only ONE shared <code>nextId</code> for the whole <code>Ticket</code> class; every object gets its own separate <code>id</code>.',
+          'Trace each <code>new Ticket()</code>:<br>• <code>a</code>: <code>a.id = 100</code>, then shared <code>nextId</code> becomes <code>101</code><br>• <code>b</code>: <code>b.id = 101</code>, then shared <code>nextId</code> becomes <code>102</code><br>• <code>c</code>: <code>c.id = 102</code>, then shared <code>nextId</code> becomes <code>103</code>',
+          '<code>a.getId()</code> is <code>100</code>, <code>c.getId()</code> is <code>102</code>, and <code>Ticket.getNextId()</code> is <code>103</code> → prints <strong><code>100 102 103</code></strong>.'
+        ],
+        note: '<strong>Exam rule:</strong> A <code>static</code> method like <code>getNextId()</code> CANNOT read non-static <code>id</code> — attempting to do so causes a compile-time error!'
+      }
+    ];
+
+    const STORE_KEY = 'ascendo:csa-walkthrough-state';
+    const DEFAULT_SECONDS = 3600;
+
+    let appState = loadState();
+    let timerRunning = false;
+    let timerInterval = null;
+    let filterMissed = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            seconds: typeof parsed.seconds === 'number' ? parsed.seconds : DEFAULT_SECONDS,
+            answers: parsed.answers || {},
+            blocks: parsed.blocks || {},
+          };
+        }
+      } catch (_) {}
+      return { seconds: DEFAULT_SECONDS, answers: {}, blocks: {} };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // Timer
+    const timerDisplay = document.getElementById('timer-display');
+    const btnTimerToggle = document.getElementById('btn-timer-toggle');
+    const btnTimerReset = document.getElementById('btn-timer-reset');
+
+    function formatMinSec(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function renderTimer() {
+      timerDisplay.textContent = formatMinSec(appState.seconds);
+      btnTimerToggle.textContent = timerRunning ? 'Pause' : (appState.seconds < DEFAULT_SECONDS ? 'Resume' : 'Start');
+    }
+
+    btnTimerToggle.addEventListener('click', () => {
+      timerRunning = !timerRunning;
+      if (timerRunning) {
+        timerInterval = setInterval(() => {
+          if (appState.seconds > 0) {
+            appState.seconds -= 1;
+            saveState();
+            renderTimer();
+          } else {
+            timerRunning = false;
+            clearInterval(timerInterval);
+            renderTimer();
+          }
+        }, 1000);
+      } else {
+        clearInterval(timerInterval);
+      }
+      renderTimer();
+    });
+
+    btnTimerReset.addEventListener('click', () => {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      appState.seconds = DEFAULT_SECONDS;
+      saveState();
+      renderTimer();
+    });
+
+    function renderQuestions() {
+      const letters = ['A', 'B', 'C', 'D'];
+      const secs = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'];
+
+      secs.forEach((secId) => {
+        const host = document.querySelector(`.q-list[data-sec="${secId}"]`);
+        if (!host) return;
+        host.innerHTML = '';
+
+        QUESTIONS.filter((q) => q.sec === secId).forEach((q) => {
+          const picked = appState.answers[q.id];
+          const answered = typeof picked === 'number';
+          const isRight = answered && picked === q.answer;
+          const isWrong = answered && picked !== q.answer;
+
+          if (filterMissed && isRight) return;
+
+          const card = document.createElement('article');
+          card.className = 'q-card' + (isRight ? ' is-correct' : isWrong ? ' is-wrong' : '');
+
+          const codeHtml = q.code ? `<pre><code>${escapeHtml(q.code)}</code></pre>` : '';
+
+          card.innerHTML = `
+            <div class="q-top">
+              <span class="q-tag">${q.tag}</span>
+              <span class="q-odds">${q.odds}</span>
+            </div>
+            <div class="q-prompt">${q.prompt}</div>
+            ${codeHtml}
+            <div class="choices">
+              ${q.choices
+                .map((c, idx) => {
+                  let cls = 'choice';
+                  if (answered && idx === q.answer && idx === picked) cls += ' is-picked-right';
+                  if (isWrong && idx === picked) cls += ' is-picked-wrong';
+                  return `<button class="${cls}" type="button" data-q="${q.id}" data-idx="${idx}"><span class="choice-letter">${letters[idx]}</span><span><code>${escapeHtml(c)}</code></span></button>`;
+                })
+                .join('')}
+            </div>
+            <div class="q-actions">
+              <button class="sol-toggle" type="button" data-sol="${q.id}">${answered ? 'Hide steps' : 'Show steps'}</button>
+              <span class="q-status ${isRight ? 'is-right' : isWrong ? 'is-wrong' : ''}">
+                ${isRight ? '✓ Mastered' : isWrong ? '✗ Try again or check steps' : 'Pick an answer'}
+              </span>
+            </div>
+            <div class="solution" id="sol-${q.id}" ${answered ? '' : 'hidden'}>
+              <ol class="sol-steps">
+                ${q.solution
+                  .map((line, sIdx) => `<li class="sol-step"><span class="sol-step-label">Step ${sIdx + 1}</span><div class="sol-step-body">${line}</div></li>`)
+                  .join('')}
+              </ol>
+              ${q.note ? `<p class="sol-note">${q.note}</p>` : ''}
+            </div>
+          `;
+
+          host.appendChild(card);
+        });
+      });
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const rightCount = QUESTIONS.filter((q) => appState.answers[q.id] === q.answer).length;
+      document.getElementById('score-summary').textContent = `${rightCount} / ${QUESTIONS.length} mastered`;
+      document.getElementById('progress-fill').style.width = `${Math.round((rightCount / QUESTIONS.length) * 100)}%`;
+
+      document.querySelectorAll('.done-check').forEach((btn) => {
+        const id = btn.dataset.block;
+        const done = Boolean(appState.blocks[id]);
+        btn.classList.toggle('is-checked', done);
+        btn.innerHTML = done ? '<span>✓</span> Done' : '<span>○</span> Mark done';
+        const pace = document.querySelector(`.pace-card[data-pace="${id}"]`);
+        if (pace) pace.classList.toggle('is-done', done);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const choiceBtn = e.target.closest('.choice');
+      if (choiceBtn) {
+        appState.answers[choiceBtn.dataset.q] = Number(choiceBtn.dataset.idx);
+        saveState();
+        renderQuestions();
+        return;
+      }
+
+      const solBtn = e.target.closest('.sol-toggle');
+      if (solBtn) {
+        const box = document.getElementById(`sol-${solBtn.dataset.sol}`);
+        if (box) {
+          const willShow = box.hidden;
+          box.hidden = !willShow;
+          solBtn.textContent = willShow ? 'Hide steps' : 'Show steps';
+        }
+        return;
+      }
+
+      const doneBtn = e.target.closest('.done-check');
+      if (doneBtn) {
+        const id = doneBtn.dataset.block;
+        appState.blocks[id] = !appState.blocks[id];
+        saveState();
+        updateProgress();
+      }
+    });
+
+    const btnFilterMissed = document.getElementById('btn-filter-missed');
+    btnFilterMissed.addEventListener('click', () => {
+      filterMissed = !filterMissed;
+      btnFilterMissed.classList.toggle('is-active', filterMissed);
+      btnFilterMissed.textContent = filterMissed ? 'Show all 15' : 'Missed only';
+      renderQuestions();
+    });
+
+    renderTimer();
+    renderQuestions();
+  </script>
+</body>
+</html>

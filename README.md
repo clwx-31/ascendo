@@ -6,7 +6,7 @@ A minimalist personal hub uniting your projects into one quiet, extensible works
 
 - **Study**
   - **StudyOS** — AP Calculus AB & IB Physics SL
-  - **Java Ketchup** — AP Computer Science A Speedrun, Catch-Up Quest, and Full Guide
+  - **Temporary Finals Tabs** — `Calc Final` (2h), `Physics Final` (3d), `CSA Final` (Units 1–3 walkthrough)
 - **Body**
   - **CLSTHNCS** — Beginner calisthenics guide, program, exercises, and goals
 - **Music**

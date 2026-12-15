@@ -78,6 +78,20 @@ export const DEFAULT_SPACES = [
     ],
   },
   {
+    id: 'csa-final',
+    domain: 'study',
+    group: 'school',
+    temporary: true,
+    name: 'AP CSA Walkthrough',
+    shortName: 'CSA Final',
+    description: 'Temporary AP CSA Units 1–3 walkthrough (up to String algorithms & class writing) + 15 worked problems.',
+    url: 'csa-final.html',
+    routes: [
+      { label: 'Walkthrough', url: 'csa-final.html#roadmap' },
+      { label: 'FRQ Blueprints', url: 'csa-final.html#frq' },
+    ],
+  },
+  {
     id: 'study-os',
     domain: 'study',
     name: 'StudyOS',
@@ -86,19 +100,6 @@ export const DEFAULT_SPACES = [
     url: 'https://clwx-31.github.io/study-os/#',
     routes: [
       { label: 'Dashboard', url: 'https://clwx-31.github.io/study-os/#' },
-    ],
-  },
-  {
-    id: 'javaketchup',
-    domain: 'study',
-    name: 'Java Ketchup',
-    shortName: 'Java Ketchup',
-    description: 'AP Computer Science A speedrun, 22 traps, FRQ templates, and Catch-Up Quest.',
-    url: 'https://clwx-31.github.io/javaketchup/speedrun.html',
-    routes: [
-      { label: 'Speedrun', url: 'https://clwx-31.github.io/javaketchup/speedrun.html' },
-      { label: 'Catch-Up Quest', url: 'https://clwx-31.github.io/javaketchup/quest.html#/welcome' },
-      { label: 'Full Guide', url: 'https://clwx-31.github.io/javaketchup/' },
     ],
   },
   {

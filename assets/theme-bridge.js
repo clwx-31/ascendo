@@ -135,47 +135,6 @@ function buildSpaceCss(spaceId, pathname, theme) {
     `;
   }
 
-  if (spaceId === 'javaketchup' || pathname.startsWith('/javaketchup')) {
-    return `
-      :root,
-      :root[data-theme="dark"],
-      :root[data-theme="light"] {
-        --paper: ${t.bg} !important;
-        --sheet: ${t.surface} !important;
-        --rail: ${t.bgSoft} !important;
-        --ink: ${t.ink} !important;
-        --ink-2: ${t.inkMuted} !important;
-        --ink-3: ${t.inkFaint} !important;
-        --rule: ${t.border} !important;
-        --ketchup: ${t.accent} !important;
-        --ketchup-ink: ${t.accentStrong} !important;
-        --ketchup-wash: ${t.accentWash} !important;
-        --mustard: ${isDark ? '#d8b46a' : '#9a7426'} !important;
-        --mustard-ink: ${isDark ? '#e6c989' : '#735617'} !important;
-        --mustard-wash: ${isDark ? 'rgba(216, 180, 106, 0.12)' : 'rgba(154, 116, 38, 0.1)'} !important;
-        --pickle: ${isDark ? '#88b38a' : '#4a6e4c'} !important;
-        --pickle-ink: ${isDark ? '#a4caa6' : '#38573a'} !important;
-        --pickle-wash: ${isDark ? 'rgba(136, 179, 138, 0.12)' : 'rgba(74, 110, 76, 0.1)'} !important;
-        --code-bg: ${t.codeBg} !important;
-        --code-ink: ${t.ink} !important;
-        --code-gutter: ${t.inkFaint} !important;
-        --out-bg: ${t.outBg} !important;
-        --out-ink: #f1f0ec !important;
-        --focus: ${t.accent} !important;
-        --font-display: var(--asc-serif) !important;
-        --font-body: var(--asc-sans) !important;
-        --font-mono: var(--asc-mono) !important;
-      }
-      body {
-        font-family: var(--asc-sans) !important;
-      }
-      button[data-theme-toggle],
-      .theme-toggle {
-        display: none !important;
-      }
-    `;
-  }
-
   if (spaceId === 'rums' || pathname.startsWith('/rums')) {
     return `
       :root,
@@ -471,8 +430,10 @@ export function applyThemeToFrame(iframe, spaceId, theme) {
   if (
     spaceId === 'calc-final' ||
     spaceId === 'physics-final' ||
+    spaceId === 'csa-final' ||
     pathname.endsWith('/calc-final.html') ||
-    pathname.endsWith('/physics-final.html')
+    pathname.endsWith('/physics-final.html') ||
+    pathname.endsWith('/csa-final.html')
   ) {
     syncRootAttributes(doc, theme);
     return true;
