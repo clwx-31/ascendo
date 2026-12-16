@@ -1394,11 +1394,96 @@
       .quiz-config { grid-template-columns: 1fr; }
     }
 
+    /* ========================================================================
+       Speed Sheet (5-7 Word Rapid Cram Guide)
+       ======================================================================== */
+
+    .speed-group {
+      margin-bottom: 26px;
+    }
+
+    .speed-list {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .speed-row {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1.05fr) minmax(0, 1.1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.4;
+      transition: background-color 120ms var(--ease);
+    }
+
+    .speed-row:last-child { border-bottom: 0; }
+    .speed-row:hover { background: var(--surface-hover); }
+
+    .speed-idx {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+
+    .speed-prompt {
+      font-weight: 550;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    .speed-ans {
+      font-weight: 500;
+      color: var(--accent);
+      min-width: 0;
+    }
+
+    .speed-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .speed-cycle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: border-color 120ms var(--ease);
+    }
+    .speed-cycle:hover { border-color: var(--border-strong); }
+
+    .speed-link {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-faint);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .speed-link:hover { color: var(--ink); background: var(--surface-2); }
+
     @media (max-width: 640px) {
       .topbar { padding: 10px 14px; }
       .content { padding: 20px 14px 64px; }
       .match-grid { grid-template-columns: 1fr; }
       .quick-actions { grid-template-columns: 1fr; }
+      .speed-row {
+        grid-template-columns: 30px minmax(0, 1fr) auto;
+        gap: 6px 10px;
+      }
+      .speed-ans {
+        grid-column: 2 / -1;
+        padding-top: 2px;
+      }
     }
   </style>
 </head>
@@ -1430,6 +1515,10 @@
           <button class="nav-btn is-active" type="button" data-nav="dashboard">
             <span class="nav-left"><span>Dashboard</span></span>
             <span class="nav-count" id="nav-dash-pct">0%</span>
+          </button>
+          <button class="nav-btn" type="button" data-nav="speed">
+            <span class="nav-left"><span>Speed Sheet (5–7w)</span></span>
+            <span class="nav-count">85</span>
           </button>
           <button class="nav-btn" type="button" data-nav="vocab">
             <span class="nav-left"><span>Vocabulary Lab</span></span>
@@ -2501,10 +2590,102 @@
       },
     ];
 
+    const QUICK_VOCAB = {
+      'philosophy': 'Love of wisdom; rational inquiry into truth',
+      'socrates': 'Greek philosopher executed for questioning Athens',
+      'oracle-at-delphi': 'Prophetic shrine declaring Socrates the wisest',
+      'aristotle': 'Empirical Greek thinker; eternal cosmos, Unmoved Mover',
+      'socratic-method': 'Exposing contradictions through persistent cooperative questioning',
+      'unexamined-life': 'Uncritical autopilot living; not worth living',
+      'ex-nihilo': 'Creation out of absolute nothingness by God',
+      'ontology': 'Philosophical study of being and existence',
+      'epistemology': 'Study of knowledge, sources, and justification',
+      'hellenic-world': 'Ancient Greek culture, philosophy, and polytheism',
+      'natural-theology': 'Knowing God through reason and nature alone',
+      'timaeus': "Plato's Demiurge shaping chaotic matter via Forms",
+      'forms': "Plato's eternal, perfect, immaterial blueprints of reality",
+      'augustine': 'Christian thinker uniting faith, time, and Neoplatonism',
+      'ineffability': "God's greatness exceeding all human words",
+      'general-revelation': 'God known universally through nature and reason',
+      'special-revelation': 'God revealed directly through Scripture and Christ',
+      'manicheans': 'Dualists teaching eternal war: Light vs. Darkness',
+      'anthropomorphic': 'Projecting human traits and limits onto God',
+      'two-books-of-god': 'Nature and Scripture authored by one God',
+      'zenos-paradox': 'Motionless instants make flying arrow seem impossible',
+      'self-deception': 'Convincing oneself of lies despite clear evidence',
+      'knowledge': 'Justified true belief supported by solid grounds',
+      'relativism': 'No objective truth; everything depends on perspective',
+      'paradox': 'Seeming contradiction revealing deeper hidden truth',
+      'self-evident-principles': 'Foundational axioms immediately true without prior proof',
+      'rationalism': 'Reason and innate ideas are primary knowledge',
+      'skepticism': 'Doubting the reliability of human knowledge claims',
+      'empiricism': 'All human knowledge originates from sensory experience',
+      'circular-reasoning': 'Fallacy assuming the conclusion inside its premises',
+      'logic': 'Formal rules evaluating valid reasoning and arguments',
+      'rhetoric': 'Art of persuasion prioritizing style over truth',
+      'tabula-rasa': "Locke's blank-slate mind without innate ideas",
+      'idea': 'Any immediate thought or sensation in mind',
+      'precursive-faith': 'Trusting before proof helps create the truth',
+      'aseity': "God's total self-existence and absolute independence",
+      'theism': 'Belief in a personal, active Creator God',
+      'atheism': 'Denial or absence of belief in God',
+      'agnosticism': "Claiming God's existence is unknown or unknowable",
+      'polytheism': 'Belief in and worship of multiple gods',
+      'monotheism': 'Belief in one supreme, transcendent Creator God',
+      'watchmaker-analogy': "Paley's design proof: complex universe implies Designer",
+      'cryonics': 'Freezing dead bodies hoping for future revival',
+      'innate-desire': 'Built-in human longing pointing beyond earthly life',
+      'soul': 'Immaterial enduring essence surviving physical bodily death',
+    };
+
+    const QUICK_QUESTIONS = {
+      'q1': 'Same questions; philosophy uses reason, theology revelation',
+      'q2': 'Impiety, corrupting youth; refused breaking social contract',
+      'q3': 'Autopilot living wastes reason; reflection brings meaning',
+      'q4': 'Aristotle: eternal universe; Genesis: created ex nihilo',
+      'q5': 'Aristotle knows via observation; Genesis via revelation',
+      'q6': 'Risks human-made idols; skeptics call proofs inconclusive',
+      'q7': 'Can reason know God? How much, reliably?',
+      'q8': 'Catholics see partial truth; Protestants warn distortion',
+      'q9': 'Likely story showing orderly cosmos from Forms',
+      'q10': 'Ex nihilo creation; God supreme over Forms',
+      'q11': 'Plato: eternal flawed matter; Christianity: created good',
+      'q12': 'Form of the Good; Augustine links God',
+      'q13': 'Time created, mind-measured; God lives eternal present',
+      'q14': "God's ineffability defies finite, tensed, anthropomorphic minds",
+      'q15': "Past can't be deductively proven from present",
+      'q16': 'Seek truth boldly vs. cautiously avoid error',
+      'q17': 'Alpine chasm jump or trusting new friends',
+      'q18': 'Empiricism: blank slate filled by sensory experience',
+      'q19': 'Rationalism: radical doubt yields certain rational foundation',
+      'q20': 'Cogito ergo sum; doubting proves thinker exists',
+      'q21': 'Subjective truth; feels tolerant, yet self-refuting',
+      'q22': 'To be is perceived; God sustains ideas',
+      'q23': 'Greatest conceivable being must exist in reality',
+      'q24': 'Unmoved Mover: motion requires a first mover',
+      'q25': 'Fallen reason builds idols; Christ reveals God',
+      'q26': 'Dynamic God in time persuading, changing, suffering',
+      'q27': 'Infinite-density cosmic beginning; physics fails, echoes creation',
+      'q28': "Pragmatic lived fruits connect humans to 'More'",
+      'q29': 'All-good, all-powerful God clashes with real evil',
+      'q30': 'Free will requires choice; evil lacks good',
+      'q31': "Finite minds cannot grasp infinite God's reasons",
+      'q32': 'Near-death experiences, past-life reincarnation, ghosts and apparitions',
+      'q33': 'Corroborated facts, cross-cultural consistency, lasting personal change',
+      'q34': 'State vs. process; sudden unclosed, slow painful',
+      'q35': 'Dreading divine judgment; raises guilt and justice',
+      'q36': 'Dreading unmapped mystery beyond mortal human experience',
+      'q37': 'Dreading permanent nothingness and total self extinction',
+      'q38': 'Severe is brief, long bearable; medically false',
+      'q39': 'Cosmic atoms, scientific DNA/cryonics, social, cultural legacy',
+      'q40': "Dead never call back; absence isn't disproof",
+    };
+
     const VOCAB_MAP = new Map(VOCAB.map((v) => [v.id, v]));
 
     const state = {
       nav: 'dashboard',
+      speedSub: 'all',
       vocabSub: 'flashcards',
       topic: 'all',
       status: 'all',
@@ -2766,6 +2947,10 @@
           <div class="panel">
             <div class="panel-title"><span>Fast Study Launchers</span></div>
             <div class="quick-actions">
+              <button class="qa-card" type="button" data-go="speed" style="grid-column:1 / -1;border-color:var(--border-strong);">
+                <div class="qa-card-title">Speed Sheet (5–7 Word Answers)</div>
+                <div class="qa-card-sub">Ultra-fast 1-line cram guide for all 45 vocab terms &amp; 40 questions</div>
+              </button>
               <button class="qa-card" type="button" data-go-vocab="flashcards">
                 <div class="qa-card-title">Vocab Flashcards</div>
                 <div class="qa-card-sub">Flip &amp; rate all 45 terms</div>
@@ -2798,6 +2983,116 @@
           </div>
         </div>
       `;
+    }
+
+    /* ========================================================================
+       View 1B: Speed Sheet (5-7 Word Rapid Cram Guide)
+       ======================================================================== */
+
+    function renderSpeedSheet() {
+      const vList = VOCAB.filter((v) => matchesFilters(v, 'v'));
+      const qList = QUESTIONS.filter((q) => matchesFilters(q, 'q'));
+      const showVocab = state.speedSub === 'all' || state.speedSub === 'vocab';
+      const showQs = state.speedSub === 'all' || state.speedSub === 'questions';
+
+      const vocabHtml = showVocab ? `
+        <section class="speed-group">
+          <h3 class="module-heading">
+            <span class="dot" style="background:var(--accent)"></span>
+            <span>Part A · 45 Vocabulary Terms (${vList.length} shown)</span>
+            <span class="module-line"></span>
+          </h3>
+          ${vList.length ? `
+            <div class="speed-list">
+              ${vList.map((v) => {
+                const key = `v:${v.id}`;
+                const st = getStatus(key);
+                return `
+                  <div class="speed-row">
+                    <span class="speed-idx">V${String(v.num).padStart(2, '0')}</span>
+                    <span class="speed-prompt">${esc(v.term)}</span>
+                    <span class="speed-ans blur-target">${esc(QUICK_VOCAB[v.id] || '')}</span>
+                    <span class="speed-tools">
+                      <button class="speed-cycle" type="button" data-cycle-key="${key}" title="Status: ${st} (click to cycle)">
+                        <span class="status-dot is-${st}"></span>
+                      </button>
+                      <button class="speed-link" type="button" data-open-term="${v.id}" title="Full definition">Full</button>
+                    </span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : '<div class="empty-box">No vocabulary terms match current filters.</div>'}
+        </section>
+      ` : '';
+
+      const qsHtml = showQs ? `
+        <section class="speed-group">
+          <h3 class="module-heading">
+            <span class="dot" style="background:var(--mod-1)"></span>
+            <span>Part B · 40 Review Questions (${qList.length} shown)</span>
+            <span class="module-line"></span>
+          </h3>
+          ${qList.length ? `
+            <div class="speed-list">
+              ${qList.map((q) => {
+                const key = `q:${q.id}`;
+                const st = getStatus(key);
+                return `
+                  <div class="speed-row">
+                    <span class="speed-idx">Q${String(q.num).padStart(2, '0')}</span>
+                    <span class="speed-prompt">${esc(q.q)}</span>
+                    <span class="speed-ans blur-target">${esc(QUICK_QUESTIONS[q.id] || '')}</span>
+                    <span class="speed-tools">
+                      <button class="speed-cycle" type="button" data-cycle-key="${key}" title="Status: ${st} (click to cycle)">
+                        <span class="status-dot is-${st}"></span>
+                      </button>
+                      <button class="speed-link" type="button" data-open-q="${q.id}" title="Full exam answer">Full</button>
+                    </span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : '<div class="empty-box">No questions match current filters.</div>'}
+        </section>
+      ` : '';
+
+      els.content.innerHTML = `
+        <header class="section-head" style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div>
+            <div class="section-kicker">Rapid Recall · 5–7 Word Answers</div>
+            <h2 class="section-title">Speed <em>Sheet</em></h2>
+            <p class="section-sub">Every vocab term and exam question distilled to 5–7 words. Press <strong>B</strong> for Blur-to-Reveal, click any dot to cycle mastery, or click <strong>Full</strong> for detail.</p>
+          </div>
+          <button class="btn" type="button" id="btn-copy-speed">Copy Cheat Sheet</button>
+        </header>
+
+        <div class="subtabs">
+          <div class="subtab-pills" role="tablist">
+            <button class="subtab-btn ${state.speedSub === 'all' ? 'is-active' : ''}" type="button" data-ssub="all">All (${vList.length + qList.length})</button>
+            <button class="subtab-btn ${state.speedSub === 'vocab' ? 'is-active' : ''}" type="button" data-ssub="vocab">Vocab (${vList.length})</button>
+            <button class="subtab-btn ${state.speedSub === 'questions' ? 'is-active' : ''}" type="button" data-ssub="questions">Questions (${qList.length})</button>
+          </div>
+        </div>
+
+        ${vocabHtml}
+        ${qsHtml}
+      `;
+    }
+
+    function copySpeedSheetText() {
+      const lines = [
+        'PHILOSOPHY FINAL — 5–7 WORD SPEED SHEET',
+        '',
+        '=== 45 VOCABULARY TERMS ===',
+        ...VOCAB.map((v) => `${v.num}. ${v.term} — ${QUICK_VOCAB[v.id]}`),
+        '',
+        '=== 40 REVIEW QUESTIONS ===',
+        ...QUESTIONS.map((q) => `Q${q.num}. ${q.q} → ${QUICK_QUESTIONS[q.id]}`),
+      ];
+      navigator.clipboard.writeText(lines.join('\n'))
+        .then(() => showToast('Copied 85-item Speed Sheet'))
+        .catch(() => showToast('Could not access clipboard'));
     }
 
     /* ========================================================================
@@ -3370,6 +3665,7 @@
       els.btnClearSearch.hidden = !state.search;
 
       if (state.nav === 'dashboard') renderDashboard();
+      else if (state.nav === 'speed') renderSpeedSheet();
       else if (state.nav === 'vocab') renderVocab();
       else if (state.nav === 'questions') renderQuestions();
       else if (state.nav === 'comparisons') renderComparisons();
@@ -3535,6 +3831,27 @@
         state.vocabSub = goVocab.dataset.goVocab;
         if (state.vocabSub === 'match') state.match = null;
         navigate('vocab');
+        return;
+      }
+
+      // Speed Sheet subtabs, cycle dot, and copy button
+      const ssub = e.target.closest('[data-ssub]');
+      if (ssub) {
+        state.speedSub = ssub.dataset.ssub;
+        renderContent();
+        return;
+      }
+      const cyc = e.target.closest('[data-cycle-key]');
+      if (cyc) {
+        const k = cyc.dataset.cycleKey;
+        const cur = getStatus(k);
+        const next = cur === 'need' ? 'learning' : cur === 'learning' ? 'mastered' : 'need';
+        setStatus(k, next);
+        renderContent();
+        return;
+      }
+      if (e.target.closest('#btn-copy-speed')) {
+        copySpeedSheetText();
         return;
       }
 
