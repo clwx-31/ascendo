@@ -1394,11 +1394,343 @@
       .quiz-config { grid-template-columns: 1fr; }
     }
 
+    /* ========================================================================
+       Featured Big Hero Boxes (Dashboard)
+       ======================================================================== */
+
+    .hero-boxes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .feature-box {
+      position: relative;
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-strong);
+      background: linear-gradient(135deg, var(--surface) 0%, color-mix(in srgb, var(--accent-wash) 75%, var(--surface)) 100%);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 160ms var(--ease), border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+    }
+
+    .feature-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 32px -12px rgba(20, 20, 19, 0.16);
+    }
+
+    .feature-box.is-game {
+      background: linear-gradient(135deg, var(--surface) 0%, color-mix(in srgb, var(--mod-2) 13%, var(--surface)) 100%);
+    }
+
+    .feature-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .feature-box.is-game .feature-badge { color: var(--mod-2); }
+
+    .feature-title {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .feature-title em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.12em;
+    }
+
+    .feature-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.48;
+    }
+
+    .feature-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* ========================================================================
+       Speed Sheet (5-7 Word Rapid Cram Guide)
+       ======================================================================== */
+
+    .speed-group { margin-bottom: 26px; }
+
+    .speed-list {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .speed-row {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1.05fr) minmax(0, 1.1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.4;
+      transition: background-color 120ms var(--ease);
+    }
+    .speed-row:last-child { border-bottom: 0; }
+    .speed-row:hover { background: var(--surface-hover); }
+
+    .speed-idx {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+    .speed-prompt { font-weight: 550; color: var(--ink); min-width: 0; }
+    .speed-ans { font-weight: 500; color: var(--accent); min-width: 0; }
+
+    .speed-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .speed-cycle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .speed-cycle:hover { border-color: var(--border-strong); }
+
+    .speed-link {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-faint);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .speed-link:hover { color: var(--ink); background: var(--surface-2); }
+
+    /* ========================================================================
+       Philosophy Review Game (Agora Blitz & Boss Battle)
+       ======================================================================== */
+
+    .game-modes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .mode-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 140ms var(--ease), transform 140ms var(--ease);
+    }
+    .mode-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .mode-card-kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .mode-card-title { font-size: 16px; font-weight: 600; color: var(--ink); }
+    .mode-card-desc { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; }
+
+    .game-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .hud-group { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .hud-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .hud-combo { background: var(--accent-wash); border-color: var(--accent); color: var(--accent); }
+    .hud-hearts { letter-spacing: 2px; color: var(--need); font-size: 14px; }
+
+    .timer-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .timer-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 120ms linear, background-color 200ms ease;
+    }
+    .timer-fill.is-low { background: var(--need); }
+
+    .boss-banner {
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .boss-banner.is-hit { animation: shake 280ms ease; border-color: var(--master); }
+    .boss-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .boss-name { font-size: 16px; font-weight: 600; }
+    .boss-hp-track {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .boss-hp-fill {
+      height: 100%;
+      background: var(--need);
+      transition: width 240ms var(--ease);
+    }
+
+    .game-stage {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .game-stage.is-correct-flash { border-color: var(--master); }
+    .game-stage.is-wrong-flash { border-color: var(--need); animation: shake 260ms ease; }
+
+    .game-q {
+      font-size: clamp(18px, 2.6vw, 22px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin: 10px 0 18px;
+    }
+
+    .game-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .game-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.4;
+      transition: all 120ms var(--ease);
+    }
+    .game-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-hover); }
+    .game-opt.is-correct { border-color: var(--master); background: var(--master-wash); color: var(--ink); }
+    .game-opt.is-wrong { border-color: var(--need); background: var(--need-wash); color: var(--ink); }
+
+    .opt-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .game-banner-msg {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-banner-msg.is-good { background: var(--master-wash); color: var(--ink); }
+    .game-banner-msg.is-bad { background: var(--need-wash); color: var(--ink); }
+
+    @media (max-width: 780px) {
+      .hero-boxes,
+      .game-modes,
+      .game-opts { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 640px) {
       .topbar { padding: 10px 14px; }
       .content { padding: 20px 14px 64px; }
       .match-grid { grid-template-columns: 1fr; }
       .quick-actions { grid-template-columns: 1fr; }
+      .speed-row {
+        grid-template-columns: 30px minmax(0, 1fr) auto;
+        gap: 6px 10px;
+      }
+      .speed-ans { grid-column: 2 / -1; padding-top: 2px; }
     }
   </style>
 </head>
@@ -1430,6 +1762,14 @@
           <button class="nav-btn is-active" type="button" data-nav="dashboard">
             <span class="nav-left"><span>Dashboard</span></span>
             <span class="nav-count" id="nav-dash-pct">0%</span>
+          </button>
+          <button class="nav-btn" type="button" data-nav="speed">
+            <span class="nav-left"><span>Speed Sheet (5–7w)</span></span>
+            <span class="nav-count">85</span>
+          </button>
+          <button class="nav-btn" type="button" data-nav="game">
+            <span class="nav-left"><span>Review Game</span></span>
+            <span class="nav-count">Play</span>
           </button>
           <button class="nav-btn" type="button" data-nav="vocab">
             <span class="nav-left"><span>Vocabulary Lab</span></span>
@@ -2501,16 +2841,132 @@
       },
     ];
 
+    const STORAGE_GAME = 'ascendo:philosophy-game:v1';
+
+    const QUICK_VOCAB = {
+      'philosophy': 'Love of wisdom; rational inquiry into truth',
+      'socrates': 'Greek philosopher executed for questioning Athens',
+      'oracle-at-delphi': 'Prophetic shrine declaring Socrates the wisest',
+      'aristotle': 'Empirical Greek thinker; eternal cosmos, Unmoved Mover',
+      'socratic-method': 'Exposing contradictions through persistent cooperative questioning',
+      'unexamined-life': 'Uncritical autopilot living; not worth living',
+      'ex-nihilo': 'Creation out of absolute nothingness by God',
+      'ontology': 'Philosophical study of being and existence',
+      'epistemology': 'Study of knowledge, sources, and justification',
+      'hellenic-world': 'Ancient Greek culture, philosophy, and polytheism',
+      'natural-theology': 'Knowing God through reason and nature alone',
+      'timaeus': "Plato's Demiurge shaping chaotic matter via Forms",
+      'forms': "Plato's eternal, perfect, immaterial blueprints of reality",
+      'augustine': 'Christian thinker uniting faith, time, and Neoplatonism',
+      'ineffability': "God's greatness exceeding all human words",
+      'general-revelation': 'God known universally through nature and reason',
+      'special-revelation': 'God revealed directly through Scripture and Christ',
+      'manicheans': 'Dualists teaching eternal war: Light vs. Darkness',
+      'anthropomorphic': 'Projecting human traits and limits onto God',
+      'two-books-of-god': 'Nature and Scripture authored by one God',
+      'zenos-paradox': 'Motionless instants make flying arrow seem impossible',
+      'self-deception': 'Convincing oneself of lies despite clear evidence',
+      'knowledge': 'Justified true belief supported by solid grounds',
+      'relativism': 'No objective truth; everything depends on perspective',
+      'paradox': 'Seeming contradiction revealing deeper hidden truth',
+      'self-evident-principles': 'Foundational axioms immediately true without prior proof',
+      'rationalism': 'Reason and innate ideas are primary knowledge',
+      'skepticism': 'Doubting the reliability of human knowledge claims',
+      'empiricism': 'All human knowledge originates from sensory experience',
+      'circular-reasoning': 'Fallacy assuming the conclusion inside its premises',
+      'logic': 'Formal rules evaluating valid reasoning and arguments',
+      'rhetoric': 'Art of persuasion prioritizing style over truth',
+      'tabula-rasa': "Locke's blank-slate mind without innate ideas",
+      'idea': 'Any immediate thought or sensation in mind',
+      'precursive-faith': 'Trusting before proof helps create the truth',
+      'aseity': "God's total self-existence and absolute independence",
+      'theism': 'Belief in a personal, active Creator God',
+      'atheism': 'Denial or absence of belief in God',
+      'agnosticism': "Claiming God's existence is unknown or unknowable",
+      'polytheism': 'Belief in and worship of multiple gods',
+      'monotheism': 'Belief in one supreme, transcendent Creator God',
+      'watchmaker-analogy': "Paley's design proof: complex universe implies Designer",
+      'cryonics': 'Freezing dead bodies hoping for future revival',
+      'innate-desire': 'Built-in human longing pointing beyond earthly life',
+      'soul': 'Immaterial enduring essence surviving physical bodily death',
+    };
+
+    const QUICK_QUESTIONS = {
+      'q1': 'Same questions; philosophy uses reason, theology revelation',
+      'q2': 'Impiety, corrupting youth; refused breaking social contract',
+      'q3': 'Autopilot living wastes reason; reflection brings meaning',
+      'q4': 'Aristotle: eternal universe; Genesis: created ex nihilo',
+      'q5': 'Aristotle knows via observation; Genesis via revelation',
+      'q6': 'Risks human-made idols; skeptics call proofs inconclusive',
+      'q7': 'Can reason know God? How much, reliably?',
+      'q8': 'Catholics see partial truth; Protestants warn distortion',
+      'q9': 'Likely story showing orderly cosmos from Forms',
+      'q10': 'Ex nihilo creation; God supreme over Forms',
+      'q11': 'Plato: eternal flawed matter; Christianity: created good',
+      'q12': 'Form of the Good; Augustine links God',
+      'q13': 'Time created, mind-measured; God lives eternal present',
+      'q14': "God's ineffability defies finite, tensed, anthropomorphic minds",
+      'q15': "Past can't be deductively proven from present",
+      'q16': 'Seek truth boldly vs. cautiously avoid error',
+      'q17': 'Alpine chasm jump or trusting new friends',
+      'q18': 'Empiricism: blank slate filled by sensory experience',
+      'q19': 'Rationalism: radical doubt yields certain rational foundation',
+      'q20': 'Cogito ergo sum; doubting proves thinker exists',
+      'q21': 'Subjective truth; feels tolerant, yet self-refuting',
+      'q22': 'To be is perceived; God sustains ideas',
+      'q23': 'Greatest conceivable being must exist in reality',
+      'q24': 'Unmoved Mover: motion requires a first mover',
+      'q25': 'Fallen reason builds idols; Christ reveals God',
+      'q26': 'Dynamic God in time persuading, changing, suffering',
+      'q27': 'Infinite-density cosmic beginning; physics fails, echoes creation',
+      'q28': "Pragmatic lived fruits connect humans to 'More'",
+      'q29': 'All-good, all-powerful God clashes with real evil',
+      'q30': 'Free will requires choice; evil lacks good',
+      'q31': "Finite minds cannot grasp infinite God's reasons",
+      'q32': 'Near-death experiences, past-life reincarnation, ghosts and apparitions',
+      'q33': 'Corroborated facts, cross-cultural consistency, lasting personal change',
+      'q34': 'State vs. process; sudden unclosed, slow painful',
+      'q35': 'Dreading divine judgment; raises guilt and justice',
+      'q36': 'Dreading unmapped mystery beyond mortal human experience',
+      'q37': 'Dreading permanent nothingness and total self extinction',
+      'q38': 'Severe is brief, long bearable; medically false',
+      'q39': 'Cosmic atoms, scientific DNA/cryonics, social, cultural legacy',
+      'q40': "Dead never call back; absence isn't disproof",
+    };
+
+    const BOSSES = [
+      { id: 'b1', name: 'The Sophist of Athens', mod: 'm1', topics: ['ancient', 'creation'], hp: 5, subtitle: 'Module 1 · Socrates, Rhetoric & Creation' },
+      { id: 'b2', name: 'The Evil Demon', mod: 'm2', topics: ['time', 'epistemology'], hp: 5, subtitle: 'Module 2 · Time, Doubt & Knowledge' },
+      { id: 'b3', name: 'The Grand Skeptic', mod: 'm3', topics: ['god-evil'], hp: 5, subtitle: 'Module 3 · Arguments for God & Evil' },
+      { id: 'b4', name: 'The Shadow of Oblivion', mod: 'm4', topics: ['death'], hp: 5, subtitle: 'Module 4 · Death, Stoics & Immortality' },
+    ];
+
     const VOCAB_MAP = new Map(VOCAB.map((v) => [v.id, v]));
+
+    function loadGameStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_GAME);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { bestScore: 0, bestStreak: 0, bossesBeaten: 0, muted: false };
+    }
+
+    function saveGameStats() {
+      try { localStorage.setItem(STORAGE_GAME, JSON.stringify(state.gameStats)); } catch (_) {}
+    }
 
     const state = {
       nav: 'dashboard',
+      speedSub: 'all',
       vocabSub: 'flashcards',
       topic: 'all',
       status: 'all',
       search: '',
       blur: false,
       progress: loadProgress(),
+      gameStats: loadGameStats(),
+      game: null,
+      gameTimer: null,
       openQs: new Set(['q1']),
       fcIndex: 0,
       fcFlipped: false,
@@ -2728,8 +3184,34 @@
         <header class="section-head">
           <div class="section-kicker">Philosophy Final Exam · Active Recall Hub</div>
           <h2 class="section-title">Mastery <em>Dashboard</em></h2>
-          <p class="section-sub">45 vocabulary terms, 40 structured exam answers, 6 high-yield comparison tables, flashcards, match mode, and targeted cram quizzes—saved automatically in your browser.</p>
+          <p class="section-sub">45 vocabulary terms, 40 structured exam answers, 5–7 word speed sheet, arcade review games, and 6 comparison tables—saved automatically.</p>
         </header>
+
+        <div class="hero-boxes">
+          <button class="feature-box" type="button" data-go="speed">
+            <div>
+              <div class="feature-badge">⚡ Fast Cram Cheat Sheet · 85 Items</div>
+              <h3 class="feature-title">5–7 Word <em>Speed</em> Sheet</h3>
+              <p class="feature-desc">Every single vocabulary term (45) and exam question (40) compressed into a razor-sharp 5–7 word answer with Blur-to-Reveal &amp; 1-click Copy All.</p>
+            </div>
+            <div class="feature-foot">
+              <span>All 45 Vocab + 40 Questions</span>
+              <span>Open Speed Sheet →</span>
+            </div>
+          </button>
+
+          <button class="feature-box is-game" type="button" data-go="game">
+            <div>
+              <div class="feature-badge">⚔️ Interactive Study Arcade</div>
+              <h3 class="feature-title">Philosophy <em>Review</em> Game</h3>
+              <p class="feature-desc">Test your speed in <strong>60-Second Blitz</strong> (combos &amp; bonus time), battle 4 module bosses in <strong>Boss Battle</strong>, or push a streak in <strong>Survival</strong>.</p>
+            </div>
+            <div class="feature-foot">
+              <span>Best: ${state.gameStats.bestScore} pts · Streak: ${state.gameStats.bestStreak}</span>
+              <span>Play Now →</span>
+            </div>
+          </button>
+        </div>
 
         <div class="stats-grid">
           <div class="stat-card">
@@ -2796,6 +3278,539 @@
               `).join('') : '<div class="empty-box" style="padding:14px">Every term and question is Learning or Mastered!</div>'}
             </div>
           </div>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       View 1B: Speed Sheet (5-7 Word Rapid Cram Guide)
+       ======================================================================== */
+
+    function renderSpeedSheet() {
+      const vList = VOCAB.filter((v) => matchesFilters(v, 'v'));
+      const qList = QUESTIONS.filter((q) => matchesFilters(q, 'q'));
+      const showVocab = state.speedSub === 'all' || state.speedSub === 'vocab';
+      const showQs = state.speedSub === 'all' || state.speedSub === 'questions';
+
+      const vocabHtml = showVocab ? `
+        <section class="speed-group">
+          <h3 class="module-heading">
+            <span class="dot" style="background:var(--accent)"></span>
+            <span>Part A · 45 Vocabulary Terms (${vList.length} shown)</span>
+            <span class="module-line"></span>
+          </h3>
+          ${vList.length ? `
+            <div class="speed-list">
+              ${vList.map((v) => {
+                const key = `v:${v.id}`;
+                const st = getStatus(key);
+                return `
+                  <div class="speed-row">
+                    <span class="speed-idx">V${String(v.num).padStart(2, '0')}</span>
+                    <span class="speed-prompt">${esc(v.term)}</span>
+                    <span class="speed-ans blur-target">${esc(QUICK_VOCAB[v.id] || '')}</span>
+                    <span class="speed-tools">
+                      <button class="speed-cycle" type="button" data-cycle-key="${key}" title="Status: ${st} (click to cycle)">
+                        <span class="status-dot is-${st}"></span>
+                      </button>
+                      <button class="speed-link" type="button" data-open-term="${v.id}" title="Full definition">Full</button>
+                    </span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : '<div class="empty-box">No vocabulary terms match current filters.</div>'}
+        </section>
+      ` : '';
+
+      const qsHtml = showQs ? `
+        <section class="speed-group">
+          <h3 class="module-heading">
+            <span class="dot" style="background:var(--mod-1)"></span>
+            <span>Part B · 40 Review Questions (${qList.length} shown)</span>
+            <span class="module-line"></span>
+          </h3>
+          ${qList.length ? `
+            <div class="speed-list">
+              ${qList.map((q) => {
+                const key = `q:${q.id}`;
+                const st = getStatus(key);
+                return `
+                  <div class="speed-row">
+                    <span class="speed-idx">Q${String(q.num).padStart(2, '0')}</span>
+                    <span class="speed-prompt">${esc(q.q)}</span>
+                    <span class="speed-ans blur-target">${esc(QUICK_QUESTIONS[q.id] || '')}</span>
+                    <span class="speed-tools">
+                      <button class="speed-cycle" type="button" data-cycle-key="${key}" title="Status: ${st} (click to cycle)">
+                        <span class="status-dot is-${st}"></span>
+                      </button>
+                      <button class="speed-link" type="button" data-open-q="${q.id}" title="Full exam answer">Full</button>
+                    </span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : '<div class="empty-box">No questions match current filters.</div>'}
+        </section>
+      ` : '';
+
+      els.content.innerHTML = `
+        <header class="section-head" style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div>
+            <div class="section-kicker">Rapid Recall · 5–7 Word Answers</div>
+            <h2 class="section-title">Speed <em>Sheet</em></h2>
+            <p class="section-sub">Every vocab term and exam question distilled to 5–7 words. Press <strong>B</strong> for Blur-to-Reveal, click any dot to cycle mastery, or click <strong>Full</strong> for detail.</p>
+          </div>
+          <button class="btn" type="button" id="btn-copy-speed">Copy Cheat Sheet</button>
+        </header>
+
+        <div class="subtabs">
+          <div class="subtab-pills" role="tablist">
+            <button class="subtab-btn ${state.speedSub === 'all' ? 'is-active' : ''}" type="button" data-ssub="all">All (${vList.length + qList.length})</button>
+            <button class="subtab-btn ${state.speedSub === 'vocab' ? 'is-active' : ''}" type="button" data-ssub="vocab">Vocab (${vList.length})</button>
+            <button class="subtab-btn ${state.speedSub === 'questions' ? 'is-active' : ''}" type="button" data-ssub="questions">Questions (${qList.length})</button>
+          </div>
+        </div>
+
+        ${vocabHtml}
+        ${qsHtml}
+      `;
+    }
+
+    function copySpeedSheetText() {
+      const lines = [
+        'PHILOSOPHY FINAL — 5–7 WORD SPEED SHEET',
+        '',
+        '=== 45 VOCABULARY TERMS ===',
+        ...VOCAB.map((v) => `${v.num}. ${v.term} — ${QUICK_VOCAB[v.id]}`),
+        '',
+        '=== 40 REVIEW QUESTIONS ===',
+        ...QUESTIONS.map((q) => `Q${q.num}. ${q.q} → ${QUICK_QUESTIONS[q.id]}`),
+      ];
+      navigator.clipboard.writeText(lines.join('\n'))
+        .then(() => showToast('Copied 85-item Speed Sheet'))
+        .catch(() => showToast('Could not access clipboard'));
+    }
+
+    /* ========================================================================
+       View 1C: Philosophy Review Game (60s Blitz, Boss Battle, Survival)
+       ======================================================================== */
+
+    let audioCtx = null;
+    function playTone(type, streak = 1) {
+      if (state.gameStats.muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        if (type === 'hit') {
+          osc.type = 'triangle';
+          const freq = Math.min(880, 440 + streak * 32);
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + 0.09);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (type === 'boss') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.37);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.exponentialRampToValueAtTime(125, now + 0.14);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        }
+      } catch (_) {}
+    }
+
+    function stopGameTimer() {
+      if (state.gameTimer) {
+        clearInterval(state.gameTimer);
+        state.gameTimer = null;
+      }
+    }
+
+    function buildGamePool(bossObj = null) {
+      const vPool = VOCAB
+        .filter((v) => bossObj ? bossObj.topics.includes(v.topic) : (state.topic === 'all' || v.topic === state.topic))
+        .map((v) => ({
+          type: 'v',
+          key: `v:${v.id}`,
+          id: v.id,
+          kicker: `Vocab #${v.num} · ${topicLabel(v.topic)}`,
+          prompt: `Define: ${v.term}`,
+          correct: QUICK_VOCAB[v.id],
+        }));
+
+      const qPool = QUESTIONS
+        .filter((q) => bossObj ? q.mod === bossObj.mod : (state.topic === 'all' || q.topic === state.topic))
+        .map((q) => ({
+          type: 'q',
+          key: `q:${q.id}`,
+          id: q.id,
+          kicker: `Question #${q.num} · ${topicLabel(q.topic)}`,
+          prompt: q.q,
+          correct: QUICK_QUESTIONS[q.id],
+        }));
+
+      const combined = [...vPool, ...qPool];
+      return combined.length >= 4 ? combined : [
+        ...VOCAB.map((v) => ({ type: 'v', key: `v:${v.id}`, id: v.id, kicker: `Vocab #${v.num}`, prompt: `Define: ${v.term}`, correct: QUICK_VOCAB[v.id] })),
+        ...QUESTIONS.map((q) => ({ type: 'q', key: `q:${q.id}`, id: q.id, kicker: `Q${q.num}`, prompt: q.q, correct: QUICK_QUESTIONS[q.id] })),
+      ];
+    }
+
+    function nextGameQuestion() {
+      const g = state.game;
+      if (!g || g.over) return;
+      const boss = g.mode === 'boss' ? BOSSES[g.bossIdx] : null;
+      const pool = buildGamePool(boss);
+      const unseen = pool.filter((x) => !g.usedKeys.has(x.key));
+      const pickPool = unseen.length > 0 ? unseen : pool;
+      if (unseen.length === 0) g.usedKeys.clear();
+
+      // Weight Need Review items slightly higher
+      const ranked = [...pickPool].sort((a, b) => {
+        const ra = getStatus(a.key) === 'need' ? 0 : 1;
+        const rb = getStatus(b.key) === 'need' ? 0 : 1;
+        return ra - rb + (Math.random() - 0.5) * 1.4;
+      });
+      const target = ranked[0];
+      g.usedKeys.add(target.key);
+
+      // Build 3 snappy distractors of the same type (vocab vs question)
+      const allSameType = target.type === 'v'
+        ? VOCAB.filter((v) => v.id !== target.id).map((v) => QUICK_VOCAB[v.id])
+        : QUESTIONS.filter((q) => q.id !== target.id).map((q) => QUICK_QUESTIONS[q.id]);
+
+      const distractors = allSameType
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3)
+        .map((label) => ({ label, correct: false }));
+
+      g.current = {
+        ...target,
+        options: [{ label: target.correct, correct: true }, ...distractors].sort(() => Math.random() - 0.5),
+      };
+      g.locked = false;
+      g.chosenIdx = null;
+      g.lastMsg = '';
+      g.lastGood = null;
+      g.bossHit = false;
+    }
+
+    function startGame(mode) {
+      stopGameTimer();
+      state.game = {
+        mode, // 'blitz' | 'boss' | 'survival'
+        score: 0,
+        streak: 0,
+        bestRunStreak: 0,
+        correctCount: 0,
+        totalAnswered: 0,
+        lives: 3,
+        timeLeft: mode === 'blitz' ? 60 : null,
+        maxTime: 60,
+        bossIdx: 0,
+        bossHp: BOSSES[0].hp,
+        usedKeys: new Set(),
+        missed: [],
+        current: null,
+        locked: false,
+        chosenIdx: null,
+        lastMsg: '',
+        lastGood: null,
+        bossHit: false,
+        over: false,
+        won: false,
+      };
+      nextGameQuestion();
+
+      if (mode === 'blitz') {
+        state.gameTimer = setInterval(() => {
+          if (!state.game || state.game.over || state.nav !== 'game') return;
+          state.game.timeLeft = Math.max(0, +(state.game.timeLeft - 0.1).toFixed(1));
+          const fill = document.getElementById('game-timer-fill');
+          const txt = document.getElementById('game-timer-txt');
+          if (fill) {
+            fill.style.width = `${(state.game.timeLeft / state.game.maxTime) * 100}%`;
+            fill.classList.toggle('is-low', state.game.timeLeft <= 10);
+          }
+          if (txt) txt.textContent = `${Math.ceil(state.game.timeLeft)}s`;
+          if (state.game.timeLeft <= 0) {
+            finishGame(false);
+          }
+        }, 100);
+      }
+      renderContent();
+    }
+
+    function finishGame(won) {
+      stopGameTimer();
+      const g = state.game;
+      if (!g) return;
+      g.over = true;
+      g.won = won;
+      if (g.score > state.gameStats.bestScore) state.gameStats.bestScore = g.score;
+      if (g.bestRunStreak > state.gameStats.bestStreak) state.gameStats.bestStreak = g.bestRunStreak;
+      if (won && g.mode === 'boss') state.gameStats.bossesBeaten += 1;
+      saveGameStats();
+      renderContent();
+    }
+
+    function answerGame(optIdx) {
+      const g = state.game;
+      if (!g || g.over || g.locked || !g.current) return;
+      const opt = g.current.options[optIdx];
+      if (!opt) return;
+
+      g.locked = true;
+      g.chosenIdx = optIdx;
+      g.totalAnswered += 1;
+
+      if (opt.correct) {
+        g.streak += 1;
+        g.correctCount += 1;
+        if (g.streak > g.bestRunStreak) g.bestRunStreak = g.streak;
+        const mult = Math.min(5, 1 + Math.floor((g.streak - 1) / 3));
+        const pts = 100 * mult;
+        g.score += pts;
+        g.lastGood = true;
+
+        if (getStatus(g.current.key) === 'need') setStatus(g.current.key, 'learning');
+
+        if (g.mode === 'blitz' && g.streak % 5 === 0) {
+          g.timeLeft = Math.min(g.maxTime, g.timeLeft + 3);
+          g.lastMsg = `+${pts} pts · ${g.streak} Streak! +3s bonus time!`;
+        } else if (g.mode === 'boss') {
+          const dmg = g.streak >= 3 ? 2 : 1;
+          g.bossHp = Math.max(0, g.bossHp - dmg);
+          g.bossHit = true;
+          g.lastMsg = dmg === 2
+            ? `CRITICAL HIT (-2 HP)! +${pts} pts`
+            : `Direct hit (-1 HP)! +${pts} pts`;
+          if (g.bossHp <= 0) {
+            playTone('boss', g.streak);
+            if (g.bossIdx + 1 >= BOSSES.length) {
+              renderContent();
+              setTimeout(() => finishGame(true), 750);
+              return;
+            }
+            const defeated = BOSSES[g.bossIdx].name;
+            g.bossIdx += 1;
+            g.bossHp = BOSSES[g.bossIdx].hp;
+            g.lives = Math.min(3, g.lives + 1);
+            g.lastMsg = `Defeated ${defeated}! Next up: ${BOSSES[g.bossIdx].name} (+1 ♥)`;
+          }
+        } else {
+          g.lastMsg = `Correct! +${pts} pts (${mult}× combo)`;
+        }
+
+        if (g.mode !== 'boss' || g.bossHp > 0) playTone('hit', g.streak);
+        renderContent();
+        setTimeout(() => {
+          if (state.game && !state.game.over && state.game.locked) {
+            nextGameQuestion();
+            renderContent();
+          }
+        }, 620);
+      } else {
+        g.streak = 0;
+        g.lives -= 1;
+        g.lastGood = false;
+        g.lastMsg = `Answer: ${g.current.correct}`;
+        setStatus(g.current.key, 'need');
+        if (!g.missed.some((m) => m.key === g.current.key)) {
+          g.missed.push({ key: g.current.key, prompt: g.current.prompt, correct: g.current.correct });
+        }
+        playTone('miss');
+        renderContent();
+        if (g.lives <= 0) {
+          setTimeout(() => finishGame(false), 1150);
+        }
+      }
+    }
+
+    function renderGame() {
+      const g = state.game;
+      const soundBtn = `<button class="btn" type="button" id="btn-game-mute">${state.gameStats.muted ? 'Sound: Off' : 'Sound: On'}</button>`;
+
+      if (!g) {
+        els.content.innerHTML = `
+          <header class="section-head" style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div class="section-kicker">Interactive Study Arcade · Press 1–4 to Answer Fast</div>
+              <h2 class="section-title">Philosophy <em>Review</em> Game</h2>
+              <p class="section-sub">Turn all 45 vocab terms &amp; 40 exam questions into rapid arcade rounds. Missed answers auto-flag as Need Review.</p>
+            </div>
+            ${soundBtn}
+          </header>
+
+          <div class="stats-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+            <div class="stat-card">
+              <div class="stat-label">All-Time High Score</div>
+              <div class="stat-val">${state.gameStats.bestScore}</div>
+              <div class="stat-sub">points</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Best Streak</div>
+              <div class="stat-val">${state.gameStats.bestStreak}</div>
+              <div class="stat-sub">in a row</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Boss Runs Won</div>
+              <div class="stat-val">${state.gameStats.bossesBeaten}</div>
+              <div class="stat-sub">all 4 bosses cleared</div>
+            </div>
+          </div>
+
+          <div class="game-modes">
+            <button class="mode-card" type="button" data-start-game="blitz">
+              <div class="mode-card-kicker">⚡ 60s Arcade</div>
+              <div class="mode-card-title">60-Second Blitz</div>
+              <div class="mode-card-desc">Race the clock across all 85 items. Build up to a 5× combo multiplier and earn +3s bonus time on every 5-streak!</div>
+              <div class="btn btn-primary" style="margin-top:auto">Start Blitz →</div>
+            </button>
+
+            <button class="mode-card" type="button" data-start-game="boss">
+              <div class="mode-card-kicker">⚔️ Campaign</div>
+              <div class="mode-card-title">Boss Battle (4 Modules)</div>
+              <div class="mode-card-desc">Defeat The Sophist, Evil Demon, Grand Skeptic, and Shadow of Oblivion. 3+ streaks deal double Critical Damage!</div>
+              <div class="btn btn-primary" style="margin-top:auto">Fight Bosses →</div>
+            </button>
+
+            <button class="mode-card" type="button" data-start-game="survival">
+              <div class="mode-card-kicker">♾️ No Timer</div>
+              <div class="mode-card-title">Endless Survival</div>
+              <div class="mode-card-desc">3 hearts, zero clock pressure. See how far you can push your streak through every vocab term and exam question.</div>
+              <div class="btn btn-primary" style="margin-top:auto">Play Survival →</div>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (g.over) {
+        const acc = g.totalAnswered ? Math.round((g.correctCount / g.totalAnswered) * 100) : 0;
+        els.content.innerHTML = `
+          <header class="section-head">
+            <div class="section-kicker">${g.won ? 'Victory · All 4 Bosses Defeated!' : 'Round Over'}</div>
+            <h2 class="section-title">${g.won ? 'Philosopher-King <em>Triumph</em>' : 'Run <em>Complete</em>'}</h2>
+          </header>
+
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-label">Score</div><div class="stat-val">${g.score}</div><div class="stat-sub">Best: ${state.gameStats.bestScore}</div></div>
+            <div class="stat-card"><div class="stat-label">Best Streak</div><div class="stat-val">${g.bestRunStreak}</div><div class="stat-sub">Record: ${state.gameStats.bestStreak}</div></div>
+            <div class="stat-card"><div class="stat-label">Accuracy</div><div class="stat-val">${acc}%</div><div class="stat-sub">${g.correctCount}/${g.totalAnswered} right</div></div>
+            <div class="stat-card"><div class="stat-label">Missed</div><div class="stat-val">${g.missed.length}</div><div class="stat-sub">flagged Need Review</div></div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+            <button class="btn btn-primary" type="button" data-start-game="${g.mode}">Play Again</button>
+            <button class="btn" type="button" id="btn-game-lobby">Switch Mode</button>
+            <button class="btn" type="button" data-go="speed">Review 5–7w Speed Sheet</button>
+          </div>
+
+          ${g.missed.length ? `
+            <div class="panel">
+              <div class="panel-title"><span>Missed Items Recap (Review Before Next Run)</span></div>
+              <div class="speed-list">
+                ${g.missed.map((m, i) => `
+                  <div class="speed-row">
+                    <span class="speed-idx">${String(i + 1).padStart(2, '0')}</span>
+                    <span class="speed-prompt">${esc(m.prompt)}</span>
+                    <span class="speed-ans">${esc(m.correct)}</span>
+                    <span></span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : '<div class="hook-box"><strong>Flawless!</strong> Zero missed items on that run.</div>'}
+        `;
+        return;
+      }
+
+      const mult = Math.min(5, 1 + Math.floor(Math.max(0, g.streak - 1) / 3));
+      const hearts = '♥'.repeat(Math.max(0, g.lives)) + '♡'.repeat(Math.max(0, 3 - g.lives));
+      const boss = g.mode === 'boss' ? BOSSES[g.bossIdx] : null;
+      const cur = g.current;
+
+      els.content.innerHTML = `
+        <div class="game-hud">
+          <div class="hud-group">
+            <span class="hud-pill">Score: ${g.score}</span>
+            <span class="hud-pill hud-combo">Streak: ${g.streak} (${mult}×)</span>
+            <span class="hud-hearts" aria-label="${g.lives} lives left">${hearts}</span>
+            ${g.mode === 'blitz' ? `<span class="hud-pill" id="game-timer-txt">${Math.ceil(g.timeLeft)}s</span>` : ''}
+          </div>
+          <div class="hud-group">
+            ${soundBtn}
+            <button class="btn" type="button" id="btn-game-lobby">Quit</button>
+          </div>
+        </div>
+
+        ${g.mode === 'blitz' ? `
+          <div class="timer-track">
+            <div class="timer-fill ${g.timeLeft <= 10 ? 'is-low' : ''}" id="game-timer-fill" style="width:${(g.timeLeft / g.maxTime) * 100}%"></div>
+          </div>
+        ` : ''}
+
+        ${boss ? `
+          <div class="boss-banner ${g.bossHit ? 'is-hit' : ''}">
+            <div class="boss-top">
+              <div>
+                <div class="section-kicker" style="margin-bottom:2px">Boss ${g.bossIdx + 1} of ${BOSSES.length} · ${esc(boss.subtitle)}</div>
+                <div class="boss-name">${esc(boss.name)}</div>
+              </div>
+              <span class="hud-pill">HP ${g.bossHp} / ${boss.hp}</span>
+            </div>
+            <div class="boss-hp-track">
+              <div class="boss-hp-fill" style="width:${(g.bossHp / boss.hp) * 100}%"></div>
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="game-stage ${g.lastGood === true ? 'is-correct-flash' : g.lastGood === false ? 'is-wrong-flash' : ''}">
+          <div class="fc-top">
+            <span>${esc(cur.kicker)}</span>
+            <span>Keys 1–4</span>
+          </div>
+          <div class="game-q">${esc(cur.prompt)}</div>
+          <div class="game-opts">
+            ${cur.options.map((opt, idx) => {
+              let cls = '';
+              if (g.locked) {
+                if (opt.correct) cls = 'is-correct';
+                else if (idx === g.chosenIdx) cls = 'is-wrong';
+              }
+              return `
+                <button class="game-opt ${cls}" type="button" data-gopt="${idx}" ${g.locked ? 'disabled' : ''}>
+                  <span class="opt-key">${idx + 1}</span>
+                  <span>${esc(opt.label)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${g.lastMsg ? `
+            <div class="game-banner-msg ${g.lastGood ? 'is-good' : 'is-bad'}">
+              <span><strong>${esc(g.lastMsg)}</strong></span>
+              ${!g.lastGood && g.lives > 0 ? '<button class="btn btn-primary" type="button" id="btn-game-continue">Next → (Space)</button>' : ''}
+            </div>
+          ` : ''}
         </div>
       `;
     }
@@ -3370,6 +4385,8 @@
       els.btnClearSearch.hidden = !state.search;
 
       if (state.nav === 'dashboard') renderDashboard();
+      else if (state.nav === 'speed') renderSpeedSheet();
+      else if (state.nav === 'game') renderGame();
       else if (state.nav === 'vocab') renderVocab();
       else if (state.nav === 'questions') renderQuestions();
       else if (state.nav === 'comparisons') renderComparisons();
@@ -3377,6 +4394,7 @@
     }
 
     function navigate(nextNav) {
+      if (state.nav === 'game' && nextNav !== 'game') stopGameTimer();
       state.nav = nextNav;
       els.sidebar.classList.remove('is-open');
       renderContent();
@@ -3538,6 +4556,56 @@
         return;
       }
 
+      // Speed Sheet interactions
+      const ssub = e.target.closest('[data-ssub]');
+      if (ssub) {
+        state.speedSub = ssub.dataset.ssub;
+        renderContent();
+        return;
+      }
+      const cyc = e.target.closest('[data-cycle-key]');
+      if (cyc) {
+        const k = cyc.dataset.cycleKey;
+        const cur = getStatus(k);
+        const next = cur === 'need' ? 'learning' : cur === 'learning' ? 'mastered' : 'need';
+        setStatus(k, next);
+        renderContent();
+        return;
+      }
+      if (e.target.closest('#btn-copy-speed')) {
+        copySpeedSheetText();
+        return;
+      }
+
+      // Review Game interactions
+      const startG = e.target.closest('[data-start-game]');
+      if (startG) {
+        startGame(startG.dataset.startGame);
+        return;
+      }
+      if (e.target.closest('#btn-game-lobby')) {
+        stopGameTimer();
+        state.game = null;
+        renderContent();
+        return;
+      }
+      if (e.target.closest('#btn-game-mute')) {
+        state.gameStats.muted = !state.gameStats.muted;
+        saveGameStats();
+        renderContent();
+        return;
+      }
+      const gOpt = e.target.closest('[data-gopt]');
+      if (gOpt) {
+        answerGame(Number(gOpt.dataset.gopt));
+        return;
+      }
+      if (e.target.closest('#btn-game-continue') && state.game && !state.game.over) {
+        nextGameQuestion();
+        renderContent();
+        return;
+      }
+
       // Vocab subtabs
       const vsub = e.target.closest('[data-vsub]');
       if (vsub) {
@@ -3679,11 +4747,25 @@
       const tag = e.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
-      if (e.key.toLowerCase() === 'b') {
+      if (e.key.toLowerCase() === 'b' && state.nav !== 'game') {
         e.preventDefault();
         state.blur = !state.blur;
         renderContent();
         return;
+      }
+
+      if (state.nav === 'game' && state.game && !state.game.over) {
+        if (!state.game.locked && ['1', '2', '3', '4'].includes(e.key)) {
+          e.preventDefault();
+          answerGame(Number(e.key) - 1);
+          return;
+        }
+        if (state.game.locked && !state.game.lastGood && state.game.lives > 0 && (e.key === ' ' || e.key === 'Enter')) {
+          e.preventDefault();
+          nextGameQuestion();
+          renderContent();
+          return;
+        }
       }
 
       if (state.nav === 'vocab' && state.vocabSub === 'flashcards') {
