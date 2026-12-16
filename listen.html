@@ -1125,7 +1125,7 @@
           <span class="meta-sep" aria-hidden="true">·</span>
           <span>Music</span>
           <span class="meta-sep" aria-hidden="true">·</span>
-          <span id="meta-counts">16 queued</span>
+          <span id="meta-counts">23 queued</span>
         </div>
         <h1 class="hero-title">Music to <em>listen</em> to.</h1>
         <p class="hero-sub">Artists and specific records in the queue — click any entry to browse its music.</p>
@@ -1266,7 +1266,9 @@
 
   <script>
     const STORAGE_KEY_V1 = 'ascendo:music-list:v1';
-    const STORAGE_KEY = 'ascendo:music-list:v2';
+    const STORAGE_KEY_V2 = 'ascendo:music-list:v2';
+    const STORAGE_KEY = 'ascendo:music-list:v3';
+    const STORAGE_DELETED = 'ascendo:music-list:deleted';
 
     const DEFAULT_ITEMS = [
       {
@@ -1425,6 +1427,76 @@
         release: '',
         alias: '',
         genre: 'Progressive Rock & Metal',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'camel',
+        artist: 'Camel',
+        release: '',
+        alias: '',
+        genre: 'Progressive Rock & Metal',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'david-bowie',
+        artist: 'David Bowie',
+        release: '',
+        alias: '',
+        genre: 'Classic Rock',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'smashing-pumpkins',
+        artist: 'The Smashing Pumpkins',
+        release: '',
+        alias: '',
+        genre: 'Alternative Rock & Grunge',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'stone-temple-pilots',
+        artist: 'Stone Temple Pilots',
+        release: '',
+        alias: '',
+        genre: 'Alternative Rock & Grunge',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'pantera',
+        artist: 'Pantera',
+        release: '',
+        alias: '',
+        genre: 'Heavy & Groove Metal',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'creed',
+        artist: 'Creed',
+        release: '',
+        alias: '',
+        genre: 'Alternative Rock & Grunge',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'alice-in-chains',
+        artist: 'Alice in Chains',
+        release: '',
+        alias: '',
+        genre: 'Alternative Rock & Grunge',
         dateAdded: '2026-12-15',
         note: '',
         listened: false,
@@ -1634,11 +1706,88 @@
           { title: 'The Optimist', year: '2017', note: 'Noir, cinematic concept album' },
         ],
       },
+      'camel': {
+        summary: 'British progressive rock pioneers celebrated for Andrew Latimer\'s lyrical guitar work and lush symphonic melodies.',
+        albums: [
+          { title: 'Camel', year: '1973', note: 'Melodic Canterbury-tinged prog debut' },
+          { title: 'Mirage', year: '1974', note: 'Iconic early classic featuring "Lady Fantasy"' },
+          { title: 'The Snow Goose', year: '1975', note: 'Sweeping instrumental orchestral prog suite' },
+          { title: 'Moonmadness', year: '1976', note: 'Atmospheric, warm progressive rock peak' },
+          { title: 'Rain Dances', year: '1977', note: 'Jazz-fusion flavored prog with Richard Sinclair' },
+          { title: 'Nude', year: '1981', note: 'Poignant concept album with soaring solos' },
+          { title: 'Rajaz', year: '1999', note: 'Hypnotic, deeply expressive late-era gem' },
+        ],
+      },
+      'david-bowie': {
+        summary: 'Restless art-rock chameleon spanning glam rock, plastic soul, Berlin ambient-rock, and dark avant-jazz.',
+        albums: [
+          { title: 'Hunky Dory', year: '1971', note: 'Art-pop songwriting classic ("Changes", "Life on Mars?")' },
+          { title: 'The Rise and Fall of Ziggy Stardust and the Spiders from Mars', year: '1972', note: 'Landmark glam-rock concept album' },
+          { title: 'Aladdin Sane', year: '1973', note: 'Wilder, avant-glam follow-up' },
+          { title: 'Station to Station', year: '1976', note: 'Krautrock rhythms meet dramatic art-rock' },
+          { title: 'Low', year: '1977', note: 'Berlin Trilogy opener with Brian Eno' },
+          { title: '"Heroes"', year: '1977', note: 'Soaring guitars and moody ambient instrumentals' },
+          { title: 'Blackstar', year: '2016', note: 'Haunting, jazz-infused final masterpiece' },
+        ],
+      },
+      'smashing-pumpkins': {
+        searchArtist: 'The Smashing Pumpkins',
+        summary: '90s alternative rock fusing massive layered fuzz guitars, dreamy psychedelia, and orchestral ambition.',
+        albums: [
+          { title: 'Gish', year: '1991', note: 'Psychedelic, heavy alt-rock debut' },
+          { title: 'Siamese Dream', year: '1993', note: 'Lush wall-of-fuzz 90s masterpiece' },
+          { title: 'Mellon Collie and the Infinite Sadness', year: '1995', note: 'Sprawling double-album alt-rock epic' },
+          { title: 'Adore', year: '1998', note: 'Dark, intimate electronic and acoustic turn' },
+          { title: 'Machina/The Machines of God', year: '2000', note: 'Grand, layered turn-of-the-century concept record' },
+        ],
+      },
+      'stone-temple-pilots': {
+        summary: '90s grunge and hard rock blending gritty riffs, classic-rock melody, and psychedelic flair.',
+        albums: [
+          { title: 'Core', year: '1992', note: 'Heavy grunge breakthrough ("Plush", "Creep")' },
+          { title: 'Purple', year: '1994', note: 'Essential 90s classic ("Interstate Love Song")' },
+          { title: 'Tiny Music... Songs from the Vatican Gift Shop', year: '1996', note: 'Glam, bossa nova, and psychedelic alt-rock' },
+          { title: 'No. 4', year: '1999', note: 'Hard-hitting return to heavy riffs' },
+          { title: 'Shangri-La Dee Da', year: '2001', note: 'Melodic, Beatles-tinged late-era rock' },
+        ],
+      },
+      'pantera': {
+        summary: 'Texas groove-metal juggernaut defined by Dimebag Darrell\'s razor-sharp riffs and relentless rhythm section.',
+        albums: [
+          { title: 'Cowboys from Hell', year: '1990', note: 'Groove-metal reinvention and iconic riffs' },
+          { title: 'Vulgar Display of Power', year: '1992', note: 'Defining, uncompromising heavy metal classic' },
+          { title: 'Far Beyond Driven', year: '1994', note: 'Heavier, sludge-inflected #1 metal album' },
+          { title: 'The Great Southern Trendkill', year: '1996', note: 'Raw, dark, and ferocious' },
+          { title: 'Reinventing the Steel', year: '2000', note: 'High-octane final studio album' },
+        ],
+      },
+      'creed': {
+        summary: 'Anthemic late-90s post-grunge marked by Mark Tremonti\'s soaring guitar leads and stadium-sized hooks.',
+        albums: [
+          { title: 'My Own Prison', year: '1997', note: 'Gritty, brooding post-grunge debut' },
+          { title: 'Human Clay', year: '1999', note: 'Breakthrough record ("Higher", "With Arms Wide Open")' },
+          { title: 'Weathered', year: '2001', note: 'Heavier riffs and dramatic rock anthems' },
+          { title: 'Full Circle', year: '2009', note: 'Reunion album with sharper metal-edged guitar work' },
+        ],
+      },
+      'alice-in-chains': {
+        summary: 'Seattle grunge and sludge-metal icons known for haunting dual vocal harmonies and heavy, brooding riffs.',
+        albums: [
+          { title: 'Facelift', year: '1990', note: 'Heavy Seattle debut ("Man in the Box")' },
+          { title: 'Dirt', year: '1992', note: 'Landmark dark grunge and alt-metal masterpiece' },
+          { title: 'Jar of Flies', year: '1994', note: 'Haunting, acoustic-driven EP masterpiece' },
+          { title: 'Alice in Chains', year: '1995', note: 'Raw, hypnotic self-titled record' },
+          { title: 'MTV Unplugged', year: '1996', note: 'Legendary intimate acoustic live set' },
+          { title: 'Black Gives Way to Blue', year: '2009', note: 'Powerful, emotional comeback album' },
+        ],
+      },
     };
 
     const GENRE_ACCENTS = {
       'Progressive Rock & Metal': '#4a6fa5',
       'Post-Metal & Atmospheric': '#6f608a',
+      'Alternative Rock & Grunge': '#5a7a5c',
+      'Heavy & Groove Metal': '#9e4747',
       'Industrial & Electronic': '#3f7a7c',
       'Classic Rock': '#b36a3c',
       'Southern & Blues Rock': '#8c6d43',
@@ -1699,31 +1848,52 @@
       toast: document.getElementById('toast'),
     };
 
+    function loadDeletedIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_DELETED);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch (_) {
+        return new Set();
+      }
+    }
+
+    function saveDeletedIds(set) {
+      try {
+        localStorage.setItem(STORAGE_DELETED, JSON.stringify(Array.from(set)));
+      } catch (_) {}
+    }
+
     function loadItems() {
       try {
-        const rawV2 = localStorage.getItem(STORAGE_KEY);
-        if (rawV2) {
-          const parsed = JSON.parse(rawV2);
-          if (Array.isArray(parsed) && parsed.every((x) => x && typeof x.artist === 'string')) {
-            return parsed;
-          }
-        }
-        // Migrate from v1 if present, preserving user progress & custom entries while adding new defaults
-        const rawV1 = localStorage.getItem(STORAGE_KEY_V1);
-        if (rawV1) {
-          const prev = JSON.parse(rawV1);
-          if (Array.isArray(prev)) {
+        const deletedIds = loadDeletedIds();
+        const raw =
+          localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem(STORAGE_KEY_V2) ||
+          localStorage.getItem(STORAGE_KEY_V1);
+
+        if (raw) {
+          const prev = JSON.parse(raw);
+          if (Array.isArray(prev) && prev.every((x) => x && typeof x.artist === 'string')) {
             const byId = new Map(prev.map((x) => [x.id, x]));
-            const merged = DEFAULT_ITEMS.map((def) => {
+            const merged = [];
+
+            for (const def of DEFAULT_ITEMS) {
+              if (deletedIds.has(def.id)) continue;
               const old = byId.get(def.id);
-              if (!old) return { ...def };
-              return {
-                ...def,
-                listened: Boolean(old.listened),
-                note: old.note || def.note,
-                dateAdded: old.dateAdded || def.dateAdded,
-              };
-            });
+              if (!old) {
+                merged.push({ ...def });
+              } else {
+                merged.push({
+                  ...def,
+                  listened: Boolean(old.listened),
+                  note: old.note || def.note,
+                  dateAdded: old.dateAdded || def.dateAdded,
+                });
+              }
+            }
+
             const defaultIds = new Set(DEFAULT_ITEMS.map((d) => d.id));
             for (const old of prev) {
               if (old && old.id && !defaultIds.has(old.id)) {
@@ -1733,6 +1903,7 @@
                 });
               }
             }
+
             localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
             return merged;
           }
@@ -2174,6 +2345,11 @@
     function removeItem(id) {
       const item = state.items.find((x) => x.id === id);
       if (!item) return;
+      if (DEFAULT_ITEMS.some((d) => d.id === id)) {
+        const deleted = loadDeletedIds();
+        deleted.add(id);
+        saveDeletedIds(deleted);
+      }
       state.items = state.items.filter((x) => x.id !== id);
       if (state.detailItemId === id) closeDetailModal();
       saveItems();
@@ -2709,6 +2885,7 @@
     });
 
     els.btnResetList.addEventListener('click', () => {
+      saveDeletedIds(new Set());
       state.items = DEFAULT_ITEMS.map((item) => ({ ...item }));
       saveItems();
       state.activeGenre = 'all';
