@@ -1,0 +1,3721 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Philosophy — Final Review Guide</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ascendo:theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme =
+          saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --surface-2: #efeee8;
+      --surface-hover: #eae8e1;
+      --ink: #141413;
+      --ink-muted: #686762;
+      --ink-faint: #96948d;
+      --border: #e5e4dc;
+      --border-strong: #d0cec5;
+      --accent: #8c6d43;
+      --accent-wash: rgba(140, 109, 67, 0.11);
+
+      --mod-1: #4a6fa5;
+      --mod-2: #6f608a;
+      --mod-3: #b36a3c;
+      --mod-4: #3f7a7c;
+
+      --need: #b5453d;
+      --need-wash: rgba(181, 69, 61, 0.12);
+      --learn: #a67c32;
+      --learn-wash: rgba(166, 124, 50, 0.13);
+      --master: #3c6e47;
+      --master-wash: rgba(60, 110, 71, 0.12);
+
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-pop: 0 20px 56px -14px rgba(20, 20, 19, 0.18), 0 0 0 1px var(--border);
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0c0c0b;
+      --surface: #141413;
+      --surface-2: #1a1a18;
+      --surface-hover: #21211e;
+      --ink: #f1f0ec;
+      --ink-muted: #989790;
+      --ink-faint: #676660;
+      --border: #252522;
+      --border-strong: #383833;
+      --accent: #d6b88d;
+      --accent-wash: rgba(214, 184, 141, 0.13);
+
+      --mod-1: #7ca4dc;
+      --mod-2: #a896c8;
+      --mod-3: #d99568;
+      --mod-4: #6db3b5;
+
+      --need: #e07a74;
+      --need-wash: rgba(224, 122, 116, 0.14);
+      --learn: #e0b96e;
+      --learn-wash: rgba(224, 185, 110, 0.14);
+      --master: #7ec28b;
+      --master-wash: rgba(126, 194, 139, 0.14);
+
+      --shadow-pop: 0 24px 64px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--border-strong);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease);
+    }
+
+    ::selection { background: var(--accent-wash); color: var(--ink); }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { background: none; border: 0; padding: 0; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    [hidden] { display: none !important; }
+
+    /* ========================================================================
+       App Shell: Sidebar + Main
+       ======================================================================== */
+
+    .shell {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      min-height: 100dvh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 18px 14px 16px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 40;
+    }
+
+    .sb-head {
+      padding: 2px 6px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sb-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 4px;
+    }
+
+    .sb-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .sb-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .sb-title em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.12em;
+      color: var(--accent);
+    }
+
+    .sb-progress {
+      margin-top: 10px;
+    }
+
+    .sb-prog-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .prog-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .prog-seg-master { background: var(--master); transition: width 260ms var(--ease); }
+    .prog-seg-learn { background: var(--learn); transition: width 260ms var(--ease); }
+    .prog-seg-need { background: var(--need); transition: width 260ms var(--ease); }
+
+    .sb-group-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      padding: 0 8px;
+      margin: 4px 0 4px;
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 450;
+      color: var(--ink-muted);
+      text-align: left;
+      transition: background-color 130ms var(--ease), color 130ms var(--ease);
+    }
+
+    .nav-btn:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .nav-btn.is-active {
+      color: var(--ink);
+      background: var(--surface-2);
+      font-weight: 550;
+      box-shadow: inset 2px 0 0 var(--accent);
+    }
+
+    .nav-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .nav-count {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-faint);
+      flex-shrink: 0;
+    }
+
+    .sb-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sb-foot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* ========================================================================
+       Top Control Bar & Main Area
+       ======================================================================== */
+
+    .main-wrap {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 190px;
+      max-width: 420px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-faint);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 33px;
+      padding: 0 28px 0 31px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 140ms var(--ease);
+    }
+
+    .search-input:focus { border-color: var(--border-strong); }
+    .search-input::placeholder { color: var(--ink-faint); }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-faint);
+    }
+    .search-clear:hover { color: var(--ink); background: var(--surface-hover); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: all 130ms var(--ease);
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .btn.is-active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .btn-primary:hover {
+      opacity: 0.88;
+      color: var(--bg);
+    }
+
+    .btn-icon {
+      width: 32px;
+      padding: 0;
+    }
+
+    .topic-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 1px;
+    }
+    .topic-strip::-webkit-scrollbar { display: none; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: all 130ms var(--ease);
+    }
+    .pill:hover { color: var(--ink); border-color: var(--border-strong); }
+    .pill.is-active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Main content container */
+
+    .content {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 22px 72px;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 550;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .section-title em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.1em;
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    /* ========================================================================
+       Dashboard View
+       ======================================================================== */
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 6px;
+    }
+
+    .stat-val {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .stat-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .panel {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .panel-title {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mod-progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mod-row-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: border-color 130ms var(--ease), background-color 130ms var(--ease);
+    }
+
+    .mod-row-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .mod-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 550;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .qa-card {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-align: left;
+      transition: border-color 130ms var(--ease), background-color 130ms var(--ease);
+    }
+    .qa-card:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+    .qa-card-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+    .qa-card-sub { font-size: 11.5px; color: var(--ink-muted); }
+
+    .weak-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .weak-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      text-align: left;
+    }
+    .weak-item:hover { border-color: var(--border-strong); }
+
+    /* ========================================================================
+       Mastery Badges & Controls
+       ======================================================================== */
+
+    .mastery-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .m-btn {
+      padding: 3px 7px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      transition: all 120ms var(--ease);
+    }
+    .m-btn:hover { color: var(--ink); }
+    .m-btn.is-active[data-state="need"] { background: var(--need-wash); color: var(--need); font-weight: 600; }
+    .m-btn.is-active[data-state="learning"] { background: var(--learn-wash); color: var(--learn); font-weight: 600; }
+    .m-btn.is-active[data-state="mastered"] { background: var(--master-wash); color: var(--master); font-weight: 600; }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .status-dot.is-need { background: var(--need); }
+    .status-dot.is-learning { background: var(--learn); }
+    .status-dot.is-mastered { background: var(--master); }
+
+    /* ========================================================================
+       Vocabulary Lab (Flashcards, Match Mode, Glossary)
+       ======================================================================== */
+
+    .subtabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subtab-pills {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .subtab-btn {
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: all 130ms var(--ease);
+    }
+    .subtab-btn:hover { color: var(--ink); }
+    .subtab-btn.is-active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+
+    /* Flashcard Stage */
+
+    .fc-stage {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .fc-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .flashcard {
+      position: relative;
+      min-height: 310px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 150ms var(--ease), transform 150ms var(--ease);
+    }
+
+    .flashcard:hover { border-color: var(--border-strong); }
+
+    .fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .fc-center {
+      margin: 24px 0;
+    }
+
+    .fc-term {
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 0 0 8px;
+    }
+
+    .fc-thinker {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 19px;
+      color: var(--accent);
+    }
+
+    .fc-def {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+
+    .fc-why {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border-left: 2.5px solid var(--accent);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .fc-why strong { color: var(--ink); font-weight: 600; }
+
+    .fc-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+
+    .fc-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Match Mode */
+
+    .match-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 14px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.45;
+      transition: all 140ms var(--ease);
+    }
+
+    .match-card:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .match-card.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-wash);
+      color: var(--ink);
+    }
+
+    .match-card.is-matched {
+      border-color: var(--master);
+      background: var(--master-wash);
+      color: var(--master);
+      opacity: 0.7;
+      cursor: default;
+    }
+
+    .match-card.is-wrong {
+      border-color: var(--need);
+      background: var(--need-wash);
+      animation: shake 260ms ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Glossary List */
+
+    .vocab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vocab-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .vocab-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .vocab-term-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vocab-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+
+    .vocab-name {
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .vocab-thinker-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .vocab-def {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .vocab-why {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* ========================================================================
+       Review Questions (40 Accordions + Blur-to-Reveal + Linked Terms)
+       ======================================================================== */
+
+    .module-block {
+      margin-bottom: 34px;
+    }
+
+    .module-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .module-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .q-card {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color 140ms var(--ease);
+    }
+
+    .q-card.is-open { border-color: var(--border-strong); }
+
+    .q-trigger {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 15px;
+      text-align: left;
+      transition: background-color 130ms var(--ease);
+    }
+
+    .q-trigger:hover { background: var(--surface-hover); }
+
+    .q-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-faint);
+    }
+
+    .q-title {
+      font-size: 14.5px;
+      font-weight: 550;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .q-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-chev {
+      color: var(--ink-faint);
+      transition: transform 160ms var(--ease);
+    }
+    .q-card.is-open .q-chev { transform: rotate(90deg); }
+
+    .q-body {
+      border-top: 1px solid var(--border);
+      padding: 15px 18px 16px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-answer-wrap {
+      position: relative;
+      border-radius: var(--radius-sm);
+    }
+
+    .q-answer ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .q-answer li {
+      font-size: 13.75px;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
+    .q-answer strong { font-weight: 600; }
+
+    /* Blur-to-Reveal Cram Mode */
+
+    body.is-blur-mode .blur-target {
+      filter: blur(7px);
+      user-select: none;
+      cursor: pointer;
+      transition: filter 180ms var(--ease);
+    }
+
+    body.is-blur-mode .blur-target.is-revealed {
+      filter: none;
+      user-select: auto;
+      cursor: auto;
+    }
+
+    .blur-hint {
+      display: none;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    body.is-blur-mode .blur-hint { display: block; }
+    body.is-blur-mode .blur-target.is-revealed ~ .blur-hint,
+    body.is-blur-mode .is-revealed-wrap .blur-hint { display: none; }
+
+    .hook-box {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 2.5px solid var(--accent);
+      font-size: 12.75px;
+      color: var(--ink-muted);
+    }
+    .hook-box strong { color: var(--ink); }
+
+    .five-ways-details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      padding: 8px 12px;
+    }
+    .five-ways-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent);
+      user-select: none;
+    }
+    .five-ways-details ol {
+      margin: 10px 0 4px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+    }
+
+    .q-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .term-links {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .term-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-wash);
+      border: 1px solid transparent;
+      transition: border-color 120ms var(--ease);
+    }
+    .term-chip:hover { border-color: var(--accent); }
+
+    /* ========================================================================
+       Comparison Tables
+       ======================================================================== */
+
+    .comp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .comp-card {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .comp-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .comp-head h3 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .comp-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table.comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .comp-table th,
+    .comp-table td {
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comp-table tr:last-child td { border-bottom: 0; }
+
+    .comp-table th {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      background: var(--bg);
+    }
+
+    .comp-table td:first-child {
+      font-weight: 600;
+      color: var(--ink);
+      width: 22%;
+      min-width: 130px;
+    }
+
+    /* ========================================================================
+       Quick Quiz Generator
+       ======================================================================== */
+
+    .quiz-config {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 18px;
+    }
+
+    .cfg-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .cfg-field label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-faint);
+    }
+    .cfg-field select {
+      height: 34px;
+      padding: 0 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 13px;
+    }
+
+    .quiz-card {
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .quiz-prompt {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      margin: 10px 0 18px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.45;
+      transition: all 130ms var(--ease);
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-hover); }
+    .quiz-opt.is-correct { border-color: var(--master); background: var(--master-wash); color: var(--ink); }
+    .quiz-opt.is-wrong { border-color: var(--need); background: var(--need-wash); color: var(--ink); }
+
+    .sa-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 13.5px;
+      resize: vertical;
+      outline: none;
+    }
+    .sa-textarea:focus { border-color: var(--ink); }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    /* ========================================================================
+       Term Tooltip Modal
+       ======================================================================== */
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(12, 12, 11, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    .term-pop {
+      width: 100%;
+      max-width: 460px;
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-pop);
+    }
+
+    .term-pop-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .term-pop-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .empty-box {
+      padding: 32px 16px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border);
+      text-align: center;
+      color: var(--ink-faint);
+      font-size: 13.5px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 140;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    /* ========================================================================
+       Responsive
+       ======================================================================== */
+
+    @media (max-width: 920px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 268px;
+        transform: translateX(-100%);
+        transition: transform 200ms var(--ease);
+        box-shadow: var(--shadow-pop);
+      }
+      .sidebar.is-open { transform: translateX(0); }
+      .mobile-menu-btn { display: inline-flex; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dash-grid { grid-template-columns: 1fr; }
+      .quiz-config { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 10px 14px; }
+      .content { padding: 20px 14px 64px; }
+      .match-grid { grid-template-columns: 1fr; }
+      .quick-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Study guide navigation">
+      <div class="sb-head">
+        <div class="sb-kicker">
+          <span class="sb-dot" aria-hidden="true"></span>
+          <span>StudyOS · Finals Prep</span>
+        </div>
+        <h1 class="sb-title">Philosophy <em>Final</em></h1>
+        <div class="sb-progress">
+          <div class="sb-prog-meta">
+            <span id="sb-prog-label">0 / 85 mastered</span>
+            <span id="sb-prog-pct">0%</span>
+          </div>
+          <div class="prog-track" aria-hidden="true">
+            <div class="prog-seg-master" id="sb-seg-master" style="width:0%"></div>
+            <div class="prog-seg-learn" id="sb-seg-learn" style="width:0%"></div>
+            <div class="prog-seg-need" id="sb-seg-need" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sb-group-label">Study Modes</div>
+        <nav class="sb-nav" id="main-nav">
+          <button class="nav-btn is-active" type="button" data-nav="dashboard">
+            <span class="nav-left"><span>Dashboard</span></span>
+            <span class="nav-count" id="nav-dash-pct">0%</span>
+          </button>
+          <button class="nav-btn" type="button" data-nav="vocab">
+            <span class="nav-left"><span>Vocabulary Lab</span></span>
+            <span class="nav-count">45</span>
+          </button>
+          <button class="nav-btn" type="button" data-nav="questions">
+            <span class="nav-left"><span>Review Guide</span></span>
+            <span class="nav-count">40</span>
+          </button>
+          <button class="nav-btn" type="button" data-nav="comparisons">
+            <span class="nav-left"><span>Comparison Tables</span></span>
+            <span class="nav-count">6</span>
+          </button>
+          <button class="nav-btn" type="button" data-nav="quiz">
+            <span class="nav-left"><span>Quick Quiz</span></span>
+            <span class="nav-count">Drill</span>
+          </button>
+        </nav>
+      </div>
+
+      <div>
+        <div class="sb-group-label">Review Modules</div>
+        <nav class="sb-nav" id="mod-nav">
+          <button class="nav-btn" type="button" data-jump-mod="m1">
+            <span class="nav-left"><span class="dot" style="background:var(--mod-1)"></span><span>1. Foundations &amp; Creation</span></span>
+            <span class="nav-count">Q1–12</span>
+          </button>
+          <button class="nav-btn" type="button" data-jump-mod="m2">
+            <span class="nav-left"><span class="dot" style="background:var(--mod-2)"></span><span>2. Time &amp; Epistemology</span></span>
+            <span class="nav-count">Q13–22</span>
+          </button>
+          <button class="nav-btn" type="button" data-jump-mod="m3">
+            <span class="nav-left"><span class="dot" style="background:var(--mod-3)"></span><span>3. God &amp; Problem of Evil</span></span>
+            <span class="nav-count">Q23–31</span>
+          </button>
+          <button class="nav-btn" type="button" data-jump-mod="m4">
+            <span class="nav-left"><span class="dot" style="background:var(--mod-4)"></span><span>4. Death &amp; Immortality</span></span>
+            <span class="nav-count">Q32–40</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sb-foot">
+        <div class="sb-foot-row">
+          <button class="btn" id="btn-theme" type="button" style="flex:1">Toggle theme</button>
+          <button class="btn" id="btn-reset" type="button" title="Reset all mastery progress">Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-row">
+          <button class="mobile-menu-btn" id="btn-mobile-menu" type="button" aria-label="Open navigation">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="search-input" id="search-input" type="search" placeholder="Search 45 terms &amp; 40 questions (e.g. aseity, Timaeus, Stoics)…" autocomplete="off">
+            <button class="search-clear" id="btn-clear-search" type="button" hidden aria-label="Clear search">×</button>
+          </div>
+
+          <div class="topbar-actions">
+            <button class="btn" id="btn-blur" type="button" title="Blur answers to test recall (B)">
+              <span>Blur-to-Reveal</span>
+            </button>
+            <select class="btn" id="status-filter" aria-label="Filter by mastery status">
+              <option value="all">All statuses</option>
+              <option value="need">Need Review</option>
+              <option value="learning">Learning</option>
+              <option value="mastered">Mastered</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="topic-strip" id="topic-strip" role="tablist" aria-label="Filter by topic"></div>
+      </header>
+
+      <main class="content" id="content"></main>
+    </div>
+  </div>
+
+  <!-- Linked Vocab Tooltip Modal -->
+  <div class="backdrop" id="term-backdrop" hidden>
+    <div class="term-pop" role="dialog" aria-modal="true" aria-labelledby="term-pop-title">
+      <div class="term-pop-head">
+        <div>
+          <div class="section-kicker" id="term-pop-meta" style="margin-bottom:4px"></div>
+          <h3 class="term-pop-title" id="term-pop-title"></h3>
+        </div>
+        <button class="btn btn-icon" id="btn-close-term" type="button" aria-label="Close">×</button>
+      </div>
+      <p class="fc-def" id="term-pop-def" style="font-size:14px"></p>
+      <div class="fc-why" id="term-pop-why"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    const STORAGE_PROGRESS = 'ascendo:philosophy-final:v1';
+
+    const TOPICS = [
+      { id: 'all', label: 'All Topics', color: 'var(--accent)' },
+      { id: 'ancient', label: 'Ancient Philosophy', color: 'var(--mod-1)' },
+      { id: 'creation', label: 'Creation & Natural Theology', color: 'var(--mod-1)' },
+      { id: 'time', label: 'Augustine & Time', color: 'var(--mod-2)' },
+      { id: 'epistemology', label: 'Epistemology', color: 'var(--mod-2)' },
+      { id: 'god-evil', label: 'Arguments for God & Evil', color: 'var(--mod-3)' },
+      { id: 'death', label: 'Death & Afterlife', color: 'var(--mod-4)' },
+    ];
+
+    const MODULES = [
+      { id: 'm1', num: '01', title: 'Foundations, Socrates & Creation', color: 'var(--mod-1)', range: 'Q1–Q12' },
+      { id: 'm2', num: '02', title: 'Time, Eternity & Epistemology', color: 'var(--mod-2)', range: 'Q13–Q22' },
+      { id: 'm3', num: '03', title: 'Arguments for God, Theology & The Problem of Evil', color: 'var(--mod-3)', range: 'Q23–Q31' },
+      { id: 'm4', num: '04', title: 'Death, Dying & Immortality', color: 'var(--mod-4)', range: 'Q32–Q40' },
+    ];
+
+    const VOCAB = [
+      {
+        id: 'philosophy',
+        num: 1,
+        term: 'philosophy',
+        topic: 'ancient',
+        thinker: 'Ancient Greece (Socrates, Plato, Aristotle)',
+        def: 'Literally "love of wisdom" (philosophia); the disciplined use of human reason, logic, and critical inquiry to investigate ultimate questions of reality, knowledge, morality, and meaning.',
+        why: 'Sets the baseline contrast with theology: philosophy begins with reason and experience rather than accepting divine revelation as a starting premise.',
+      },
+      {
+        id: 'socrates',
+        num: 2,
+        term: 'Socrates',
+        topic: 'ancient',
+        thinker: 'Classical Athens (470–399 BCE)',
+        def: 'Foundational Greek philosopher who wrote nothing himself (known primarily through Plato), spent his life questioning Athenians about virtue and justice, and accepted execution by hemlock rather than abandon his principles.',
+        why: 'Models intellectual humility ("knowing that you do not know") and moral integrity—refusing to escape prison because breaking the law would contradict his life\'s teaching.',
+      },
+      {
+        id: 'oracle-at-delphi',
+        num: 3,
+        term: 'Oracle at Delphi',
+        topic: 'ancient',
+        thinker: 'Socrates / Plato\'s Apology',
+        def: 'The revered shrine of Apollo at Delphi that declared no one was wiser than Socrates, prompting him to question politicians, poets, and craftsmen across Athens.',
+        why: 'Socrates discovered the Oracle meant he was wisest only because he recognized the limits of his own knowledge, whereas others falsely assumed they knew what they did not.',
+      },
+      {
+        id: 'aristotle',
+        num: 4,
+        term: 'Aristotle',
+        topic: 'ancient',
+        thinker: 'Classical Athens (384–322 BCE)',
+        def: 'Plato\'s most famous student who emphasized empirical observation, formal logic, and teleology (purpose), and argued for an eternal universe kept in motion by an Unmoved Mover.',
+        why: 'Directly contrasted with Genesis on both ontology (eternal cosmos vs. created ex nihilo) and epistemology (reason/observation vs. divine revelation), and deeply shaped Aquinas.',
+      },
+      {
+        id: 'socratic-method',
+        num: 5,
+        term: 'Socratic Method',
+        topic: 'ancient',
+        thinker: 'Socrates',
+        def: 'A dialectical method of cooperative questioning (elenchus) that probes assumptions, tests definitions, and exposes contradictions in order to clear away false certainty and move closer to truth.',
+        why: 'Demonstrates that philosophy is an active, conversational search for truth rather than memorizing rhetoric or accepting unexamined tradition.',
+      },
+      {
+        id: 'unexamined-life',
+        num: 6,
+        term: 'unexamined life',
+        topic: 'ancient',
+        thinker: 'Socrates (Apology)',
+        def: 'A life lived uncritically on autopilot—guided by habit, social conformity, or unchallenged desires without reflecting on truth, virtue, or purpose. Socrates declared it "not worth living."',
+        why: 'Core justification for studying philosophy: what makes human life distinctly valuable is rational reflection and moral self-awareness, not mere biological survival.',
+      },
+      {
+        id: 'ex-nihilo',
+        num: 7,
+        term: 'ex nihilo',
+        topic: 'creation',
+        thinker: 'Christian & Jewish Creation Theology',
+        def: 'Latin for "out of nothing" (creatio ex nihilo); the doctrine that God freely brought the entire universe—matter, space, and time—into existence from absolute nothingness, not by reshaping pre-existing material.',
+        why: 'Sharply separates Biblical creation from both Aristotle (eternal universe) and Plato\'s Timaeus (Demiurge shaping pre-existing chaotic matter).',
+      },
+      {
+        id: 'ontology',
+        num: 8,
+        term: 'ontology',
+        topic: 'creation',
+        thinker: 'Metaphysics / Aristotle / Genesis',
+        def: 'The branch of metaphysics studying the nature of being, existence, and reality—asking what fundamentally exists and how things exist (e.g., necessary vs. contingent, eternal vs. created).',
+        why: 'Key exam distinction: Aristotle and Genesis differ ontologically over whether the universe is eternal and self-existing or contingent and brought into being by God.',
+      },
+      {
+        id: 'epistemology',
+        num: 9,
+        term: 'epistemology',
+        topic: 'epistemology',
+        thinker: 'Descartes, Locke, Berkeley, James',
+        def: 'The branch of philosophy investigating the nature, sources, justification, and limits of human knowledge—asking how we know what we claim to know.',
+        why: 'Unifies Modules 1 and 2: separates Aristotle (reason/observation) from Genesis (revelation), and frames the debate between rationalism, empiricism, and skepticism.',
+      },
+      {
+        id: 'hellenic-world',
+        num: 10,
+        term: 'Hellenic world',
+        topic: 'ancient',
+        thinker: 'Ancient Greece & Mediterranean',
+        def: 'The ancient Greek cultural, linguistic, and intellectual sphere (classical Greece and the wider Hellenistic Mediterranean) characterized by philosophy, polytheism, and rational inquiry.',
+        why: 'Early Christianity grew directly inside the Hellenic world, forcing theologians to decide whether Greek philosophy (Plato, Aristotle) was an ally or a threat to Biblical faith.',
+      },
+      {
+        id: 'natural-theology',
+        num: 11,
+        term: 'natural theology',
+        topic: 'creation',
+        thinker: 'Aquinas, Paley, Barth (critic)',
+        def: 'The attempt to gain knowledge about God\'s existence and attributes through human reason, logic, and observation of nature alone, without relying on Scripture or special revelation.',
+        why: 'Central bridge—and battleground—between philosophy and theology: embraced by Aquinas and Catholic tradition, fiercely rejected by Karl Barth.',
+      },
+      {
+        id: 'timaeus',
+        num: 12,
+        term: 'Timaeus',
+        topic: 'creation',
+        thinker: 'Plato',
+        def: 'Plato\'s cosmological dialogue portraying a benevolent divine craftsman (the Demiurge) who fashions an orderly cosmos out of pre-existing chaotic matter by looking to the eternal Forms as a blueprint.',
+        why: 'Frequently compared to Genesis on exams: both affirm an orderly, purposeful cosmos, but Timaeus lacks creation ex nihilo and makes the Demiurge dependent on eternal Forms and matter.',
+      },
+      {
+        id: 'forms',
+        num: 13,
+        term: 'Form(s)',
+        topic: 'creation',
+        thinker: 'Plato',
+        def: 'In Plato\'s metaphysics, the eternal, unchanging, immaterial, and perfect archetypes or blueprints (e.g., Justice, Circle, Beauty) that physical objects imperfectly imitate.',
+        why: 'Explains how Plato grounds objective truth above the changing physical world—and leads to the pinnacle Form of the Good, which Christian thinkers linked to God.',
+      },
+      {
+        id: 'augustine',
+        num: 14,
+        term: 'Augustine',
+        topic: 'time',
+        thinker: 'St. Augustine of Hippo (354–430 CE)',
+        def: 'Landmark Christian philosopher and bishop (Confessions, City of God) who bridged Neoplatonism and Christianity and developed classic analyses of time, eternity, evil as privation, and grace.',
+        why: 'Crucial in Book XI of Confessions: God created time along with the universe and exists timelessly in an eternal present, answering "What was God doing before creation?"',
+      },
+      {
+        id: 'ineffability',
+        num: 15,
+        term: 'ineffability',
+        topic: 'time',
+        thinker: 'Augustine / Classical Theology',
+        def: 'The quality of being too great, transcendent, or beyond finite categories to be fully expressed in human words or concepts.',
+        why: 'Explains why humans struggle to speak accurately about God\'s eternity and nature—our time-bound language always falls short of an infinite, timeless Creator.',
+      },
+      {
+        id: 'general-revelation',
+        num: 16,
+        term: 'general revelation',
+        topic: 'creation',
+        thinker: 'Natural Theology / Two Books',
+        def: 'God\'s universal self-disclosure accessible to all people at all times through the created natural order, human reason, and moral conscience.',
+        why: 'Corresponds to the "Book of Nature" and provides the theological basis for natural theology and for finding partial truth in Greek philosophy.',
+      },
+      {
+        id: 'special-revelation',
+        num: 17,
+        term: 'special revelation',
+        topic: 'creation',
+        thinker: 'Biblical Theology / Barth / Aquinas',
+        def: 'God\'s particular, direct self-disclosure in history to specific people through Scripture, prophets, miracles, and (in Christianity) the Incarnation of Jesus Christ.',
+        why: 'Corresponds to the "Book of Scripture"; supplies redemptive truths (like the Trinity or grace) that reason and nature alone cannot discover.',
+      },
+      {
+        id: 'manicheans',
+        num: 18,
+        term: 'Manicheans',
+        topic: 'time',
+        thinker: 'Augustine (former adherent)',
+        def: 'Followers of Manichaeism, a dualistic ancient religion teaching an eternal cosmic struggle between two equal, rival substances: Light (good spirit) and Darkness (evil matter).',
+        why: 'Augustine rejected Manichaeism after realizing evil is not a co-equal created substance, and he answered their mocking question ("What was God doing before creation?") in Book XI.',
+      },
+      {
+        id: 'anthropomorphic',
+        num: 19,
+        term: 'anthropomorphic',
+        topic: 'time',
+        thinker: 'Theology / Augustine / Philosophy of Religion',
+        def: 'Projecting human physical forms, emotions, limitations, or time-bound experiences onto God or non-human realities.',
+        why: 'A major trap when thinking about eternity: picturing God waiting around in an endless timeline before creating is an anthropomorphic error.',
+      },
+      {
+        id: 'two-books-of-god',
+        num: 20,
+        term: '"Two Books of God"',
+        topic: 'creation',
+        thinker: 'Augustine / Aquinas / Christian Tradition',
+        def: 'The classic theological metaphor stating that God authored two complementary "books": the Book of Nature (general revelation, studied by reason/science) and the Book of Scripture (special revelation, studied by theology).',
+        why: 'Because both books share the same divine Author, genuine truth in philosophy or science cannot ultimately contradict genuine Scriptural truth.',
+      },
+      {
+        id: 'zenos-paradox',
+        num: 21,
+        term: "Zeno's Paradox (Arrow paradox)",
+        topic: 'time',
+        thinker: 'Zeno of Elea (5th c. BCE)',
+        def: 'A paradox arguing that at any single dimensionless instant of time, a flying arrow occupies a space equal to its own length and is motionless—so if time is made of motionless instants, motion appears impossible.',
+        why: 'Exposes how puzzling time, duration, and the "present instant" really are—reinforcing Augustine\'s insight that the present has no extension unless held together in the mind.',
+      },
+      {
+        id: 'self-deception',
+        num: 22,
+        term: 'Self-deception',
+        topic: 'epistemology',
+        thinker: 'Moral Psychology / Epistemology',
+        def: 'The motivated process of convincing oneself of a falsehood—or willfully ignoring uncomfortable evidence—driven by pride, fear, bias, or self-interest.',
+        why: 'Explains why humans resist truth even when evidence is clear (e.g., Socrates\' interlocutors, denying mortality, or adopting convenient relativism).',
+      },
+      {
+        id: 'knowledge',
+        num: 23,
+        term: 'Knowledge',
+        topic: 'epistemology',
+        thinker: 'Plato / Epistemology',
+        def: 'Classically analyzed as "justified true belief"—holding a belief that is actually true AND supported by adequate rational, empirical, or testimonial justification (not a lucky guess).',
+        why: 'Distinguishes genuine knowledge from mere opinion, rumor, or persuasion (rhetoric), and drives every debate in Module 2.',
+      },
+      {
+        id: 'relativism',
+        num: 24,
+        term: 'relativism',
+        topic: 'epistemology',
+        thinker: 'Sophists / Modern Epistemology',
+        def: 'The doctrine that truth, knowledge, or morality is not objective or universal, but varies relative to each individual\'s opinion ("your truth") or cultural framework.',
+        why: 'Classic exam target: appealing because it feels tolerant and avoids conflict, yet self-refuting because claiming "all truth is relative" asserts an absolute truth.',
+      },
+      {
+        id: 'paradox',
+        num: 25,
+        term: 'paradox',
+        topic: 'epistemology',
+        thinker: 'Logic & Philosophy',
+        def: 'A statement, puzzle, or argument that seems self-contradictory or absurd on the surface, yet reveals a deeper truth or uncovers hidden flaws in our ordinary assumptions.',
+        why: 'Used across the course (Zeno\'s Arrow, Socrates\' "I know that I know nothing", Augustine\'s time) to push thinking past superficial common sense.',
+      },
+      {
+        id: 'self-evident-principles',
+        num: 26,
+        term: 'self-evident principles',
+        topic: 'epistemology',
+        thinker: 'Aristotle / Aquinas / Descartes',
+        def: 'Foundational first principles (axioms) whose truth is immediately recognized by reason as soon as their terms are understood, needing no prior proof (e.g., Law of Non-Contradiction).',
+        why: 'Prevents infinite regress and circular reasoning—every logical argument must eventually rest on bedrock truths that do not require further proof.',
+      },
+      {
+        id: 'rationalism',
+        num: 27,
+        term: 'rationalism',
+        topic: 'epistemology',
+        thinker: 'René Descartes, Plato',
+        def: 'The epistemological view that human reason, logical deduction, and innate ideas—rather than the fallible senses—are the primary and most trustworthy foundation for true knowledge.',
+        why: 'Directly contrasted with Locke\'s empiricism: Descartes doubts all sensory data to reach pure rational certainty in Cogito, ergo sum.',
+      },
+      {
+        id: 'skepticism',
+        num: 28,
+        term: 'skepticism',
+        topic: 'epistemology',
+        thinker: 'Descartes (methodical), Russell',
+        def: 'The philosophical attitude that doubts or questions the reliability of our knowledge claims—whether used as a tool to test certainty (Descartes) or as a permanent suspension of belief.',
+        why: 'Drives both Descartes\' radical doubt and Russell\'s 5-Minute Hypothesis, and serves as the foil for William James\'s defense of reasonable faith.',
+      },
+      {
+        id: 'empiricism',
+        num: 29,
+        term: 'empiricism',
+        topic: 'epistemology',
+        thinker: 'John Locke, George Berkeley, Aristotle',
+        def: 'The epistemological position that all knowledge originates from sensory experience and observation—there are no innate ideas pre-loaded in the mind at birth.',
+        why: 'Locke\'s tabula rasa defines modern empiricism, while Berkeley pushes empiricism even further to argue that unperceived matter cannot exist.',
+      },
+      {
+        id: 'circular-reasoning',
+        num: 30,
+        term: 'circular reasoning',
+        topic: 'epistemology',
+        thinker: 'Formal Logic',
+        def: 'A logical fallacy (begging the question / petitio principii) in which an argument assumes the very conclusion it is trying to prove inside its own premises.',
+        why: 'Shows why valid arguments need independent premises or self-evident principles—otherwise an argument merely goes in a useless loop.',
+      },
+      {
+        id: 'logic',
+        num: 31,
+        term: 'logic',
+        topic: 'epistemology',
+        thinker: 'Aristotle / Formal Reasoning',
+        def: 'The formal study of valid reasoning and inference—examining the structural rules by which conclusions genuinely and necessarily follow from premises.',
+        why: 'The core tool of philosophy, contrasted with rhetoric: logic pursues truth and sound validity regardless of emotional appeal.',
+      },
+      {
+        id: 'rhetoric',
+        num: 32,
+        term: 'rhetoric',
+        topic: 'ancient',
+        thinker: 'Sophists / Aristotle / Socrates',
+        def: 'The art of persuasive speaking or writing aimed at winning over an audience, often relying on style, emotion, or charisma rather than rigorous logical proof.',
+        why: 'Socrates criticized Sophists for using rhetoric to make weaker arguments appear stronger, prioritizing persuasion and victory over truth.',
+      },
+      {
+        id: 'tabula-rasa',
+        num: 33,
+        term: 'tabula rasa',
+        topic: 'epistemology',
+        thinker: 'John Locke',
+        def: 'Latin for "blank slate"; Locke\'s core empiricist metaphor claiming the human mind at birth contains no innate ideas and is written upon solely by sensory experience and reflection.',
+        why: 'Directly refutes rationalist innate ideas (Plato, Descartes) and anchors Locke\'s theory of how simple sensations combine into complex knowledge.',
+      },
+      {
+        id: 'idea',
+        num: 34,
+        term: 'idea',
+        topic: 'epistemology',
+        thinker: 'Descartes, Locke, Berkeley',
+        def: 'In early modern epistemology, any immediate object of awareness or thought in the mind—ranging from sensory impressions (colors, sounds) to memories and abstract concepts.',
+        why: 'Crucial for Locke (ideas come from sensation and reflection) and Berkeley (physical objects just ARE bundles of perceived ideas in minds).',
+      },
+      {
+        id: 'precursive-faith',
+        num: 35,
+        term: 'precursive faith',
+        topic: 'epistemology',
+        thinker: 'William James',
+        def: 'A forward-looking trust or belief adopted BEFORE decisive proof exists, where the very act of trusting helps bring the desired truth or relationship into reality.',
+        why: 'Heart of James\'s "leap of faith": in cases like jumping a chasm or building a friendship, refusing to believe until you have proof guarantees failure.',
+      },
+      {
+        id: 'aseity',
+        num: 36,
+        term: 'aseity (aesity)',
+        topic: 'god-evil',
+        thinker: 'Classical Theism / Anselm / Aquinas',
+        def: 'From Latin a se ("from itself"; also spelled "aesity" on some review sheets): God\'s absolute self-existence and independence—God exists by His own nature, depends on nothing outside Himself, and sustains all else.',
+        why: 'Foundational attribute of classical theism (Anselm\'s necessary being, Aquinas\'s Third Way) and directly challenged by process theology.',
+      },
+      {
+        id: 'theism',
+        num: 37,
+        term: 'theism',
+        topic: 'god-evil',
+        thinker: 'Classical Philosophy of Religion',
+        def: 'Belief in the existence of a personal, supreme God who created, sustains, and actively relates to the universe—typically characterized in Western thought as omnipotent, omniscient, and omnibenevolent.',
+        why: 'Defines the worldview defended by Anselm, Aquinas, and James, and directly scrutinized by the Problem of Evil.',
+      },
+      {
+        id: 'atheism',
+        num: 38,
+        term: 'atheism',
+        topic: 'god-evil',
+        thinker: 'Philosophy of Religion',
+        def: 'The rejection of belief in the existence of God or any deities—either as the active assertion that no God exists ("strong atheism") or the absence of theistic belief.',
+        why: 'Stands as the direct counterpoint to theism; often invokes the Problem of Evil and the Silence Argument as major objections.',
+      },
+      {
+        id: 'agnosticism',
+        num: 39,
+        term: 'agnosticism',
+        topic: 'god-evil',
+        thinker: 'T.H. Huxley / Philosophy of Religion',
+        def: 'The view that the existence or nature of God is currently unknown or inherently unknowable by human reason, refraining from both affirming theism and asserting atheism.',
+        why: 'Illustrates an epistemological stance (what we can know) rather than an ontological claim, though William James notes that in practice suspension acts like a non-theistic choice.',
+      },
+      {
+        id: 'polytheism',
+        num: 40,
+        term: 'polytheism',
+        topic: 'god-evil',
+        thinker: 'Hellenic World / Ancient Religions',
+        def: 'Belief in and worship of multiple distinct gods or deities, often possessing limited domains, competing wills, and human-like (anthropomorphic) passions.',
+        why: 'Defines the religious backdrop of ancient Greece against which both Greek philosophers and Biblical monotheism stood in sharp relief.',
+      },
+      {
+        id: 'monotheism',
+        num: 41,
+        term: 'monotheism',
+        topic: 'god-evil',
+        thinker: 'Judaism, Christianity, Islam',
+        def: 'Belief in the existence of one single, supreme, transcendent Creator God who is the sole ultimate source of reality, order, and moral goodness.',
+        why: 'Raises the distinct philosophical questions of Modules 1–3: creation ex nihilo, divine aseity, and the Problem of Evil (if one all-good God rules all, why does evil exist?).',
+      },
+      {
+        id: 'watchmaker-analogy',
+        num: 42,
+        term: 'Watchmaker analogy',
+        topic: 'god-evil',
+        thinker: 'William Paley (1802)',
+        def: 'A classic teleological (design) argument for God: just as finding a complex, purposeful pocket watch on a heath implies an intelligent watchmaker rather than chance, the intricate order of nature implies a divine Designer.',
+        why: 'Classic example of natural theology—connects closely to Aquinas\'s Fifth Way (governance/design) and invites critiques from Hume and Darwinian evolution.',
+      },
+      {
+        id: 'cryonics',
+        num: 43,
+        term: 'Cryonics',
+        topic: 'death',
+        thinker: 'Modern Science / Immortality Debates',
+        def: 'The low-temperature preservation (vitrification/freezing) of legally dead human bodies or brains in the hope that future medical technology will eventually revive and cure them.',
+        why: 'Prime modern example of pursuing "scientific immortality" to overcome the fear of death and annihilation through technology rather than religion.',
+      },
+      {
+        id: 'innate-desire',
+        num: 44,
+        term: 'innate desire',
+        topic: 'death',
+        thinker: 'Augustine, Aquinas, C.S. Lewis',
+        def: 'A deep, universal, built-in human longing—such as the hunger for lasting meaning, perfect justice, or survival beyond death—argued to point toward a real object capable of fulfilling it.',
+        why: 'Just as hunger implies food exists, some philosophers argue our innate desire for eternity hints that human beings are oriented toward more than temporary biological life.',
+      },
+      {
+        id: 'soul',
+        num: 45,
+        term: 'soul',
+        topic: 'death',
+        thinker: 'Plato, Aristotle, Augustine, Aquinas',
+        def: 'The immaterial, enduring essence or animating principle of a living person—associated with rational thought, consciousness, moral identity, and (in Platonic and Christian views) survival after bodily death.',
+        why: 'Central to Module 4: whether human beings have an immaterial soul determines whether personal immortality is possible beyond physical decay.',
+      },
+    ];
+
+    const QUESTIONS = [
+      /* ================= MODULE 1: Foundations, Socrates & Creation ================= */
+      {
+        id: 'q1', num: 1, mod: 'm1', topic: 'ancient',
+        q: 'What are the similarities and differences between philosophy and theology?',
+        bullets: [
+          '<strong>Similarities:</strong> Both ask the same ultimate questions—What is reality? Does God exist? What is human purpose, truth, and moral goodness? Both also use careful <strong>logic</strong> and critical reflection.',
+          '<strong>Difference in starting point / method:</strong> <strong>Philosophy</strong> works "from below," starting with human reason, sensory experience, and logical argument alone without presupposing religious authority.',
+          '<strong>Theology</strong> works "from above," starting with faith and <strong>special revelation</strong> (Scripture, divine self-disclosure, sacred tradition) and using reason to understand and articulate it ("faith seeking understanding").',
+          '<strong>Difference in scope:</strong> Philosophy asks what reason can establish universally; theology incorporates mysteries (e.g., Trinity, grace, incarnation) that go beyond—though not necessarily against—unaided reason.',
+        ],
+        terms: ['philosophy', 'epistemology', 'logic', 'natural-theology', 'special-revelation'],
+        hook: 'Memory Hook: Same big questions, different starting lanes — Philosophy climbs UP by reason; Theology starts from revelation coming DOWN.',
+      },
+      {
+        id: 'q2', num: 2, mod: 'm1', topic: 'ancient',
+        q: 'What is the reason Socrates was executed and why did he refuse to run away?',
+        bullets: [
+          '<strong>Official charges (399 BCE):</strong> Athens convicted Socrates of <strong>impiety</strong> (failing to honor the city\'s traditional gods / introducing new divine things) and <strong>corrupting the youth</strong> (teaching young Athenians to question elders and authority via the Socratic Method).',
+          '<strong>Underlying political tension:</strong> His public questioning humiliated prominent Athenian politicians and intellectuals (triggered after the Oracle at Delphi called him wisest), making powerful enemies.',
+          '<strong>Why he refused to escape (Crito):</strong> When friends offered to bribe the guards, Socrates refused because (1) <strong>two wrongs don\'t make a right</strong>—breaking the law to escape an unjust verdict is still unjust; (2) he had lived under Athens\' laws his whole life (an implicit <strong>social contract</strong>); and (3) fleeing would betray his philosophy and prove his accusers right that he disrespected the city.',
+        ],
+        terms: ['socrates', 'oracle-at-delphi', 'socratic-method', 'rhetoric'],
+        hook: 'Memory Hook: Charges = Impiety + Corrupting Youth. Refusal = Social Contract + Moral Integrity (better to suffer injustice than commit it).',
+      },
+      {
+        id: 'q3', num: 3, mod: 'm1', topic: 'ancient',
+        q: 'Explain what is meant by "The unexamined life is not worth living".',
+        bullets: [
+          'Spoken by Socrates at his trial (Plato\'s <em>Apology</em>) when given the implicit option to stop philosophizing in exchange for his life.',
+          '<strong>Core meaning:</strong> Merely staying alive biologically—chasing wealth, status, comfort, or blindly following social norms without questioning <em>why</em>—falls short of what makes a human life genuinely meaningful.',
+          '<strong>Role of reason & virtue:</strong> Humans are uniquely rational and moral beings; continually examining our beliefs, habits, and values is how we strip away <strong>self-deception</strong> and pursue wisdom and virtue.',
+          'Socrates preferred death over living passively without the freedom to seek truth and improve his soul.',
+        ],
+        terms: ['unexamined-life', 'socrates', 'socratic-method', 'self-deception', 'soul'],
+        hook: 'Memory Hook: Autopilot existence ≠ human flourishing. Examination turns survival into a life of virtue and truth.',
+      },
+      {
+        id: 'q4', num: 4, mod: 'm1', topic: 'creation',
+        q: 'How is Genesis ontologically different from the beginning of the world according to Aristotle?',
+        bullets: [
+          '<strong>Aristotle\'s ontology (Eternal Cosmos):</strong> The universe has <strong>no temporal beginning</strong>; matter and motion have existed eternally. Aristotle\'s "Unmoved Mover" is an impersonal final cause that keeps eternal motion going—not a personal Creator who brings matter into being.',
+          '<strong>Genesis ontology (Creatio ex nihilo):</strong> Only <strong>God</strong> is eternal and self-existent. The universe has a definite beginning and is <strong>contingent</strong>—brought freely into existence <strong>out of nothing (ex nihilo)</strong> by a personal, sovereign Creator.',
+          '<strong>Key contrast:</strong> For Aristotle, matter is co-eternal with the divine; for Genesis, there is an absolute ontological gap between the eternal Creator and finite, created, dependent matter.',
+        ],
+        terms: ['ontology', 'aristotle', 'ex-nihilo', 'aseity', 'monotheism'],
+        hook: 'Memory Hook: Ontology = What exists. Aristotle = Eternal Universe + Unmoved Mover. Genesis = Eternal God ONLY + Universe created ex nihilo.',
+      },
+      {
+        id: 'q5', num: 5, mod: 'm1', topic: 'creation',
+        q: 'What is the epistemological difference between Aristotle and the Genesis story of creation?',
+        bullets: [
+          '<strong>Aristotle\'s epistemology (Reason & Observation):</strong> Starts from empirical observation of the physical world (motion, cause and effect) and uses human <strong>logic</strong> and deduction to reason backward to an eternal cosmos and an Unmoved Mover.',
+          '<strong>Genesis epistemology (Divine Revelation):</strong> Starts from <strong>special revelation</strong>—God disclosing Himself and His creative act directly to humanity through inspired Scripture, received in faith rather than deduced by scientific or philosophical proof.',
+          '<strong>Key contrast:</strong> Aristotle asks "What can human observation and reason conclude?" Genesis declares "What has God revealed about Himself and the meaning of creation?"',
+        ],
+        terms: ['epistemology', 'aristotle', 'empiricism', 'special-revelation', 'general-revelation'],
+        hook: 'Memory Hook: Epistemology = How we know. Aristotle = Bottom-up (observation + logic). Genesis = Top-down (divine revelation).',
+      },
+      {
+        id: 'q6', num: 6, mod: 'm1', topic: 'creation',
+        q: 'Why is natural theology sometimes seen as a controversial field of study?',
+        bullets: [
+          '<strong>Critique from theologians (e.g., Karl Barth):</strong> Fallen human reason is biased and limited; trying to discover God without Scripture risks inventing an <strong>anthropomorphic idol</strong> or reducing the living God of faith to a cold philosophical abstraction ("god of the philosophers").',
+          '<strong>Risk of minimizing grace & special revelation:</strong> Critics worry natural theology implies humans can climb to God on their own, downplaying the necessity of Scripture, faith, and Christ.',
+          '<strong>Critique from skeptics & scientists:</strong> Philosophical arguments from nature (like design or causation) are often accused of being inconclusive, vulnerable to the Problem of Evil, or relying on "God of the gaps" reasoning.',
+        ],
+        terms: ['natural-theology', 'general-revelation', 'special-revelation', 'anthropomorphic'],
+        hook: 'Memory Hook: Attacked from BOTH sides — Theologians fear idols/pride (bypassing grace); Skeptics say nature\'s proofs are inconclusive.',
+      },
+      {
+        id: 'q7', num: 7, mod: 'm1', topic: 'creation',
+        q: 'What were the 2 important questions that must be considered when exploring natural theology?',
+        bullets: [
+          '<strong>1. The Epistemological Question (Possibility):</strong> <em>Can</em> human reason and observation of the natural world genuinely discover real truths about God (His existence or attributes) apart from special revelation?',
+          '<strong>2. The Theological / Sufficiency Question (Limits & Role):</strong> If reason can know something about God through nature, <em>how much</em> can it know, and how should that knowledge relate to <strong>special revelation</strong> (does it serve as a valid bridge/foundation, or does it distort God)?',
+        ],
+        terms: ['natural-theology', 'epistemology', 'general-revelation', 'special-revelation', 'two-books-of-god'],
+        hook: 'Memory Hook: Two Qs = (1) CAN reason reach God? (2) HOW MUCH does it reach & how does it fit with Scripture?',
+      },
+      {
+        id: 'q8', num: 8, mod: 'm1', topic: 'creation',
+        q: 'How did Protestants and Catholics differ in how they responded to similarities found in the creation accounts of the Greeks and Genesis?',
+        bullets: [
+          '<strong>Catholic approach (Continuity & Synthesis):</strong> Generally welcomed parallels between Greek philosophy (Plato, Aristotle) and Genesis as evidence of <strong>general revelation</strong> and valid human reason ("grace perfects nature"; the <strong>Two Books of God</strong>). Thinkers like Augustine and Aquinas saw Greek wisdom as partial preparation (*praeparatio evangelica*) that Christian revelation corrects and completes.',
+          '<strong>Protestant approach (Caution & Discontinuity):</strong> Historically more skeptical (especially in Reformed and Barthian traditions), emphasizing the effects of human sin on reason and <em>Sola Scriptura</em>. They worried blending Greek philosophy with Genesis risked corrupting pure Biblical theology ("Hellenization") by importing pagan assumptions.',
+        ],
+        terms: ['hellenic-world', 'natural-theology', 'general-revelation', 'special-revelation', 'two-books-of-god'],
+        hook: 'Memory Hook: Catholic = "Grace perfects nature" (Greek insights are partial truths). Protestant = "Sola Scriptura" (beware Greek distortion of Scripture).',
+      },
+      {
+        id: 'q9', num: 9, mod: 'm1', topic: 'creation',
+        q: 'Briefly explain the purpose of the Timaeus story.',
+        bullets: [
+          'Plato\'s <em>Timaeus</em> offers a "likely story" (<em>eikos mythos</em>) explaining <strong>how an intelligible, orderly, mathematically harmonious cosmos</strong> came to exist out of raw, disorderly chaos.',
+          'It introduces the <strong>Demiurge</strong> (a benevolent divine craftsman) who looks to the eternal, perfect <strong>Forms</strong> as a blueprint and imposes order, purpose, and beauty onto pre-existing chaotic matter.',
+          '<strong>Philosophical goal:</strong> To show that the universe is not the product of blind chance, but reflects rational design, goodness, and teleological order—bridging Plato\'s eternal world of Forms with the changing physical world.',
+        ],
+        terms: ['timaeus', 'forms', 'hellenic-world', 'ontology'],
+        hook: 'Memory Hook: Timaeus = Plato\'s "likely story" showing the cosmos is rational & purposeful (Demiurge + Forms blueprint + chaotic matter).',
+      },
+      {
+        id: 'q10', num: 10, mod: 'm1', topic: 'creation',
+        q: 'Offer 2 points where Christian theology differs with the way the Timaeus story explains creation.',
+        bullets: [
+          '<strong>1. Creation ex nihilo vs. pre-existing matter:</strong> In the <em>Timaeus</em>, the Demiurge is a craftsman who reshapes <strong>pre-existing eternal chaotic matter</strong>; in Christian theology, God creates matter itself <strong>out of nothing (ex nihilo)</strong>.',
+          '<strong>2. Divine sovereignty & aseity vs. subordination to Forms:</strong> Plato\'s Demiurge is limited by an external blueprint—the eternal <strong>Forms</strong> that exist independently above/outside him—and by stubborn matter. The Christian God is supreme, completely independent (<strong>aseity</strong>), and not bound by any external blueprint or stubborn material.',
+          '<em>(Bonus point)</em> <strong>Personal loving Creator vs. impersonal craftsman:</strong> The Christian God creates freely out of love and enters personal covenant/relationship with creation, whereas the Demiurge acts more like a cosmic artisan.',
+        ],
+        terms: ['timaeus', 'ex-nihilo', 'forms', 'aseity', 'monotheism'],
+        hook: 'Memory Hook: Two huge gaps — (1) No ex nihilo (pre-existing chaos), (2) Demiurge isn\'t supreme (must copy independent Forms).',
+      },
+      {
+        id: 'q11', num: 11, mod: 'm1', topic: 'creation',
+        q: 'What is the Platonic view on creation and matter that is different from the Christian view?',
+        bullets: [
+          '<strong>Platonic view of matter:</strong> Matter is eternal, uncreated, chaotic, and inherently <strong>inferior/resistant to perfection</strong>—the physical world is a flawed shadow of the spiritual Forms, and the body is often treated like a prison for the soul.',
+          '<strong>Christian view of matter:</strong> Matter is created by God <strong>ex nihilo</strong> and explicitly declared <strong>"very good"</strong> (Genesis 1). Physicality is not inherently evil; evil comes from a corruption of the will (privation of good), not from matter itself.',
+          '<strong>Consequence:</strong> Christianity affirms the goodness of embodied life, the Incarnation (God taking flesh), and bodily resurrection—whereas Platonism seeks the soul\'s escape from the material world.',
+        ],
+        terms: ['timaeus', 'forms', 'ex-nihilo', 'manicheans', 'soul'],
+        hook: 'Memory Hook: Plato = Matter is eternal, messy, and inferior (escape the body). Christianity = Matter is created ex nihilo and "very good."',
+      },
+      {
+        id: 'q12', num: 12, mod: 'm1', topic: 'creation',
+        q: 'What is the name for the pinnacle of the forms? How is this related to Christianity?',
+        bullets: [
+          '<strong>Pinnacle of the Forms:</strong> The <strong>Form of the Good</strong> (<em>to agathon</em>)—the supreme Form at the top of Plato\'s hierarchy (symbolized by the Sun in the Allegory of the Cave) that illuminates all other Forms and gives them truth, intelligibility, and being.',
+          '<strong>Relation to Christianity:</strong> Early Christian thinkers (especially <strong>Augustine</strong> and Christian Neoplatonists) saw a remarkable parallel between the Form of the Good and <strong>God</strong>—the supreme source of all existence, truth, and goodness.',
+          '<strong>Key Christian adaptation:</strong> Rather than treating the Forms as an impersonal realm separate from God, Augustine located the Forms as eternal ideas within the <strong>mind of a personal, loving Creator God</strong>.',
+        ],
+        terms: ['forms', 'augustine', 'timaeus', 'monotheism'],
+        hook: 'Memory Hook: Pinnacle = Form of the Good (Plato\'s Sun) → Augustine connects it to God, placing the Forms inside the Divine Mind.',
+      },
+
+      /* ================= MODULE 2: Time, Eternity & Epistemology ================= */
+      {
+        id: 'q13', num: 13, mod: 'm2', topic: 'time',
+        q: "Summarize Augustine's views on time and eternity as presented in Book XI and class discussion.",
+        bullets: [
+          '<strong>Time is created with the universe:</strong> Answering the Manichean taunt ("What was God doing before He made heaven and earth?"), Augustine argues there was <strong>no "before"</strong>—God did not create <em>in</em> time; God created <em>time itself</em> along with changeable creation.',
+          '<strong>God\'s Eternity ≠ endless time:</strong> Eternity is not an infinitely long timeline stretching backward and forward; God exists <strong>outside of time</strong> in a changeless, simultaneous <strong>eternal present</strong> where past, present, and future are all immediately before Him.',
+          '<strong>The puzzle of time (distentio animi):</strong> The past no longer exists, the future does not yet exist, and the present is a razor-thin instant with no length (echoing <strong>Zeno\'s Arrow paradox</strong>). We measure time inside the <strong>human mind/soul</strong> through <em>memory</em> (present of past things), <em>attention</em> (present of present things), and <em>expectation</em> (present of future things).',
+        ],
+        terms: ['augustine', 'manicheans', 'zenos-paradox', 'ex-nihilo', 'ineffability'],
+        hook: 'Memory Hook: Time = created & measured in the mind (Memory / Attention / Expectation). Eternity = God\'s changeless "Eternal Now," NOT a long timeline.',
+      },
+      {
+        id: 'q14', num: 14, mod: 'm2', topic: 'time',
+        q: 'What is it about God that makes it so difficult for humans to comprehend these discussions on time and eternity?',
+        bullets: [
+          '<strong>Transcendence & Ineffability:</strong> God is infinite, timeless, unchanging, and utterly beyond finite human categories—meaning human words and concepts always fall short (<strong>ineffability</strong>).',
+          '<strong>Our time-bound perspective:</strong> Humans are finite creatures who experience reality strictly sequentially (moment by moment, with tensed verbs: <em>was, is, will be</em>). We have zero direct experience of timeless existence.',
+          '<strong>Anthropomorphic habits:</strong> Our imagination automatically pictures God as a bigger human waiting through endless hours—an <strong>anthropomorphic</strong> projection that misleads us whenever we think about divine eternity.',
+        ],
+        terms: ['ineffability', 'anthropomorphic', 'augustine', 'aseity'],
+        hook: 'Memory Hook: Finite, tensed minds trying to picture a timeless, ineffable God fall into anthropomorphic traps.',
+      },
+      {
+        id: 'q15', num: 15, mod: 'm2', topic: 'epistemology',
+        q: 'Describe Bertrand Russell\'s "5 Minute Hypothesis" and explain what he is trying to accomplish.',
+        bullets: [
+          '<strong>The Hypothesis:</strong> Russell proposed that there is <em>no logical impossibility</em> in the idea that the entire universe popped into existence <strong>five minutes ago</strong>, complete with our memories of a past that never happened, worn-down shoes, fossils, and history books.',
+          '<strong>What he is trying to accomplish:</strong> Russell is <strong>not</strong> claiming the world is actually 5 minutes old. Instead, he uses it as a <strong>skeptical thought experiment</strong> to prove that we cannot <em>deductively prove</em> the reality of the past from present evidence alone.',
+          '<strong>Epistemological takeaway:</strong> Even our most basic, commonsense beliefs (like trusting memory and history) cannot achieve airtight mathematical certainty—showing the limits of pure skepticism and our reliance on reasonable, everyday trust/inference.',
+        ],
+        terms: ['skepticism', 'epistemology', 'knowledge', 'paradox'],
+        hook: 'Memory Hook: Not claiming Earth is 5 min old! Proving that even "the past existed" can\'t be deductively proven with 100% logic.',
+      },
+      {
+        id: 'q16', num: 16, mod: 'm2', topic: 'epistemology',
+        q: 'List and define the 2 approaches advocated by William James.',
+        bullets: [
+          'In <em>The Will to Believe</em>, James identifies two distinct, competing epistemological duties/approaches:',
+          '<strong>1. Seek / Know the Truth:</strong> Being open and willing to believe in order to gain vital truths—accepting the risk of sometimes being wrong rather than permanently missing out on truth.',
+          '<strong>2. Avoid / Shun Error:</strong> Exercising strict intellectual caution—withholding belief until airtight, conclusive evidence is available so you never fall for a falsehood.',
+          '<strong>James\'s insight:</strong> Radical skeptics treat "avoid error" as an absolute rule, which is itself a passionate choice. When an option is <strong>live, forced, and momentous</strong> and intellect alone cannot decide it, choosing to seek truth via reasonable faith is rationally justified.',
+        ],
+        terms: ['precursive-faith', 'skepticism', 'epistemology', 'knowledge'],
+        hook: 'Memory Hook: James\'s 2 Duties = (1) KNOW TRUTH (risk error to gain truth) vs. (2) AVOID ERROR (play it safe, risk missing truth).',
+      },
+      {
+        id: 'q17', num: 17, mod: 'm2', topic: 'epistemology',
+        q: 'Offer an example of the "leap of faith" that can be seen in the real world according to James.',
+        bullets: [
+          '<strong>Example 1 — The Alpine Climber (Mountain Chasm):</strong> Imagine being trapped on an icy mountain ledge where the only escape is leaping across a wide crevice. You have no proof you can make it—yet <strong>believing you can jump</strong> gives you the confidence and energy that makes success possible, whereas doubting guarantees you freeze or fall.',
+          '<strong>Example 2 — Friendship & Trust ("Do you like me?"):</strong> If you refuse to be warm and trusting toward a new acquaintance until they prove beyond doubt that they like you, your coldness prevents the friendship from ever forming. Your <strong>precursive faith</strong> (trusting first) helps create the very reality you believe in.',
+          '<strong>Core point:</strong> In everyday human life, some truths only become attainable <em>because</em> you take a leap of trust before having proof.',
+        ],
+        terms: ['precursive-faith', 'epistemology', 'skepticism'],
+        hook: 'Memory Hook: Alpine Jump OR Making a Friend — trusting BEFORE proof actually helps bring the truth into existence (precursive faith).',
+      },
+      {
+        id: 'q18', num: 18, mod: 'm2', topic: 'epistemology',
+        q: "Explain John Locke's views on knowledge.",
+        bullets: [
+          '<strong>Strict Empiricism (Tabula Rasa):</strong> Locke rejected Descartes\' innate ideas, arguing that the human mind at birth is a <strong>blank slate (tabula rasa)</strong>—all knowledge comes solely from experience.',
+          '<strong>Two sources of ideas:</strong> (1) <strong>Sensation</strong> (external sensory input: colors, sounds, textures, shapes) and (2) <strong>Reflection</strong> (observing our own internal mental operations like thinking, doubting, and willing).',
+          '<strong>Simple → Complex Ideas:</strong> The mind passively receives <em>simple ideas</em> from experience, then actively combines, compares, and abstracts them to build <em>complex ideas</em> (like "justice," "gold," or "universe").',
+          '<strong>Primary vs. Secondary Qualities:</strong> Primary qualities (size, shape, solidity, motion) belong to objects themselves; secondary qualities (color, taste, smell, sound) are powers in objects that produce sensations in our minds.',
+        ],
+        terms: ['empiricism', 'tabula-rasa', 'idea', 'epistemology', 'knowledge'],
+        hook: 'Memory Hook: Locke = Blank Slate (Tabula Rasa) → Sensation + Reflection → Simple ideas combine into Complex ideas.',
+      },
+      {
+        id: 'q19', num: 19, mod: 'm2', topic: 'epistemology',
+        q: "Explain René Descartes' views on knowledge.",
+        bullets: [
+          '<strong>Rationalism & Foundationalism:</strong> Descartes sought absolute, unshakable certainty (like mathematics) as the foundation for all knowledge, trusting <strong>human reason</strong> and innate clear-and-distinct ideas over the senses.',
+          '<strong>Method of Radical (Methodical) Doubt:</strong> To find an indubitable bedrock, he systematically doubted everything that could possibly be doubted—sensory illusions, dreaming (maybe I\'m asleep right now?), and even an "evil demon" deceiving him about math.',
+          '<strong>Rebuilding knowledge from reason:</strong> Once he established one undeniable truth (his own thinking existence), he reasoned from clear and distinct ideas—including the innate idea of a perfect, non-deceiving God—to restore confidence in reason and the external world.',
+        ],
+        terms: ['rationalism', 'skepticism', 'self-evident-principles', 'idea', 'epistemology'],
+        hook: 'Memory Hook: Descartes = Methodical Doubt (strip away senses/dreams/evil demon) → Rationalist bedrock → Rebuild with clear & distinct reason.',
+      },
+      {
+        id: 'q20', num: 20, mod: 'm2', topic: 'epistemology',
+        q: "What was Descartes' famous axiom? (What was the first necessary truth he found?) How did he find this truth?",
+        bullets: [
+          '<strong>Famous Axiom:</strong> <em>"Cogito, ergo sum"</em> — <strong>"I think, therefore I am"</strong> (the undeniable, self-evident certainty of his own existence as a thinking thing).',
+          '<strong>How he found it:</strong> Through his <strong>Method of Radical Doubt</strong>. He tried to doubt everything—his senses, his body, whether he was dreaming, even supposing an all-powerful "evil demon" was tricking him about every belief.',
+          '<strong>The breakthrough:</strong> Even if an evil demon deceives him about everything else, <em>he must exist in order to be deceived</em>. The very act of doubting is a form of thinking—so trying to doubt his own existence instantly proves it.',
+        ],
+        terms: ['rationalism', 'skepticism', 'self-evident-principles', 'paradox'],
+        hook: 'Memory Hook: Cogito, ergo sum ("I think, therefore I am") — Doubting IS thinking, and a nonexistent mind can\'t be tricked!',
+      },
+      {
+        id: 'q21', num: 21, mod: 'm2', topic: 'epistemology',
+        q: 'What is relativism? Why is it tempting to many people? What is a major weakness/contradiction in this worldview?',
+        bullets: [
+          '<strong>Definition:</strong> The view that there is no objective, universal truth or morality—truth is simply relative to each person\'s opinion ("true for you, not for me") or cultural group.',
+          '<strong>Why it is tempting:</strong> It feels open-minded, tolerant, and humble; it avoids awkward conflict and hard debates; and it frees individuals from accountability to any inconvenient objective moral standard.',
+          '<strong>Major weakness / contradiction (Self-Refutation):</strong> Relativism defeats itself logically. The statement <em>"All truth is relative"</em> (or "There are no absolute truths") is itself stated as an <strong>absolute, universal truth</strong>—meaning if relativism is true, it is false! Morally, it also leaves no objective ground to condemn real atrocities (like slavery or genocide) as genuinely wrong.',
+        ],
+        terms: ['relativism', 'self-deception', 'logic', 'circular-reasoning', 'paradox'],
+        hook: 'Memory Hook: Tempting = feels tolerant & easy. Fatal flaw = Self-refuting ("There are no absolute truths" is an absolute truth claim!).',
+      },
+      {
+        id: 'q22', num: 22, mod: 'm2', topic: 'epistemology',
+        q: "What was George Berkeley's major insight into the field of epistemology?",
+        bullets: [
+          '<strong>Subjective Idealism (Immaterialism):</strong> Summarized by his motto <em>"Esse est percipi"</em> — <strong>"To be is to be perceived."</strong>',
+          '<strong>Radicalizing Locke\'s empiricism:</strong> Berkeley pointed out a hidden assumption in Locke: we never actually perceive an invisible, unperceived "material substance" hiding behind colors, shapes, and textures—all we EVER directly perceive are <strong>ideas</strong> in a mind.',
+          '<strong>Conclusion:</strong> Unperceived "matter" is a meaningless, unprovable fiction; physical objects are simply collections of perceived ideas. To explain why objects still exist when no human is looking at them (e.g., a tree in an empty quad), Berkeley concluded that <strong>God\'s infinite mind</strong> continuously perceives and sustains all reality.',
+        ],
+        terms: ['empiricism', 'idea', 'epistemology', 'theism'],
+        hook: 'Memory Hook: Berkeley = "Esse est percipi" (To be is to be perceived). No hidden matter—just ideas held steadily in God\'s mind.',
+      },
+    ];
+
+    QUESTIONS.push(
+      /* ================= MODULE 3: Arguments for God, Theology & The Problem of Evil ================= */
+      {
+        id: 'q23', num: 23, mod: 'm3', topic: 'god-evil',
+        q: "Briefly explain Anselm's ontological argument.",
+        bullets: [
+          '<strong>Purely a priori (rational) argument:</strong> St. Anselm (<em>Proslogion</em>, 1078) tries to prove God\'s existence from the very <em>definition/concept</em> of God alone—without appealing to sensory observation.',
+          '<strong>Step 1 (Definition):</strong> God is defined as <em>"that than which nothing greater can be conceived"</em> (the greatest conceivable being).',
+          '<strong>Step 2 (In the mind):</strong> Even the "Fool" (atheist) understands this concept, so God exists at least in the understanding (in the mind).',
+          '<strong>Step 3 (Existence in reality is greater):</strong> Existing in <em>both reality and the mind</em> is greater than existing in the mind alone.',
+          '<strong>Conclusion:</strong> If God existed only in the mind, we could conceive of a still greater being—one that also exists in reality—which contradicts the definition. Therefore, God <strong>must necessarily exist in reality</strong> (pointing to divine <strong>aseity</strong>).',
+        ],
+        terms: ['ontology', 'aseity', 'theism', 'rationalism', 'logic'],
+        hook: 'Memory Hook: "Greatest Conceivable Being" → Existing in reality > existing only in imagination → Contradiction if God doesn\'t exist! (Critiqued later by Gaunilo\'s "perfect island" & Kant: "existence isn\'t a predicate.")',
+      },
+      {
+        id: 'q24', num: 24, mod: 'm3', topic: 'god-evil',
+        q: 'Briefly explain one of Aquinas\' "Five Ways".',
+        bullets: [
+          '<strong>Go-To Exam Answer — The First Way (Argument from Motion / Change):</strong>',
+          '1. <strong>Empirical observation:</strong> Our senses clearly show that things in the world are in motion (changing from potentiality to actuality—e.g., cold wood becoming hot fire).',
+          '2. <strong>Principle of change:</strong> Nothing can change itself from potential to actual; whatever is moved must be moved by <em>something else</em> that is already actual.',
+          '3. <strong>No infinite regress:</strong> A chain of movers cannot go back infinitely, because without a first mover there would be no subsequent movers and no motion happening right now.',
+          '4. <strong>Conclusion:</strong> Therefore, there must be a <strong>First Unmoved Mover</strong>—pure actuality, moved by nothing else—and this everyone understands to be <strong>God</strong>.',
+        ],
+        fiveWays: [
+          '<strong>1st Way — Motion (Change):</strong> Everything in motion is moved by another; no infinite regress → <em>Unmoved Mover</em> (inspired by Aristotle).',
+          '<strong>2nd Way — Efficient Causation:</strong> Nothing causes itself; an infinite chain of causes leaves no first cause → <em>Uncaused First Cause</em>.',
+          '<strong>3rd Way — Contingency &amp; Necessity:</strong> Contingent things can fail to exist; if everything were contingent, nothing would exist now → <em>Necessary Being</em> (self-existent / aseity).',
+          '<strong>4th Way — Gradation of Perfection:</strong> Things show degrees of goodness, truth, and nobility, which implies a maximum standard → <em>Supreme Perfection</em>.',
+          '<strong>5th Way — Governance / Teleology (Design):</strong> Unintelligent natural things consistently act toward purposeful ends, implying guidance by an intelligence (like an arrow shot by an archer) → <em>Intelligent Designer</em>.',
+        ],
+        terms: ['natural-theology', 'aristotle', 'aseity', 'watchmaker-analogy', 'theism'],
+        hook: 'Memory Hook: Aquinas starts from EXPERIENCE (a posteriori) — unlike Anselm! Memorize the 1st Way (Motion → Unmoved Mover) and scan the collapsible Five Ways below.',
+      },
+      {
+        id: 'q25', num: 25, mod: 'm3', topic: 'god-evil',
+        q: 'Why does Karl Barth reject natural theology?',
+        bullets: [
+          '<strong>Famous "Nein!" (1934):</strong> Reformed theologian Karl Barth fiercely rejected natural theology (in debate with Emil Brunner) because human reason is deeply distorted by sin and pride.',
+          '<strong>Danger of idolatry & ideology:</strong> When humans try to build knowledge of God out of nature, culture, history, or philosophy, they end up projecting their own desires and calling it "God." Barth witnessed this directly when "German Christians" fused natural theology with Nazi blood-and-soil ideology.',
+          '<strong>Special revelation alone (Christocentrism):</strong> God is wholly "Other" and cannot be reached by human upward striving; we know God <strong>only</strong> when God freely reveals Himself from above through grace and <strong>Jesus Christ</strong> (Scripture / <strong>special revelation</strong>).',
+        ],
+        terms: ['natural-theology', 'special-revelation', 'general-revelation', 'anthropomorphic'],
+        hook: 'Memory Hook: Barth says "NEIN!" to natural theology — Fallen reason builds idols (like Nazi ideology); God is known ONLY through Christ & grace.',
+      },
+      {
+        id: 'q26', num: 26, mod: 'm3', topic: 'god-evil',
+        q: 'What is process theology?',
+        bullets: [
+          '<strong>Core concept (Alfred North Whitehead &amp; Charles Hartshorne):</strong> A modern theological framework viewing all of reality—including <strong>God</strong>—as dynamic, relational, and continually in a process of becoming rather than static and unchanging.',
+          '<strong>Rejects classical immutability &amp; coercive omnipotence:</strong> Unlike classical theism (which holds God is timeless, unchanging, and all-powerful), process theology holds that God exists <em>in time</em>, changes, experiences genuine suffering with creatures, and grows alongside the unfolding universe.',
+          '<strong>Persuasion, not coercion:</strong> God does not force events to happen or create <em>ex nihilo</em>; instead, God lovingly lures and persuades free creatures toward beauty and goodness (often used to address the Problem of Evil, though it sacrifices classical divine omnipotence and <strong>aseity</strong>).',
+        ],
+        terms: ['theism', 'aseity', 'ex-nihilo', 'ontology'],
+        hook: 'Memory Hook: Process Theology = Dynamic God IN time who persuades (doesn\'t coerce) and changes/suffers with the world.',
+      },
+      {
+        id: 'q27', num: 27, mod: 'm3', topic: 'god-evil',
+        q: 'What is the "singularity point"? Why is this a difficult and controversial concept to explain?',
+        bullets: [
+          '<strong>Definition:</strong> In Big Bang cosmology, the initial <strong>singularity</strong> is the theoretical starting point (~13.8 billion years ago) of infinite density and zero volume from which all space, time, matter, and energy expanded.',
+          '<strong>Why it is scientifically difficult:</strong> At infinite density, our known laws of physics (Einstein\'s general relativity and quantum mechanics) break down and clash; furthermore, because time itself begins at the singularity, we cannot observe or measure anything "before" t = 0.',
+          '<strong>Why it is philosophically &amp; theologically controversial:</strong> A finite beginning to the universe resonates strongly with <strong>creatio ex nihilo</strong> and cosmological arguments ("everything that begins to exist has a cause"), prompting fierce debate between theists who see evidence of a Creator and secular physicists who propose quantum gravity, bounce, or multiverse alternatives to avoid a metaphysical beginning.',
+        ],
+        terms: ['ex-nihilo', 'natural-theology', 'ontology', 'augustine'],
+        hook: 'Memory Hook: Singularity = t=0 (infinite density, physics breaks down). Controversial because a cosmic beginning echoes creation ex nihilo!',
+      },
+      {
+        id: 'q28', num: 28, mod: 'm3', topic: 'god-evil',
+        q: "What is William James' explanation of theism and religious experience?",
+        bullets: [
+          '<strong>Primacy of personal experience:</strong> In <em>The Varieties of Religious Experience</em>, James focuses on lived, personal encounters with the divine rather than institutional dogma or abstract philosophical proofs.',
+          '<strong>Pragmatic test ("by their fruits"):</strong> James evaluates theistic belief practically—asking what concrete difference it makes in human life. Genuine religious experience consistently produces spiritual energy, peace, moral courage, and personal transformation.',
+          '<strong>Connection to a wider "More":</strong> James suggests religious experience points to a larger spiritual reality ("the More") beyond everyday consciousness, and in <em>The Will to Believe</em> he argues theism is a rational <strong>live, forced, momentous</strong> option when intellect alone cannot prove or disprove God.',
+        ],
+        terms: ['theism', 'precursive-faith', 'agnosticism', 'epistemology'],
+        hook: 'Memory Hook: James = Pragmatism + Personal Experience ("judge by its fruits") + connection to a spiritual "More" when logic is deadlocked.',
+      },
+      {
+        id: 'q29', num: 29, mod: 'm3', topic: 'god-evil',
+        q: 'Generally explain the critique surrounding the problem of evil.',
+        bullets: [
+          '<strong>The Inconsistent Triad (Epicurus / David Hume / J.L. Mackie):</strong> Critics argue that three core claims of classical <strong>theism</strong> appear logically incompatible with one another:',
+          '1. God is <strong>omnipotent</strong> (all-powerful — able to prevent all evil).',
+          '2. God is <strong>omnibenevolent</strong> (all-good — willing to prevent all evil) and <strong>omniscient</strong> (knows about all evil).',
+          '3. Yet <strong>evil and suffering undeniably exist</strong> (both <em>moral evil</em> caused by human cruelty and <em>natural evil</em> like earthquakes, cancer, and famines).',
+          '<strong>The Critique:</strong> If God is all-good, He would want to stop evil; if He is all-powerful, He could stop it. Because horrendous evil persists, critics argue either God does not exist (<strong>atheism</strong>) or God lacks omnipotence or perfect goodness.',
+        ],
+        terms: ['theism', 'atheism', 'monotheism', 'paradox'],
+        hook: 'Memory Hook: Evil Triad = All-Powerful + All-Good + Evil Exists → Critics say at least one must drop!',
+      },
+      {
+        id: 'q30', num: 30, mod: 'm3', topic: 'god-evil',
+        q: 'Explain a potential solution to the problem of evil.',
+        bullets: [
+          '<strong>Primary Solution — The Free Will Defense (Augustine &amp; Alvin Plantinga):</strong> Genuine love, moral goodness, and relationship require real <strong>free will</strong>. God could not create truly free moral beings while simultaneously forcing them to always choose good (that would make humans programmed robots, not free agents). Moral evil arises from humanity\'s misuse of free will—not from God\'s nature.',
+          '<strong>Augustine\'s Privation Theory:</strong> Evil is not a created substance (rejecting the <strong>Manicheans</strong>); it is a <em>privation</em> (absence/corruption) of the good God created—like rust on iron or darkness as the absence of light.',
+          '<strong>Soul-Making Theodicy (Irenaeus / John Hick):</strong> Suffering and natural challenges create an environment where humans can freely develop deeper virtues—courage, compassion, resilience, and sacrificial love—that could never exist in a painless, risk-free playground.',
+        ],
+        terms: ['augustine', 'manicheans', 'theism', 'innate-desire'],
+        hook: 'Memory Hook: Best exam toolkit — Free Will Defense (love requires freedom, not robots) + Privation (evil = absence of good) + Soul-Making (growth through hardship).',
+      },
+      {
+        id: 'q31', num: 31, mod: 'm3', topic: 'god-evil',
+        q: 'Explain the role of mystery in the problem of evil.',
+        bullets: [
+          '<strong>Limits of finite human understanding (Skeptical Theism):</strong> Even strong theodicies (like Free Will or Soul-Making) cannot neatly explain every instance of horrific, seemingly pointless suffering (e.g., childhood illness or natural disasters).',
+          '<strong>Epistemic humility &amp; ineffability:</strong> Because an infinite, omniscient God sees across all of eternity and cosmic cause-and-effect, our inability to see a sufficient reason for a specific evil does <em>not</em> prove no sufficient reason exists (just as a young child cannot understand why a doctor causes pain during a life-saving surgery).',
+          '<strong>Pastoral &amp; theological role (Book of Job):</strong> Mystery prevents cold, shallow rationalizations of suffering; instead of pretending to have a tidy formula, faith acknowledges human limits while trusting God\'s goodness and presence <em>in</em> suffering.',
+        ],
+        terms: ['ineffability', 'theism', 'skepticism', 'augustine'],
+        hook: 'Memory Hook: Mystery ≠ giving up on reason; it\'s humility (Book of Job / Doctor analogy) — finite minds shouldn\'t expect to see an infinite God\'s full blueprint.',
+      },
+
+      /* ================= MODULE 4: Death, Dying & Immortality ================= */
+      {
+        id: 'q32', num: 32, mod: 'm4', topic: 'death',
+        q: 'What are the 3 extraordinary claims to life after death?',
+        bullets: [
+          '<strong>1. Near-Death Experiences (NDEs):</strong> Vivid, lucid experiences reported by people resuscitated from clinical death or severe trauma—often involving out-of-body perception, moving through a tunnel toward brilliant light, a life review, feelings of peace, or encountering deceased relatives.',
+          '<strong>2. Reincarnation / Past-Life Memories:</strong> Reports (most famously documented in young children) of individuals spontaneously recalling specific names, places, events, and scars belonging to a deceased stranger they never met.',
+          '<strong>3. Ghosts, Apparitions &amp; Mediumship (Spirit Communication):</strong> Claims of seeing or interacting with spirits of the dead—including deathbed visions, apparitions appearing at the moment of someone\'s distant death, or messages relayed through mediums.',
+        ],
+        terms: ['soul', 'knowledge', 'empiricism'],
+        hook: 'Memory Hook: The 3 Extraordinary Claims = NDEs · Reincarnation · Ghosts/Apparitions.',
+      },
+      {
+        id: 'q33', num: 33, mod: 'm4', topic: 'death',
+        q: 'What are the 3 ways we can show the extraordinary claims to have some truth?',
+        bullets: [
+          '<strong>1. Independent Corroboration (Verifiable Details):</strong> Checking whether specific facts reported during an NDE (e.g., describing medical equipment or conversations in another room while clinically flatlined) or a child\'s past-life claim match independently verified historical records the person had no normal way of knowing.',
+          '<strong>2. Cross-Cultural Consistency &amp; Converging Testimony:</strong> Observing striking, consistent core patterns across thousands of independent reports from diverse cultures, eras, ages, and religious or non-religious backgrounds.',
+          '<strong>3. Lasting Transformative Impact &amp; Eliminating Naturalistic Alternatives:</strong> Evaluating durable, profound behavioral changes (such as permanently losing the fear of death and living more compassionately) while rigorously screening out fraud, hallucination, oxygen deprivation, or coincidence.',
+        ],
+        terms: ['empiricism', 'knowledge', 'skepticism', 'soul'],
+        hook: 'Memory Hook: 3 Truth Tests = (1) Verifiable facts corroborated, (2) Cross-cultural consistency, (3) Lasting transformation + ruling out fraud/hallucination.',
+      },
+      {
+        id: 'q34', num: 34, mod: 'm4', topic: 'death',
+        q: 'How is the fear of death different from the fear of the process of dying? What are the two options in the process of dying and why do people fear each?',
+        bullets: [
+          '<strong>Fear of Death vs. Fear of Dying:</strong> <em>Fear of death</em> is fear of the <strong>state of being dead</strong> (non-existence, the unknown, judgment, permanent separation). <em>Fear of the process of dying</em> is fear of the <strong>transition/event</strong> leading up to death (suffering, helplessness, loss of control).',
+          '<strong>Option 1 — Sudden / Abrupt Dying:</strong> Feared because it strikes without warning—leaving no time to say goodbye to loved ones, resolve unfinished business, make amends, or prepare emotionally and spiritually.',
+          '<strong>Option 2 — Slow / Prolonged Dying:</strong> Feared because it brings prolonged physical pain, gradual bodily or cognitive decline, loss of dignity and independence, emotional exhaustion, and the distress of feeling like a burden on family.',
+        ],
+        terms: ['soul', 'self-deception'],
+        hook: 'Memory Hook: Death = the STATE after; Dying = the PROCESS getting there. Sudden = no goodbyes/closure; Slow = pain, indignity & burden.',
+      },
+      {
+        id: 'q35', num: 35, mod: 'm4', topic: 'death',
+        q: 'Explain the fear of punishment. What other issues outside the hope for afterlife enter this discussion?',
+        bullets: [
+          '<strong>Fear of Punishment:</strong> The dread that after death we will face divine judgment, moral accountability, or eternal suffering (e.g., hell, karmic retribution) for our sins, failures, and harm done to others.',
+          '<strong>Other issues that enter the discussion (beyond afterlife hope):</strong>',
+          '• <strong>Guilt, Conscience &amp; Moral Regret:</strong> Unresolved guilt over how we lived in the <em>present</em> life—even non-religious people can experience fear of final moral reckoning or a wasted life.',
+          '• <strong>Concepts of Justice &amp; God\'s Character:</strong> Raises deep theological questions—How do divine justice and mercy fit together? Would an all-good God inflict eternal torment, or is punishment restorative/self-chosen?',
+          '• <strong>Social/Psychological Control &amp; Self-Deception:</strong> Critics note fear of hell has sometimes been used coercively to control behavior, or can lead people into denial rather than genuine moral growth.',
+        ],
+        terms: ['theism', 'monotheism', 'self-deception', 'soul'],
+        hook: 'Memory Hook: Fear of punishment = moral judgment after death. Spillover issues: present guilt/regret, justice vs. mercy of God, and psychological manipulation.',
+      },
+      {
+        id: 'q36', num: 36, mod: 'm4', topic: 'death',
+        q: 'What does the fear of the unknown mean?',
+        bullets: [
+          '<strong>Core meaning:</strong> Anxiety caused by the total <strong>epistemic mystery</strong> of what happens after death—we have never experienced being dead, cannot verify what lies beyond with empirical certainty, and lose all familiar sensory landmarks.',
+          '<strong>Why it unsettles humans:</strong> Human beings crave predictability, control, and maps; death is the ultimate "undiscovered country" (Shakespeare\'s <em>Hamlet</em>) where our normal knowledge, plans, and agency stop working.',
+          '<strong>Distinction:</strong> Even people who believe in a positive afterlife can still feel fear of the unknown simply because stepping across an irreversible threshold into an unfamiliar realm is naturally daunting.',
+        ],
+        terms: ['agnosticism', 'skepticism', 'epistemology', 'ineffability'],
+        hook: 'Memory Hook: Fear of the unknown = Hamlet\'s "undiscovered country" — losing all maps, certainty, and control at an irreversible boundary.',
+      },
+      {
+        id: 'q37', num: 37, mod: 'm4', topic: 'death',
+        q: 'Explain fear of annihilation.',
+        bullets: [
+          '<strong>Definition:</strong> The dread of <strong>complete cessation of consciousness and personal existence</strong>—ceasing to think, feel, love, remember, or experience anything ever again (total nothingness / permanent extinction of the self).',
+          '<strong>Why it is deeply felt:</strong> It clashes directly with our biological drive for self-preservation and our <strong>innate desire</strong> for enduring meaning, love, and continuity; it also threatens to erase all our memories, relationships, and identity.',
+          '<strong>Epicurean counter vs. modern reply:</strong> Epicurus argued annihilation shouldn\'t be feared ("where death is, I am not"), yet many respond that losing the <em>good</em> of continued life, consciousness, and future experiences is genuinely tragic even if you don\'t feel pain afterward.',
+        ],
+        terms: ['innate-desire', 'soul', 'atheism', 'cryonics'],
+        hook: 'Memory Hook: Annihilation = Total lights-out (zero self, zero experience forever). Clashes with our innate desire to keep existing and mattering.',
+      },
+      {
+        id: 'q38', num: 38, mod: 'm4', topic: 'death',
+        q: 'How do Stoics respond to the fear of the process of dying? What are their two observations? Weaknesses?',
+        bullets: [
+          '<strong>Stoic Response:</strong> Train your mind to distinguish what is in your control (your attitude, virtue, composure) from what is not (illness, bodily decay, death). Accept dying calmly as a natural part of cosmic order rather than panicking against necessity.',
+          '<strong>Their Two Observations on Pain / Dying (Seneca / Epicurean-Stoic maxim):</strong>',
+          '1. <strong>If the pain is severe (intense), it will be brief</strong>—intense agony soon ends in unconsciousness or death.',
+          '2. <strong>If the pain is prolonged (chronic), it is mild/bearable</strong>—your rational mind can endure it with fortitude.',
+          '<strong>Weaknesses:</strong> (1) <strong>Medically false today:</strong> Terminal diseases, nerve disorders, and modern life-prolonging care prove pain can be <em>both</em> severe <em>and</em> prolonged. (2) <strong>Emotionally cold / unrealistic:</strong> Underestimates deep grief, fear, cognitive loss, and the relational tragedy of losing loved ones.',
+        ],
+        terms: ['philosophy', 'self-deception', 'logic'],
+        hook: 'Memory Hook: Stoic 2 Rules = Severe → Short; Long → Bearable. Weakness = Modern medicine shows pain can be BOTH severe AND long!',
+      },
+      {
+        id: 'q39', num: 39, mod: 'm4', topic: 'death',
+        q: 'Be able to explain cosmic, scientific, social, and cultural immortality.',
+        bullets: [
+          '<strong>1. Cosmic Immortality:</strong> Grounded in physics (conservation of mass and energy)—your body\'s atoms and energy are never truly destroyed; they return to the earth, ecosystems, and eventually the cosmos itself.',
+          '<strong>2. Scientific (Biological / Technological) Immortality:</strong> Surviving or defeating death through science and nature—either biologically through passing on DNA to descendants, or technologically through radical life extension, <strong>cryonics</strong>, or digital mind uploading.',
+          '<strong>3. Social Immortality:</strong> Living on through the living memories, love, character, and personal stories of your family, friends, and community after you are gone.',
+          '<strong>4. Cultural Immortality:</strong> Achieving lasting impact through enduring creations, art, literature, ideas, discoveries, or institutions remembered by future generations (e.g., Socrates, Aristotle, Shakespeare, Beethoven).',
+        ],
+        terms: ['cryonics', 'soul', 'innate-desire', 'socrates'],
+        hook: 'Memory Hook: C-S-S-C = Cosmic (atoms) · Scientific (DNA/cryonics) · Social (friends/family memory) · Cultural (art/ideas/history). Note: None of these alone preserve personal conscious identity!',
+      },
+      {
+        id: 'q40', num: 40, mod: 'm4', topic: 'death',
+        q: 'What is the silence argument? Problems?',
+        bullets: [
+          '<strong>The Silence Argument:</strong> A skeptical argument against life after death: <em>Tens of billions of humans have died throughout history—if consciousness truly survived death, why haven\'t the dead reliably come back to communicate clearly and unmistakably with the living?</em> Their overwhelming silence suggests there is no afterlife.',
+          '<strong>Problems / Counterarguments:</strong>',
+          '1. <strong>Absence of evidence ≠ evidence of absence:</strong> Silence does not logically prove no one is there.',
+          '2. <strong>Ontological barrier / inability:</strong> If an afterlife exists in an immaterial realm, the dead may simply lack the physical bodies or means to send detectable signals back across realms.',
+          '3. <strong>Disputed premise (claims of communication exist):</strong> Religious traditions (e.g., Resurrection accounts, visions) and extraordinary claims (NDEs, apparitions) contend communication <em>has</em> occurred, just not on demand in a lab.',
+          '4. <strong>Epistemic distance / divine purpose:</strong> In theism, God may intentionally limit unmistakable ghost visits so that human faith, love, and moral choice remain free rather than coerced.',
+        ],
+        terms: ['skepticism', 'atheism', 'soul', 'epistemology'],
+        hook: 'Memory Hook: Silence Argument = "Billions died, why no calls back?" Problems = Absence ≠ disproof, cross-realm barrier, claimed encounters exist, and free faith needs epistemic distance.',
+      }
+    );
+
+    const COMPARISONS = [
+      {
+        title: 'Philosophy vs. Theology',
+        tag: 'Module 1 · Q1',
+        headers: ['Dimension', 'Philosophy', 'Theology'],
+        rows: [
+          ['Starting Point', 'Human reason, logic, and observation ("from below")', 'Faith and special revelation / Scripture ("from above")'],
+          ['Primary Tools', 'Logic, Socratic questioning, conceptual analysis, empirical evidence', 'Scriptural exegesis, sacred tradition, doctrinal reasoning'],
+          ['Shared Questions', 'Reality, truth, God, morality, meaning of human life', 'Reality, truth, God, morality, meaning of human life'],
+          ['Relationship', 'Tests coherence and explores what universal reason can know', '"Faith seeking understanding" — embraces mysteries beyond (not against) reason'],
+        ],
+      },
+      {
+        title: 'Aristotle vs. Genesis (Creation)',
+        tag: 'Module 1 · Q4–Q5',
+        headers: ['Dimension', 'Aristotle', 'Genesis (Biblical Creation)'],
+        rows: [
+          ['Ontology (What exists)', 'Universe and matter are eternal (no temporal beginning)', 'Only God is eternal; universe created freely out of nothing (ex nihilo)'],
+          ['Nature of the Divine', 'Impersonal "Unmoved Mover" (final cause of eternal motion)', 'Personal, sovereign, loving Creator who wills creation into being'],
+          ['Epistemology (How known)', 'Bottom-up: sensory observation of motion + logical deduction', 'Top-down: special divine revelation received in faith'],
+          ['Status of Creation', 'Co-eternal and necessary alongside the Unmoved Mover', 'Contingent, finite, dependent on God, and declared "very good"'],
+        ],
+      },
+      {
+        title: "Plato's Timaeus vs. Christian Theology",
+        tag: 'Module 1 · Q9–Q12',
+        headers: ['Dimension', "Plato's Timaeus", 'Christian Theology'],
+        rows: [
+          ['Origin of Matter', 'Pre-existing eternal chaotic matter shaped into order', 'Creatio ex nihilo — God creates matter, space, and time from nothing'],
+          ['Creator\'s Sovereignty', 'Demiurge is a craftsman bound by independent Forms and stubborn matter', 'God has complete aseity and sovereignty; Forms exist within God\'s own mind'],
+          ['View of Physical Matter', 'Inferior, flawed shadow of eternal Forms; body drags down soul', 'Created by God and called "very good"; affirmed by Incarnation & resurrection'],
+          ['Highest Good', 'Impersonal Form of the Good (pinnacle of the Forms)', 'A personal, loving, transcendent God (adopted/adapted by Augustine)'],
+        ],
+      },
+      {
+        title: 'Catholic vs. Protestant Views on Greek Creation Accounts',
+        tag: 'Module 1 · Q8 & Module 3 · Q25',
+        headers: ['Dimension', 'Catholic Approach (Augustine / Aquinas)', 'Protestant Approach (Reformed / Barth)'],
+        rows: [
+          ['View of Greek Parallels', 'Partial genuine truths from general revelation & human reason', 'Cautious/skeptical; warns against "Hellenizing" pure Biblical revelation'],
+          ['Reason & Nature', '"Grace perfects nature" — Two Books of God harmonize', 'Reason is fallen/corrupted by sin; prone to constructing idols'],
+          ['Natural Theology', 'Valuable foundation and bridge leading toward faith', 'Often rejected (Barth\'s "Nein!") in favor of Sola Scriptura & Christ alone'],
+        ],
+      },
+      {
+        title: 'Rationalism (Descartes) vs. Empiricism (Locke & Berkeley)',
+        tag: 'Module 2 · Q18–Q22',
+        headers: ['Dimension', 'Rationalism (Descartes)', 'Empiricism (Locke)', 'Radical Empiricism (Berkeley)'],
+        rows: [
+          ['Primary Source of Knowledge', 'Reason, logic, and innate ideas', 'Sensory experience (sensation + reflection)', 'Direct mental perception of ideas'],
+          ['Mind at Birth', 'Contains innate ideas (e.g., perfection, God, logic)', 'Tabula rasa ("blank slate" — zero innate ideas)', 'No innate matter-concepts; active perceiving spirit'],
+          ['Trust in Senses', 'Distrusted initially via radical doubt (illusions, dreams)', 'Trusted as the raw input of all simple ideas', 'Senses give us ideas directly — no hidden matter behind them'],
+          ['Signature Formula', '"Cogito, ergo sum" (I think, therefore I am)', 'Tabula rasa; primary vs. secondary qualities', '"Esse est percipi" (To be is to be perceived; sustained by God)'],
+        ],
+      },
+      {
+        title: 'The 4 Types of Immortality',
+        tag: 'Module 4 · Q39',
+        headers: ['Type', 'What Survives?', 'Examples', 'Limitation'],
+        rows: [
+          ['Cosmic', 'Physical atoms, matter, and energy recycled in nature', 'Conservation of mass-energy; returning to earth/stars', 'No personal consciousness or identity survives'],
+          ['Scientific', 'Biological DNA or technologically preserved/extended life', 'Offspring, anti-aging medicine, cryonics, mind uploading', 'Speculative tech (cryonics) or only genes—not "you"'],
+          ['Social', 'Your memory and personal influence in loved ones', 'Family stories, friendships, remembered kindness', 'Fades after a few generations once loved ones pass'],
+          ['Cultural', 'Enduring works, ideas, art, and historical legacy', 'Socrates, Shakespeare, Beethoven, scientific discoveries', 'Achieved by few; preserves reputation, not conscious self'],
+        ],
+      },
+    ];
+
+    const VOCAB_MAP = new Map(VOCAB.map((v) => [v.id, v]));
+
+    const state = {
+      nav: 'dashboard',
+      vocabSub: 'flashcards',
+      topic: 'all',
+      status: 'all',
+      search: '',
+      blur: false,
+      progress: loadProgress(),
+      openQs: new Set(['q1']),
+      fcIndex: 0,
+      fcFlipped: false,
+      fcShuffled: false,
+      fcOrder: VOCAB.map((v) => v.id),
+      match: null,
+      quiz: null,
+      quizCfg: { source: 'mixed', mode: 'mc', count: 10, prioritizeNeed: true },
+      toastTimer: null,
+    };
+
+    const els = {
+      sidebar: document.getElementById('sidebar'),
+      btnMobileMenu: document.getElementById('btn-mobile-menu'),
+      searchInput: document.getElementById('search-input'),
+      btnClearSearch: document.getElementById('btn-clear-search'),
+      btnBlur: document.getElementById('btn-blur'),
+      statusFilter: document.getElementById('status-filter'),
+      topicStrip: document.getElementById('topic-strip'),
+      content: document.getElementById('content'),
+      sbProgLabel: document.getElementById('sb-prog-label'),
+      sbProgPct: document.getElementById('sb-prog-pct'),
+      sbSegMaster: document.getElementById('sb-seg-master'),
+      sbSegLearn: document.getElementById('sb-seg-learn'),
+      sbSegNeed: document.getElementById('sb-seg-need'),
+      navDashPct: document.getElementById('nav-dash-pct'),
+      btnTheme: document.getElementById('btn-theme'),
+      btnReset: document.getElementById('btn-reset'),
+      termBackdrop: document.getElementById('term-backdrop'),
+      termPopMeta: document.getElementById('term-pop-meta'),
+      termPopTitle: document.getElementById('term-pop-title'),
+      termPopDef: document.getElementById('term-pop-def'),
+      termPopWhy: document.getElementById('term-pop-why'),
+      btnCloseTerm: document.getElementById('btn-close-term'),
+      toast: document.getElementById('toast'),
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_PROGRESS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch (_) {}
+      return {};
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_PROGRESS, JSON.stringify(state.progress));
+      } catch (_) {}
+    }
+
+    function getStatus(key) {
+      const val = state.progress[key];
+      return val === 'mastered' || val === 'learning' || val === 'need' ? val : 'need';
+    }
+
+    function setStatus(key, nextStatus) {
+      state.progress[key] = nextStatus;
+      saveProgress();
+      updateSidebarProgress();
+    }
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.hidden = false;
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => { els.toast.hidden = true; }, 2200);
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function stripHtml(html) {
+      return String(html).replace(/<[^>]+>/g, '');
+    }
+
+    function topicLabel(topicId) {
+      const t = TOPICS.find((x) => x.id === topicId);
+      return t ? t.label : topicId;
+    }
+
+    function matchesFilters(item, type) {
+      if (state.topic !== 'all' && item.topic !== state.topic) return false;
+      const key = `${type}:${item.id}`;
+      if (state.status !== 'all' && getStatus(key) !== state.status) return false;
+      const q = state.search.trim().toLowerCase();
+      if (!q) return true;
+      if (type === 'v') {
+        const hay = `${item.term} ${item.thinker} ${item.def} ${item.why} ${topicLabel(item.topic)}`.toLowerCase();
+        return hay.includes(q);
+      }
+      const hay = `${item.num} ${item.q} ${stripHtml(item.bullets.join(' '))} ${item.hook || ''} ${(item.terms || []).join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    }
+
+    function computeStats() {
+      const allKeys = [
+        ...VOCAB.map((v) => `v:${v.id}`),
+        ...QUESTIONS.map((q) => `q:${q.id}`),
+      ];
+      let mastered = 0, learning = 0, need = 0;
+      let vMastered = 0, qMastered = 0;
+      for (const k of allKeys) {
+        const s = getStatus(k);
+        if (s === 'mastered') {
+          mastered += 1;
+          if (k.startsWith('v:')) vMastered += 1; else qMastered += 1;
+        } else if (s === 'learning') learning += 1;
+        else need += 1;
+      }
+      const total = allKeys.length;
+      const pct = Math.round((mastered / total) * 100);
+      return { total, mastered, learning, need, vMastered, qMastered, pct };
+    }
+
+    function updateSidebarProgress() {
+      const st = computeStats();
+      els.sbProgLabel.textContent = `${st.mastered} / ${st.total} mastered`;
+      els.sbProgPct.textContent = `${st.pct}%`;
+      els.navDashPct.textContent = `${st.pct}%`;
+      els.sbSegMaster.style.width = `${(st.mastered / st.total) * 100}%`;
+      els.sbSegLearn.style.width = `${(st.learning / st.total) * 100}%`;
+      els.sbSegNeed.style.width = `${(st.need / st.total) * 100}%`;
+    }
+
+    function renderTopicStrip() {
+      els.topicStrip.innerHTML = TOPICS.map((t) => `
+        <button class="pill ${state.topic === t.id ? 'is-active' : ''}" type="button" data-topic="${t.id}" role="tab" aria-selected="${state.topic === t.id}">
+          <span class="dot" style="background:${t.color}"></span>
+          <span>${esc(t.label)}</span>
+        </button>
+      `).join('');
+    }
+
+    function masteryControlsHtml(key) {
+      const cur = getStatus(key);
+      return `
+        <div class="mastery-group" data-mkey="${esc(key)}">
+          <button class="m-btn ${cur === 'need' ? 'is-active' : ''}" type="button" data-state="need">Need Review</button>
+          <button class="m-btn ${cur === 'learning' ? 'is-active' : ''}" type="button" data-state="learning">Learning</button>
+          <button class="m-btn ${cur === 'mastered' ? 'is-active' : ''}" type="button" data-state="mastered">Mastered</button>
+        </div>
+      `;
+    }
+
+    function openTermModal(termId) {
+      const v = VOCAB_MAP.get(termId);
+      if (!v) return;
+      els.termPopMeta.textContent = `#${String(v.num).padStart(2, '0')} · ${topicLabel(v.topic)} · ${v.thinker}`;
+      els.termPopTitle.textContent = v.term;
+      els.termPopDef.textContent = v.def;
+      els.termPopWhy.innerHTML = `<strong>Why it matters:</strong> ${esc(v.why)}`;
+      els.termBackdrop.hidden = false;
+    }
+
+    function closeTermModal() {
+      els.termBackdrop.hidden = true;
+    }
+
+    /* ========================================================================
+       View 1: Dashboard
+       ======================================================================== */
+
+    function renderDashboard() {
+      const st = computeStats();
+      const needVocab = VOCAB.filter((v) => getStatus(`v:${v.id}`) === 'need');
+      const needQs = QUESTIONS.filter((q) => getStatus(`q:${q.id}`) === 'need');
+
+      const modCards = MODULES.map((m) => {
+        const qs = QUESTIONS.filter((q) => q.mod === m.id);
+        const done = qs.filter((q) => getStatus(`q:${q.id}`) === 'mastered').length;
+        const learn = qs.filter((q) => getStatus(`q:${q.id}`) === 'learning').length;
+        const need = qs.length - done - learn;
+        const pct = Math.round((done / qs.length) * 100);
+        return `
+          <button class="mod-row-btn" type="button" data-jump-mod="${m.id}">
+            <div class="mod-row-top">
+              <span style="display:inline-flex;align-items:center;gap:8px;">
+                <span class="dot" style="background:${m.color}"></span>
+                <span>Module ${m.num}: ${esc(m.title)}</span>
+              </span>
+              <span class="nav-count">${done}/${qs.length} (${pct}%)</span>
+            </div>
+            <div class="prog-track">
+              <div class="prog-seg-master" style="width:${(done / qs.length) * 100}%"></div>
+              <div class="prog-seg-learn" style="width:${(learn / qs.length) * 100}%"></div>
+              <div class="prog-seg-need" style="width:${(need / qs.length) * 100}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const weakPreview = [
+        ...needVocab.slice(0, 4).map((v) => ({
+          label: `Vocab #${v.num}: ${v.term}`,
+          sub: topicLabel(v.topic),
+          action: `data-open-term="${v.id}"`,
+        })),
+        ...needQs.slice(0, 4).map((q) => ({
+          label: `Q${q.num}: ${q.q}`,
+          sub: topicLabel(q.topic),
+          action: `data-open-q="${q.id}"`,
+        })),
+      ];
+
+      els.content.innerHTML = `
+        <header class="section-head">
+          <div class="section-kicker">Philosophy Final Exam · Active Recall Hub</div>
+          <h2 class="section-title">Mastery <em>Dashboard</em></h2>
+          <p class="section-sub">45 vocabulary terms, 40 structured exam answers, 6 high-yield comparison tables, flashcards, match mode, and targeted cram quizzes—saved automatically in your browser.</p>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Overall Mastery</div>
+            <div class="stat-val">${st.pct}%</div>
+            <div class="stat-sub">${st.mastered} of ${st.total} mastered</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Vocabulary (45)</div>
+            <div class="stat-val">${st.vMastered}<span style="font-size:15px;color:var(--ink-faint)"> / 45</span></div>
+            <div class="stat-sub">${needVocab.length} need review</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Questions (40)</div>
+            <div class="stat-val">${st.qMastered}<span style="font-size:15px;color:var(--ink-faint)"> / 40</span></div>
+            <div class="stat-sub">${needQs.length} need review</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">In Progress</div>
+            <div class="stat-val">${st.learning}</div>
+            <div class="stat-sub">marked Learning</div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="panel">
+            <div class="panel-title">
+              <span>Review Modules</span>
+              <button class="btn" type="button" data-go="questions">Open all 40 →</button>
+            </div>
+            <div class="mod-progress-list">${modCards}</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><span>Fast Study Launchers</span></div>
+            <div class="quick-actions">
+              <button class="qa-card" type="button" data-go-vocab="flashcards">
+                <div class="qa-card-title">Vocab Flashcards</div>
+                <div class="qa-card-sub">Flip &amp; rate all 45 terms</div>
+              </button>
+              <button class="qa-card" type="button" data-go-vocab="match">
+                <div class="qa-card-title">Match Mode</div>
+                <div class="qa-card-sub">Fast 6-pair definition drill</div>
+              </button>
+              <button class="qa-card" type="button" data-go="quiz">
+                <div class="qa-card-title">Smart Cram Quiz</div>
+                <div class="qa-card-sub">Prioritizes Need Review</div>
+              </button>
+              <button class="qa-card" type="button" data-go="comparisons">
+                <div class="qa-card-title">Comparison Tables</div>
+                <div class="qa-card-sub">6 high-yield exam contrasts</div>
+              </button>
+            </div>
+
+            <div class="panel-title" style="margin-top:16px;margin-bottom:4px">
+              <span>Priority Items (Need Review)</span>
+            </div>
+            <div class="weak-list">
+              ${weakPreview.length ? weakPreview.map((w) => `
+                <button class="weak-item" type="button" ${w.action}>
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(w.label)}</span>
+                  <span class="nav-count">${esc(w.sub)}</span>
+                </button>
+              `).join('') : '<div class="empty-box" style="padding:14px">Every term and question is Learning or Mastered!</div>'}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       View 2: Vocabulary Lab (Flashcards, Match Mode, Glossary)
+       ======================================================================== */
+
+    function getFilteredVocab() {
+      const orderMap = new Map(state.fcOrder.map((id, i) => [id, i]));
+      return VOCAB
+        .filter((v) => matchesFilters(v, 'v'))
+        .sort((a, b) => (orderMap.get(a.id) ?? 999) - (orderMap.get(b.id) ?? 999));
+    }
+
+    function initMatchRound(pool) {
+      const source = pool.length >= 4 ? pool : VOCAB;
+      // Prioritize Need Review terms first
+      const prioritized = [...source].sort((a, b) => {
+        const rank = (s) => (s === 'need' ? 0 : s === 'learning' ? 1 : 2);
+        return rank(getStatus(`v:${a.id}`)) - rank(getStatus(`v:${b.id}`)) + (Math.random() - 0.5) * 0.8;
+      });
+      const chosen = prioritized.slice(0, Math.min(6, prioritized.length));
+      const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+      state.match = {
+        round: (state.match ? state.match.round : 0) + 1,
+        terms: shuffle(chosen),
+        defs: shuffle(chosen),
+        selectedTerm: null,
+        selectedDef: null,
+        matchedIds: new Set(),
+        mistakes: 0,
+        wrongPair: null,
+      };
+    }
+
+    function renderVocab() {
+      const list = getFilteredVocab();
+
+      let bodyHtml = '';
+
+      if (state.vocabSub === 'flashcards') {
+        if (list.length === 0) {
+          bodyHtml = '<div class="empty-box">No vocabulary terms match your current search or filters.</div>';
+        } else {
+          if (state.fcIndex >= list.length) state.fcIndex = 0;
+          if (state.fcIndex < 0) state.fcIndex = list.length - 1;
+          const v = list[state.fcIndex];
+          const key = `v:${v.id}`;
+          const st = getStatus(key);
+
+          bodyHtml = `
+            <div class="fc-stage">
+              <div class="fc-meta-bar">
+                <span>Card ${state.fcIndex + 1} of ${list.length} · Term #${v.num}</span>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <button class="btn" type="button" id="btn-fc-shuffle">${state.fcShuffled ? 'Unshuffle' : 'Shuffle'}</button>
+                </div>
+              </div>
+
+              <div class="flashcard" id="flashcard-el" tabindex="0" role="button" aria-label="Flip flashcard">
+                <div class="fc-top">
+                  <span>${esc(topicLabel(v.topic))}</span>
+                  <span style="display:inline-flex;align-items:center;gap:6px;">
+                    <span class="status-dot is-${st}"></span>
+                    <span>${state.fcFlipped ? 'Definition' : 'Term · Click or Space to flip'}</span>
+                  </span>
+                </div>
+
+                <div class="fc-center">
+                  ${!state.fcFlipped ? `
+                    <h3 class="fc-term">${esc(v.term)}</h3>
+                    <div class="fc-thinker">${esc(v.thinker)}</div>
+                  ` : `
+                    <div class="section-kicker" style="margin-bottom:6px">${esc(v.term)}</div>
+                    <p class="fc-def">${esc(v.def)}</p>
+                    <div class="fc-why"><strong>Why it matters:</strong> ${esc(v.why)}</div>
+                  `}
+                </div>
+
+                <div class="fc-bottom">
+                  <span>Space: flip · ← / →: navigate · 1 / 2 / 3: rate</span>
+                  <span>#${String(v.num).padStart(2, '0')}</span>
+                </div>
+              </div>
+
+              <div class="fc-controls">
+                <div style="display:flex;gap:6px;">
+                  <button class="btn" type="button" id="btn-fc-prev">← Prev</button>
+                  <button class="btn" type="button" id="btn-fc-flip">${state.fcFlipped ? 'Show Term' : 'Reveal Definition'}</button>
+                  <button class="btn" type="button" id="btn-fc-next">Next →</button>
+                </div>
+                ${masteryControlsHtml(key)}
+              </div>
+            </div>
+          `;
+        }
+      } else if (state.vocabSub === 'match') {
+        if (!state.match) initMatchRound(list);
+        const m = state.match;
+        const done = m.matchedIds.size === m.terms.length;
+
+        bodyHtml = `
+          <div class="match-bar">
+            <span>Round ${m.round} · Matched ${m.matchedIds.size} / ${m.terms.length} · Mistakes: ${m.mistakes}</span>
+            <button class="btn ${done ? 'btn-primary' : ''}" type="button" id="btn-match-new">${done ? 'Next Round →' : 'New Set'}</button>
+          </div>
+          ${done ? `<div class="hook-box" style="margin-bottom:14px"><strong>Round complete!</strong> Matched all ${m.terms.length} terms with ${m.mistakes} ${m.mistakes === 1 ? 'mistake' : 'mistakes'}. Hit <em>Next Round</em> to keep drilling Need Review terms.</div>` : ''}
+          <div class="match-grid">
+            <div class="match-col">
+              ${m.terms.map((v) => {
+                const matched = m.matchedIds.has(v.id);
+                const selected = m.selectedTerm === v.id;
+                const wrong = m.wrongPair && m.wrongPair.t === v.id;
+                return `<button class="match-card ${matched ? 'is-matched' : ''} ${selected ? 'is-selected' : ''} ${wrong ? 'is-wrong' : ''}" type="button" data-match-term="${v.id}" ${matched ? 'disabled' : ''}><strong>${esc(v.term)}</strong><div style="font-size:11.5px;color:var(--ink-faint);margin-top:2px">${esc(v.thinker)}</div></button>`;
+              }).join('')}
+            </div>
+            <div class="match-col">
+              ${m.defs.map((v) => {
+                const matched = m.matchedIds.has(v.id);
+                const selected = m.selectedDef === v.id;
+                const wrong = m.wrongPair && m.wrongPair.d === v.id;
+                return `<button class="match-card ${matched ? 'is-matched' : ''} ${selected ? 'is-selected' : ''} ${wrong ? 'is-wrong' : ''}" type="button" data-match-def="${v.id}" ${matched ? 'disabled' : ''}>${esc(v.def)}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        // Glossary list
+        if (list.length === 0) {
+          bodyHtml = '<div class="empty-box">No vocabulary terms match your current search or filters.</div>';
+        } else {
+          const sorted = [...list].sort((a, b) => a.num - b.num);
+          bodyHtml = `
+            <div class="vocab-list">
+              ${sorted.map((v) => {
+                const key = `v:${v.id}`;
+                return `
+                  <article class="vocab-card">
+                    <div class="vocab-card-head">
+                      <div class="vocab-term-line">
+                        <span class="vocab-num">#${String(v.num).padStart(2, '0')}</span>
+                        <span class="vocab-name">${esc(v.term)}</span>
+                        <span class="vocab-thinker-tag">${esc(v.thinker)}</span>
+                      </div>
+                      ${masteryControlsHtml(key)}
+                    </div>
+                    <div class="blur-hint">Click blurred answer to reveal</div>
+                    <div class="blur-target">
+                      <p class="vocab-def">${esc(v.def)}</p>
+                      <p class="vocab-why"><strong>Why it matters:</strong> ${esc(v.why)}</p>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+      }
+
+      els.content.innerHTML = `
+        <header class="section-head">
+          <div class="section-kicker">Vocabulary Lab · ${list.length} of 45 Terms Shown</div>
+          <h2 class="section-title">Key <em>Vocabulary</em></h2>
+          <p class="section-sub">Drill all 45 exam terms with flashcards, rapid match rounds, or the searchable glossary.</p>
+        </header>
+
+        <div class="subtabs">
+          <div class="subtab-pills" role="tablist">
+            <button class="subtab-btn ${state.vocabSub === 'flashcards' ? 'is-active' : ''}" type="button" data-vsub="flashcards">Flashcards</button>
+            <button class="subtab-btn ${state.vocabSub === 'match' ? 'is-active' : ''}" type="button" data-vsub="match">Match Mode</button>
+            <button class="subtab-btn ${state.vocabSub === 'glossary' ? 'is-active' : ''}" type="button" data-vsub="glossary">Glossary (${list.length})</button>
+          </div>
+        </div>
+
+        ${bodyHtml}
+      `;
+    }
+
+    function tryResolveMatch() {
+      const m = state.match;
+      if (!m || !m.selectedTerm || !m.selectedDef) return;
+      if (m.selectedTerm === m.selectedDef) {
+        m.matchedIds.add(m.selectedTerm);
+        // Bump Need Review -> Learning on clean match
+        if (getStatus(`v:${m.selectedTerm}`) === 'need') {
+          setStatus(`v:${m.selectedTerm}`, 'learning');
+        }
+        m.selectedTerm = null;
+        m.selectedDef = null;
+        m.wrongPair = null;
+        renderContent();
+      } else {
+        m.mistakes += 1;
+        m.wrongPair = { t: m.selectedTerm, d: m.selectedDef };
+        m.selectedTerm = null;
+        m.selectedDef = null;
+        renderContent();
+        setTimeout(() => {
+          if (state.match) {
+            state.match.wrongPair = null;
+            renderContent();
+          }
+        }, 420);
+      }
+    }
+
+    /* ========================================================================
+       View 3: Review Guide (All 40 Questions)
+       ======================================================================== */
+
+    function renderQuestions() {
+      const visible = QUESTIONS.filter((q) => matchesFilters(q, 'q'));
+      const totalShown = visible.length;
+
+      let modulesHtml = '';
+      for (const mod of MODULES) {
+        const modQs = visible.filter((q) => q.mod === mod.id);
+        if (modQs.length === 0) continue;
+
+        modulesHtml += `
+          <section class="module-block" id="mod-${mod.id}">
+            <h3 class="module-heading">
+              <span class="dot" style="background:${mod.color}"></span>
+              <span>Module ${mod.num} · ${esc(mod.title)}</span>
+              <span class="module-line"></span>
+              <span>${modQs.length} Qs</span>
+            </h3>
+            <div class="q-list">
+              ${modQs.map((q) => {
+                const isOpen = state.openQs.has(q.id);
+                const key = `q:${q.id}`;
+                const st = getStatus(key);
+                const fiveWaysHtml = q.fiveWays ? `
+                  <details class="five-ways-details">
+                    <summary>Reference: All Five Ways of Thomas Aquinas (Click to expand)</summary>
+                    <ol>${q.fiveWays.map((w) => `<li>${w}</li>`).join('')}</ol>
+                  </details>
+                ` : '';
+
+                const chipsHtml = (q.terms || [])
+                  .filter((tid) => VOCAB_MAP.has(tid))
+                  .map((tid) => `<button class="term-chip" type="button" data-open-term="${tid}">${esc(VOCAB_MAP.get(tid).term)}</button>`)
+                  .join('');
+
+                return `
+                  <article class="q-card ${isOpen ? 'is-open' : ''}" id="card-${q.id}">
+                    <button class="q-trigger" type="button" data-toggle-q="${q.id}" aria-expanded="${isOpen}">
+                      <span class="q-num">Q${String(q.num).padStart(2, '0')}</span>
+                      <span class="q-title">${esc(q.q)}</span>
+                      <span class="q-right">
+                        <span class="status-dot is-${st}" title="Status: ${st}"></span>
+                        <span class="q-chev">›</span>
+                      </span>
+                    </button>
+                    <div class="q-body" ${isOpen ? '' : 'hidden'}>
+                      <div class="q-answer-wrap">
+                        <div class="blur-hint">Blur-to-Reveal active — click answer to peek</div>
+                        <div class="q-answer blur-target">
+                          <ul>${q.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>
+                        </div>
+                      </div>
+                      ${fiveWaysHtml}
+                      ${q.hook ? `<div class="hook-box blur-target"><strong>${esc(q.hook.split(':')[0])}:</strong>${esc(q.hook.slice(q.hook.indexOf(':') + 1))}</div>` : ''}
+                      <div class="q-foot">
+                        <div class="term-links">${chipsHtml}</div>
+                        ${masteryControlsHtml(key)}
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      els.content.innerHTML = `
+        <header class="section-head" style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div>
+            <div class="section-kicker">Structured Review Guide · ${totalShown} of 40 Questions Shown</div>
+            <h2 class="section-title">All 40 Exam <em>Questions</em></h2>
+            <p class="section-sub">Click any card to review the exam answer, click highlighted term chips for instant definitions, or toggle Blur-to-Reveal above.</p>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn" type="button" id="btn-expand-all">Expand All</button>
+            <button class="btn" type="button" id="btn-collapse-all">Collapse All</button>
+          </div>
+        </header>
+
+        ${modulesHtml || '<div class="empty-box">No review questions match your current search or filters.</div>'}
+      `;
+    }
+
+    /* ========================================================================
+       View 4: Comparison Tables
+       ======================================================================== */
+
+    function renderComparisons() {
+      els.content.innerHTML = `
+        <header class="section-head">
+          <div class="section-kicker">High-Yield Exam Contrasts · 6 Tables</div>
+          <h2 class="section-title">Side-by-Side <em>Comparisons</em></h2>
+          <p class="section-sub">Fast visual breakdowns of the core contrasts tested across essay and short-answer questions.</p>
+        </header>
+
+        <div class="comp-stack">
+          ${COMPARISONS.map((c) => `
+            <section class="comp-card">
+              <div class="comp-head">
+                <h3>${esc(c.title)}</h3>
+                <span class="comp-tag">${esc(c.tag)}</span>
+              </div>
+              <div class="table-scroll">
+                <table class="comp-table">
+                  <thead>
+                    <tr>${c.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>
+                  </thead>
+                  <tbody>
+                    ${c.rows.map((r) => `<tr>${r.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       View 5: Quick Quiz Generator (MC + Short-Answer prioritizing Need Review)
+       ======================================================================== */
+
+    function startQuiz() {
+      const cfg = state.quizCfg;
+      const rank = (s) => (s === 'need' ? 0 : s === 'learning' ? 1 : 2);
+
+      let pool = [];
+      if (cfg.source === 'vocab' || cfg.source === 'mixed') {
+        const vItems = VOCAB.filter((v) => state.topic === 'all' || v.topic === state.topic).map((v) => ({
+          type: 'v',
+          key: `v:${v.id}`,
+          id: v.id,
+          topic: v.topic,
+          prompt: cfg.mode === 'mc'
+            ? `Which term best matches this definition?\n"${v.def}"`
+            : `Define "${v.term}" (${v.thinker}) and explain why it matters.`,
+          correctLabel: v.term,
+          modelAnswer: `${v.def} — Why it matters: ${v.why}`,
+          item: v,
+        }));
+        pool.push(...vItems);
+      }
+
+      if (cfg.source === 'questions' || cfg.source === 'mixed') {
+        const qItems = QUESTIONS.filter((q) => state.topic === 'all' || q.topic === state.topic).map((q) => ({
+          type: 'q',
+          key: `q:${q.id}`,
+          id: q.id,
+          topic: q.topic,
+          prompt: `Q${q.num}: ${q.q}`,
+          correctLabel: stripHtml(q.bullets[0]).slice(0, 150) + (stripHtml(q.bullets[0]).length > 150 ? '…' : ''),
+          modelAnswer: q.bullets.map((b) => `• ${stripHtml(b)}`).join('\n'),
+          hook: q.hook,
+          item: q,
+        }));
+        pool.push(...qItems);
+      }
+
+      if (pool.length === 0) {
+        showToast('No items match current topic filter.');
+        return;
+      }
+
+      if (cfg.prioritizeNeed) {
+        pool.sort((a, b) => rank(getStatus(a.key)) - rank(getStatus(b.key)) + (Math.random() - 0.5) * 0.75);
+      } else {
+        pool.sort(() => Math.random() - 0.5);
+      }
+
+      const selected = pool.slice(0, Math.min(cfg.count, pool.length)).map((entry) => {
+        if (cfg.mode !== 'mc') return entry;
+        let distractors = [];
+        if (entry.type === 'v') {
+          distractors = VOCAB
+            .filter((v) => v.id !== entry.id)
+            .sort(() => Math.random() - 0.5)
+            .slice(0, 3)
+            .map((v) => ({ label: v.term, correct: false }));
+        } else {
+          distractors = QUESTIONS
+            .filter((q) => q.id !== entry.id)
+            .sort(() => Math.random() - 0.5)
+            .slice(0, 3)
+            .map((q) => {
+              const txt = stripHtml(q.bullets[0]);
+              return { label: txt.slice(0, 150) + (txt.length > 150 ? '…' : ''), correct: false };
+            });
+        }
+        const options = [{ label: entry.correctLabel, correct: true }, ...distractors].sort(() => Math.random() - 0.5);
+        return { ...entry, options };
+      });
+
+      state.quiz = {
+        items: selected,
+        idx: 0,
+        score: 0,
+        answered: false,
+        chosenIdx: null,
+        revealedSA: false,
+        done: false,
+      };
+      renderContent();
+    }
+
+    function renderQuiz() {
+      const cfg = state.quizCfg;
+      const configHtml = `
+        <div class="quiz-config">
+          <div class="cfg-field">
+            <label for="q-src">Question Pool</label>
+            <select id="q-src">
+              <option value="mixed" ${cfg.source === 'mixed' ? 'selected' : ''}>Mixed (45 Vocab + 40 Qs)</option>
+              <option value="vocab" ${cfg.source === 'vocab' ? 'selected' : ''}>Vocabulary Only (45)</option>
+              <option value="questions" ${cfg.source === 'questions' ? 'selected' : ''}>Review Questions Only (40)</option>
+            </select>
+          </div>
+          <div class="cfg-field">
+            <label for="q-mode">Quiz Mode</label>
+            <select id="q-mode">
+              <option value="mc" ${cfg.mode === 'mc' ? 'selected' : ''}>Multiple Choice</option>
+              <option value="sa" ${cfg.mode === 'sa' ? 'selected' : ''}>Short-Answer Self-Check</option>
+            </select>
+          </div>
+          <div class="cfg-field">
+            <label for="q-count">Length &amp; Priority</label>
+            <div style="display:flex;gap:6px;">
+              <select id="q-count" style="flex:1">
+                <option value="5" ${cfg.count === 5 ? 'selected' : ''}>5 items</option>
+                <option value="10" ${cfg.count === 10 ? 'selected' : ''}>10 items</option>
+                <option value="15" ${cfg.count === 15 ? 'selected' : ''}>15 items</option>
+                <option value="20" ${cfg.count === 20 ? 'selected' : ''}>20 items</option>
+              </select>
+              <button class="btn btn-primary" type="button" id="btn-start-quiz">Generate</button>
+            </div>
+          </div>
+        </div>
+        <div style="margin:-8px 0 18px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-muted);">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="q-prio" ${cfg.prioritizeNeed ? 'checked' : ''}>
+            <span>Prioritize items marked <strong>Need Review</strong></span>
+          </label>
+        </div>
+      `;
+
+      let quizBody = '<div class="empty-box">Choose your settings above and hit <strong>Generate</strong> to launch a cram quiz.</div>';
+
+      if (state.quiz) {
+        const qz = state.quiz;
+        if (qz.done) {
+          const pct = Math.round((qz.score / qz.items.length) * 100);
+          quizBody = `
+            <div class="quiz-card" style="text-align:center;padding:34px 24px;">
+              <div class="section-kicker">Session Complete</div>
+              <h3 class="section-title" style="margin-bottom:8px">${qz.score} / ${qz.items.length} (${pct}%)</h3>
+              <p class="section-sub" style="margin-bottom:20px">Your mastery ratings have been saved to your dashboard.</p>
+              <button class="btn btn-primary" type="button" id="btn-restart-quiz">Generate Another Quiz</button>
+            </div>
+          `;
+        } else {
+          const cur = qz.items[qz.idx];
+          const curStatus = getStatus(cur.key);
+
+          if (cfg.mode === 'mc') {
+            quizBody = `
+              <div class="quiz-card">
+                <div class="fc-top">
+                  <span>Item ${qz.idx + 1} of ${qz.items.length} · ${esc(topicLabel(cur.topic))}</span>
+                  <span style="display:inline-flex;align-items:center;gap:6px;">
+                    <span class="status-dot is-${curStatus}"></span>
+                    <span>Score: ${qz.score}</span>
+                  </span>
+                </div>
+                <div class="quiz-prompt" style="white-space:pre-line">${esc(cur.prompt)}</div>
+                <div class="quiz-options">
+                  ${cur.options.map((opt, i) => {
+                    let cls = '';
+                    if (qz.answered) {
+                      if (opt.correct) cls = 'is-correct';
+                      else if (i === qz.chosenIdx) cls = 'is-wrong';
+                    }
+                    return `<button class="quiz-opt ${cls}" type="button" data-qopt="${i}" ${qz.answered ? 'disabled' : ''}>${esc(opt.label)}</button>`;
+                  }).join('')}
+                </div>
+                ${qz.answered ? `
+                  <div class="quiz-feedback">
+                    <div style="font-weight:600;margin-bottom:4px">${cur.options[qz.chosenIdx]?.correct ? 'Correct!' : 'Review this:'}</div>
+                    <div style="white-space:pre-line;color:var(--ink-muted)">${esc(cur.modelAnswer)}</div>
+                    <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                      ${masteryControlsHtml(cur.key)}
+                      <button class="btn btn-primary" type="button" id="btn-quiz-next">${qz.idx + 1 < qz.items.length ? 'Next →' : 'Finish Quiz'}</button>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          } else {
+            // Short-answer self-check
+            quizBody = `
+              <div class="quiz-card">
+                <div class="fc-top">
+                  <span>Item ${qz.idx + 1} of ${qz.items.length} · ${esc(topicLabel(cur.topic))}</span>
+                  <span style="display:inline-flex;align-items:center;gap:6px;">
+                    <span class="status-dot is-${curStatus}"></span>
+                    <span>Self-Check</span>
+                  </span>
+                </div>
+                <div class="quiz-prompt">${esc(cur.prompt)}</div>
+                <textarea class="sa-textarea" id="sa-input" placeholder="Jot down key points from memory (or recall mentally), then reveal the model answer…"></textarea>
+                ${!qz.revealedSA ? `
+                  <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+                    <button class="btn btn-primary" type="button" id="btn-sa-reveal">Reveal Model Answer</button>
+                  </div>
+                ` : `
+                  <div class="quiz-feedback">
+                    <div style="font-weight:600;margin-bottom:6px">Model Exam Answer</div>
+                    <div style="white-space:pre-line;color:var(--ink)">${esc(cur.modelAnswer)}</div>
+                    ${cur.hook ? `<div class="hook-box" style="margin-top:10px">${esc(cur.hook)}</div>` : ''}
+                    <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                      <span style="font-family:var(--mono);font-size:11px;color:var(--ink-faint)">How did you do?</span>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button class="btn" type="button" data-sa-grade="need">Still Shaky (Need Review)</button>
+                        <button class="btn" type="button" data-sa-grade="learning">Almost (Learning)</button>
+                        <button class="btn btn-primary" type="button" data-sa-grade="mastered">Nailed It (Mastered)</button>
+                      </div>
+                    </div>
+                  </div>
+                `}
+              </div>
+            `;
+          }
+        }
+      }
+
+      els.content.innerHTML = `
+        <header class="section-head">
+          <div class="section-kicker">Active Recall Cram Engine</div>
+          <h2 class="section-title">Quick <em>Quiz</em> Generator</h2>
+          <p class="section-sub">Pulls from all 45 vocab terms and 40 review questions, prioritizing items you marked <strong>Need Review</strong>.</p>
+        </header>
+        ${configHtml}
+        ${quizBody}
+      `;
+    }
+
+    /* ========================================================================
+       Render Router & Event Delegation
+       ======================================================================== */
+
+    function updateNavHighlights() {
+      document.querySelectorAll('#main-nav .nav-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.nav === state.nav);
+      });
+    }
+
+    function renderContent() {
+      updateSidebarProgress();
+      updateNavHighlights();
+      renderTopicStrip();
+      els.btnBlur.classList.toggle('is-active', state.blur);
+      document.body.classList.toggle('is-blur-mode', state.blur);
+      els.btnClearSearch.hidden = !state.search;
+
+      if (state.nav === 'dashboard') renderDashboard();
+      else if (state.nav === 'vocab') renderVocab();
+      else if (state.nav === 'questions') renderQuestions();
+      else if (state.nav === 'comparisons') renderComparisons();
+      else if (state.nav === 'quiz') renderQuiz();
+    }
+
+    function navigate(nextNav) {
+      state.nav = nextNav;
+      els.sidebar.classList.remove('is-open');
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToModule(modId) {
+      state.nav = 'questions';
+      state.topic = 'all';
+      state.status = 'all';
+      els.statusFilter.value = 'all';
+      els.sidebar.classList.remove('is-open');
+      renderContent();
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`mod-${modId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    /* Global & Delegated Event Listeners */
+
+    document.getElementById('main-nav').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-nav]');
+      if (!btn) return;
+      navigate(btn.dataset.nav);
+    });
+
+    document.getElementById('mod-nav').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-jump-mod]');
+      if (!btn) return;
+      jumpToModule(btn.dataset.jumpMod);
+    });
+
+    els.topicStrip.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-topic]');
+      if (!btn) return;
+      state.topic = btn.dataset.topic;
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      state.match = null;
+      renderContent();
+    });
+
+    els.searchInput.addEventListener('input', () => {
+      state.search = els.searchInput.value;
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      if (state.search.trim() && (state.nav === 'dashboard' || state.nav === 'comparisons' || state.nav === 'quiz')) {
+        const qMatches = QUESTIONS.some((q) => matchesFilters(q, 'q'));
+        state.nav = qMatches ? 'questions' : 'vocab';
+        if (!qMatches) state.vocabSub = 'glossary';
+      }
+      renderContent();
+    });
+
+    els.btnClearSearch.addEventListener('click', () => {
+      state.search = '';
+      els.searchInput.value = '';
+      renderContent();
+    });
+
+    els.statusFilter.addEventListener('change', () => {
+      state.status = els.statusFilter.value;
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      renderContent();
+    });
+
+    els.btnBlur.addEventListener('click', () => {
+      state.blur = !state.blur;
+      renderContent();
+      showToast(state.blur ? 'Blur-to-Reveal ON — click answers to peek' : 'Blur-to-Reveal OFF');
+    });
+
+    els.btnMobileMenu.addEventListener('click', () => {
+      els.sidebar.classList.toggle('is-open');
+    });
+
+    els.btnTheme.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('ascendo:theme', next); } catch (_) {}
+    });
+
+    els.btnReset.addEventListener('click', () => {
+      if (!confirm('Reset all mastery progress across the 45 vocab terms and 40 questions?')) return;
+      state.progress = {};
+      saveProgress();
+      renderContent();
+      showToast('Progress reset');
+    });
+
+    els.btnCloseTerm.addEventListener('click', closeTermModal);
+    els.termBackdrop.addEventListener('click', (e) => {
+      if (e.target === els.termBackdrop) closeTermModal();
+    });
+
+    els.content.addEventListener('click', (e) => {
+      // Blur-to-Reveal individual peek
+      const blurEl = e.target.closest('.blur-target');
+      if (blurEl && state.blur && !blurEl.classList.contains('is-revealed')) {
+        blurEl.classList.add('is-revealed');
+        if (blurEl.parentElement) blurEl.parentElement.classList.add('is-revealed-wrap');
+        return;
+      }
+
+      // Mastery buttons
+      const mBtn = e.target.closest('.m-btn');
+      if (mBtn) {
+        const group = mBtn.closest('[data-mkey]');
+        if (group) {
+          setStatus(group.dataset.mkey, mBtn.dataset.state);
+          renderContent();
+        }
+        return;
+      }
+
+      // Term tooltip chip
+      const termBtn = e.target.closest('[data-open-term]');
+      if (termBtn) {
+        openTermModal(termBtn.dataset.openTerm);
+        return;
+      }
+
+      // Open specific question from dashboard
+      const openQ = e.target.closest('[data-open-q]');
+      if (openQ) {
+        state.nav = 'questions';
+        state.topic = 'all';
+        state.status = 'all';
+        els.statusFilter.value = 'all';
+        state.openQs.add(openQ.dataset.openQ);
+        renderContent();
+        requestAnimationFrame(() => {
+          const el = document.getElementById(`card-${openQ.dataset.openQ}`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        return;
+      }
+
+      // Jump module from dashboard
+      const jumpMod = e.target.closest('[data-jump-mod]');
+      if (jumpMod) {
+        jumpToModule(jumpMod.dataset.jumpMod);
+        return;
+      }
+
+      // Dashboard quick links
+      const goNav = e.target.closest('[data-go]');
+      if (goNav) {
+        navigate(goNav.dataset.go);
+        return;
+      }
+      const goVocab = e.target.closest('[data-go-vocab]');
+      if (goVocab) {
+        state.vocabSub = goVocab.dataset.goVocab;
+        if (state.vocabSub === 'match') state.match = null;
+        navigate('vocab');
+        return;
+      }
+
+      // Vocab subtabs
+      const vsub = e.target.closest('[data-vsub]');
+      if (vsub) {
+        state.vocabSub = vsub.dataset.vsub;
+        if (state.vocabSub === 'match' && !state.match) initMatchRound(getFilteredVocab());
+        renderContent();
+        return;
+      }
+
+      // Flashcard interactions
+      if (e.target.closest('#flashcard-el') || e.target.closest('#btn-fc-flip')) {
+        state.fcFlipped = !state.fcFlipped;
+        renderContent();
+        return;
+      }
+      if (e.target.closest('#btn-fc-prev')) {
+        state.fcIndex -= 1;
+        state.fcFlipped = false;
+        renderContent();
+        return;
+      }
+      if (e.target.closest('#btn-fc-next')) {
+        state.fcIndex += 1;
+        state.fcFlipped = false;
+        renderContent();
+        return;
+      }
+      if (e.target.closest('#btn-fc-shuffle')) {
+        state.fcShuffled = !state.fcShuffled;
+        state.fcOrder = state.fcShuffled
+          ? [...VOCAB.map((v) => v.id)].sort(() => Math.random() - 0.5)
+          : VOCAB.map((v) => v.id);
+        state.fcIndex = 0;
+        state.fcFlipped = false;
+        renderContent();
+        return;
+      }
+
+      // Match mode interactions
+      if (e.target.closest('#btn-match-new')) {
+        initMatchRound(getFilteredVocab());
+        renderContent();
+        return;
+      }
+      const mt = e.target.closest('[data-match-term]');
+      if (mt && state.match) {
+        state.match.selectedTerm = mt.dataset.matchTerm;
+        tryResolveMatch();
+        renderContent();
+        return;
+      }
+      const md = e.target.closest('[data-match-def]');
+      if (md && state.match) {
+        state.match.selectedDef = md.dataset.matchDef;
+        tryResolveMatch();
+        renderContent();
+        return;
+      }
+
+      // Question accordion toggles
+      const qTrig = e.target.closest('[data-toggle-q]');
+      if (qTrig) {
+        const qid = qTrig.dataset.toggleQ;
+        if (state.openQs.has(qid)) state.openQs.delete(qid);
+        else state.openQs.add(qid);
+        renderContent();
+        return;
+      }
+      if (e.target.closest('#btn-expand-all')) {
+        QUESTIONS.forEach((q) => state.openQs.add(q.id));
+        renderContent();
+        return;
+      }
+      if (e.target.closest('#btn-collapse-all')) {
+        state.openQs.clear();
+        renderContent();
+        return;
+      }
+
+      // Quiz controls
+      if (e.target.closest('#btn-start-quiz') || e.target.closest('#btn-restart-quiz')) {
+        startQuiz();
+        return;
+      }
+      const qOpt = e.target.closest('[data-qopt]');
+      if (qOpt && state.quiz && !state.quiz.answered) {
+        const idx = Number(qOpt.dataset.qopt);
+        const cur = state.quiz.items[state.quiz.idx];
+        state.quiz.answered = true;
+        state.quiz.chosenIdx = idx;
+        if (cur.options[idx]?.correct) {
+          state.quiz.score += 1;
+          if (getStatus(cur.key) === 'need') setStatus(cur.key, 'learning');
+        } else {
+          setStatus(cur.key, 'need');
+        }
+        renderContent();
+        return;
+      }
+      if (e.target.closest('#btn-quiz-next') && state.quiz) {
+        state.quiz.idx += 1;
+        state.quiz.answered = false;
+        state.quiz.chosenIdx = null;
+        if (state.quiz.idx >= state.quiz.items.length) state.quiz.done = true;
+        renderContent();
+        return;
+      }
+      if (e.target.closest('#btn-sa-reveal') && state.quiz) {
+        state.quiz.revealedSA = true;
+        renderContent();
+        return;
+      }
+      const saGrade = e.target.closest('[data-sa-grade]');
+      if (saGrade && state.quiz) {
+        const grade = saGrade.dataset.saGrade;
+        const cur = state.quiz.items[state.quiz.idx];
+        setStatus(cur.key, grade);
+        if (grade === 'mastered') state.quiz.score += 1;
+        state.quiz.idx += 1;
+        state.quiz.revealedSA = false;
+        if (state.quiz.idx >= state.quiz.items.length) state.quiz.done = true;
+        renderContent();
+      }
+    });
+
+    els.content.addEventListener('change', (e) => {
+      if (e.target.id === 'q-src') state.quizCfg.source = e.target.value;
+      if (e.target.id === 'q-mode') state.quizCfg.mode = e.target.value;
+      if (e.target.id === 'q-count') state.quizCfg.count = Number(e.target.value);
+      if (e.target.id === 'q-prio') state.quizCfg.prioritizeNeed = e.target.checked;
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!els.termBackdrop.hidden) closeTermModal();
+        els.sidebar.classList.remove('is-open');
+        return;
+      }
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (e.key.toLowerCase() === 'b') {
+        e.preventDefault();
+        state.blur = !state.blur;
+        renderContent();
+        return;
+      }
+
+      if (state.nav === 'vocab' && state.vocabSub === 'flashcards') {
+        const list = getFilteredVocab();
+        if (!list.length) return;
+        const cur = list[state.fcIndex];
+        if (e.key === ' ') {
+          e.preventDefault();
+          state.fcFlipped = !state.fcFlipped;
+          renderContent();
+        } else if (e.key === 'ArrowRight') {
+          state.fcIndex += 1;
+          state.fcFlipped = false;
+          renderContent();
+        } else if (e.key === 'ArrowLeft') {
+          state.fcIndex -= 1;
+          state.fcFlipped = false;
+          renderContent();
+        } else if (e.key === '1' && cur) {
+          setStatus(`v:${cur.id}`, 'need');
+          renderContent();
+        } else if (e.key === '2' && cur) {
+          setStatus(`v:${cur.id}`, 'learning');
+          renderContent();
+        } else if (e.key === '3' && cur) {
+          setStatus(`v:${cur.id}`, 'mastered');
+          renderContent();
+        }
+      }
+    });
+
+    renderContent();
+  </script>
+</body>
+</html>

@@ -56,13 +56,14 @@ export const DEFAULT_SPACES = [
     hideTopRoutes: true,
     name: 'StudyOS',
     shortName: 'StudyOS',
-    description: 'All school study tools in one place: StudyOS (AP Calc AB & IB Physics SL), AP Calc 2h Final, IB Physics 3d Final, and AP CSA Walkthrough.',
+    description: 'All school study tools in one place: StudyOS (AP Calc AB & IB Physics SL), AP Calc 2h Final, IB Physics 3d Final, AP CSA Walkthrough, and Philosophy Final.',
     url: 'study.html#main',
     routes: [
       { label: 'StudyOS', url: 'study.html#main' },
       { label: 'AP Calc (2h)', url: 'study.html#calc' },
       { label: 'IB Physics (3d)', url: 'study.html#physics' },
       { label: 'AP CSA (U1–3)', url: 'study.html#csa' },
+      { label: 'Philosophy (Final)', url: 'study.html#phil' },
     ],
   },
   {
