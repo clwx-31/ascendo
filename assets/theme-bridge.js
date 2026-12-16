@@ -432,12 +432,14 @@ export function applyThemeToFrame(iframe, spaceId, theme) {
     spaceId === 'physics-final' ||
     spaceId === 'csa-final' ||
     spaceId === 'philosophy-final' ||
+    spaceId === 'business-breakeven' ||
     spaceId === 'listen' ||
     pathname.endsWith('/study.html') ||
     pathname.endsWith('/calc-final.html') ||
     pathname.endsWith('/physics-final.html') ||
     pathname.endsWith('/csa-final.html') ||
     pathname.endsWith('/philosophy-final.html') ||
+    pathname.endsWith('/business-breakeven.html') ||
     pathname.endsWith('/listen.html')
   ) {
     syncRootAttributes(doc, theme);

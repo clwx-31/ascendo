@@ -1,0 +1,3130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IB SL Business Management — Units 3.1–3.3 Break-Even Study Guide</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ascendo:theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme =
+          saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --surface-2: #efeee8;
+      --surface-hover: #eae8e1;
+      --ink: #141413;
+      --ink-muted: #686762;
+      --ink-faint: #96948d;
+      --border: #e5e4dc;
+      --border-strong: #d0cec5;
+      --accent: #8c6d43;
+      --accent-strong: #705532;
+      --accent-ink: #faf9f6;
+      --accent-wash: rgba(140, 109, 67, 0.11);
+      --good: #3c6e47;
+      --good-wash: rgba(60, 110, 71, 0.13);
+      --bad: #a63d37;
+      --bad-wash: rgba(166, 61, 55, 0.12);
+      --info: #4a6fa5;
+      --info-wash: rgba(74, 111, 165, 0.12);
+      --warn: #a67c32;
+      --warn-wash: rgba(166, 124, 50, 0.13);
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0c0c0b;
+      --surface: #141413;
+      --surface-2: #1a1a18;
+      --surface-hover: #21211e;
+      --ink: #f1f0ec;
+      --ink-muted: #989790;
+      --ink-faint: #676660;
+      --border: #252522;
+      --border-strong: #383833;
+      --accent: #d6b88d;
+      --accent-strong: #e6cda6;
+      --accent-ink: #141311;
+      --accent-wash: rgba(214, 184, 141, 0.13);
+      --good: #7ec28b;
+      --good-wash: rgba(126, 194, 139, 0.14);
+      --bad: #e07a74;
+      --bad-wash: rgba(224, 122, 116, 0.14);
+      --info: #7ca4dc;
+      --info-wash: rgba(124, 164, 220, 0.14);
+      --warn: #e0b96e;
+      --warn-wash: rgba(224, 185, 110, 0.14);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--accent-wash); color: var(--ink); }
+    button, input { font: inherit; color: inherit; }
+    button { background: none; border: 0; padding: 0; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    [hidden] { display: none !important; }
+
+    /* KaTeX harmony */
+    .katex { font-size: 1.04em; color: var(--ink); }
+    .katex-display { margin: 0.45em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+
+    /* Sticky Strip */
+    .strip {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .strip-top {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .strip-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .temp-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-wash);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+    .case-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .progress-bar {
+      width: 96px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 240ms var(--ease);
+    }
+    .strip-nav {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .strip-nav::-webkit-scrollbar { display: none; }
+    .jump-link {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: color 130ms var(--ease), background-color 130ms var(--ease);
+    }
+    .jump-link:hover { color: var(--ink); background: var(--surface-2); }
+
+    /* Shared Buttons */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: all 140ms var(--ease);
+    }
+    .pill-btn:hover { border-color: var(--border-strong); color: var(--ink); background: var(--surface-hover); }
+    .pill-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .pill-btn.is-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+    .pill-btn.is-primary:hover {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: var(--accent-ink);
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 96px;
+    }
+
+    /* Hero */
+    .hero {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4.4vw, 42px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.1em;
+    }
+    .hero-sub {
+      margin: 0 0 20px;
+      color: var(--ink-muted);
+      max-width: 68ch;
+      font-size: 14.5px;
+    }
+
+    /* Dan Electro Case Brief */
+    .case-brief {
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border));
+      background: var(--surface);
+      margin-bottom: 16px;
+    }
+    .case-brief-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .case-brief-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .case-brief-kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .stat-tile {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 3px;
+    }
+    .stat-val {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .stat-note {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Quick Jump Cards */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 9px;
+    }
+    .plan-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      transition: border-color 140ms var(--ease), transform 140ms var(--ease);
+    }
+    .plan-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .plan-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .plan-title { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .plan-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.45; }
+
+    /* Sections */
+    .unit {
+      padding: 32px 0 38px;
+      border-bottom: 1px solid var(--border);
+    }
+    .unit:last-of-type { border-bottom: 0; }
+    .unit-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .unit-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 4px;
+    }
+    .unit h2 {
+      margin: 0;
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .unit-lead {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      max-width: 68ch;
+    }
+    .done-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--ink-muted);
+      transition: all 140ms var(--ease);
+    }
+    .done-check:hover { border-color: var(--border-strong); color: var(--ink); }
+    .done-check.is-checked {
+      background: var(--good-wash);
+      border-color: color-mix(in srgb, var(--good) 45%, transparent);
+      color: var(--good);
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 13px 15px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+    .callout strong { color: var(--ink); }
+    .callout-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+    .callout.is-rubric { border-color: color-mix(in srgb, var(--accent) 42%, var(--border)); }
+    .callout.is-warn { border-color: color-mix(in srgb, var(--bad) 42%, var(--border)); background: var(--bad-wash); }
+    .callout.is-warn .callout-label { color: var(--bad); }
+
+    /* Section 1: Cost Definitions & Sorting Drill */
+    .def-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .def-card {
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .def-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .def-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .def-chip {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      background: var(--surface-2);
+    }
+    .def-chip.is-vc { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); background: var(--accent-wash); }
+    .def-chip.is-fc { color: var(--info); border-color: color-mix(in srgb, var(--info) 40%, var(--border)); background: var(--info-wash); }
+    .def-chip.is-direct { color: var(--good); border-color: color-mix(in srgb, var(--good) 40%, var(--border)); background: var(--good-wash); }
+    .def-chip.is-indirect { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--border)); background: var(--warn-wash); }
+    .def-body {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .def-examples {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .def-examples strong { color: var(--ink); font-weight: 550; }
+
+    /* Sorting Drill Box */
+    .drill-shell {
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .drill-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .seg-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .drill-score {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .drill-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 10px;
+    }
+    .sort-item {
+      padding: 13px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: border-color 140ms var(--ease);
+    }
+    .sort-item.is-right { border-color: color-mix(in srgb, var(--good) 55%, var(--border)); }
+    .sort-item.is-wrong { border-color: color-mix(in srgb, var(--bad) 55%, var(--border)); }
+    .sort-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sort-name {
+      font-size: 13.5px;
+      font-weight: 550;
+      color: var(--ink);
+    }
+    .sort-sub {
+      font-size: 12px;
+      color: var(--ink-faint);
+      margin-top: 2px;
+    }
+    .sort-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sort-btn {
+      flex: 1;
+      min-width: 96px;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-align: center;
+      transition: all 130ms var(--ease);
+    }
+    .sort-btn:hover { border-color: var(--border-strong); color: var(--ink); background: var(--surface-hover); }
+    .sort-btn.is-picked-right {
+      background: var(--good-wash);
+      border-color: var(--good);
+      color: var(--good);
+      font-weight: 600;
+    }
+    .sort-btn.is-picked-wrong {
+      background: var(--bad-wash);
+      border-color: var(--bad);
+      color: var(--bad);
+      font-weight: 600;
+    }
+    .sort-btn.is-reveal-right {
+      border-color: color-mix(in srgb, var(--good) 60%, var(--border));
+      color: var(--good);
+    }
+    .sort-feedback {
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+    }
+    .sort-feedback strong { color: var(--ink); }
+    .dual-axis-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 4px;
+    }
+
+    /* Section 2: Formula Cheat Sheet */
+    .formula-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 11px;
+    }
+    .formula-card {
+      padding: 15px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 140ms var(--ease);
+    }
+    .formula-card:hover { border-color: var(--border-strong); }
+    .formula-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .formula-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .formula-cat {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-faint);
+    }
+    .formula-name {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .formula-math {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+      position: relative;
+      cursor: pointer;
+    }
+    .formula-math .katex-display { margin: 0; }
+    .formula-math.is-masked .formula-eq {
+      filter: blur(8px);
+      opacity: 0.14;
+      user-select: none;
+      pointer-events: none;
+    }
+    .formula-mask-hint {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .formula-math.is-masked .formula-mask-hint { display: flex; }
+    .formula-tip {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .formula-tip strong { color: var(--ink); font-weight: 550; }
+
+    /* Section 3: Break-Even Chart Visualizer */
+    .viz-shell {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .viz-presets {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .slider-card {
+      padding: 12px 13px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .slider-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+    .slider-label {
+      font-size: 12.5px;
+      font-weight: 550;
+      color: var(--ink);
+    }
+    .slider-val {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 5px;
+    }
+    .slider-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-faint);
+      margin-top: 3px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .kpi-card.is-accent { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+    .kpi-card.is-good { border-color: color-mix(in srgb, var(--good) 45%, var(--border)); }
+    .kpi-card.is-bad { border-color: color-mix(in srgb, var(--bad) 45%, var(--border)); }
+    .kpi-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .kpi-num {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 2px;
+      color: var(--ink);
+    }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .chart-frame {
+      position: relative;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 12px 10px 8px;
+      overflow: hidden;
+    }
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      padding: 0 6px;
+    }
+    .legend-items {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 16px;
+      height: 2.5px;
+      border-radius: 2px;
+    }
+    .legend-swatch.is-dashed {
+      background: repeating-linear-gradient(90deg, var(--info) 0 4px, transparent 4px 7px);
+    }
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+    .chart-hover-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .chart-hover-bar strong { color: var(--ink); }
+
+    /* Data Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 16px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      min-width: 560px;
+    }
+    .data-table th {
+      text-align: right;
+      padding: 10px 14px;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-weight: 500;
+    }
+    .data-table th:first-child, .data-table td:first-child { text-align: left; }
+    .data-table td {
+      text-align: right;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+    .data-table tr:last-child td { border-bottom: 0; }
+    .data-table tr.is-bep {
+      background: var(--accent-wash);
+    }
+    .data-table tr.is-bep td {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .bep-pill {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .val-pos { color: var(--good) !important; }
+    .val-neg { color: var(--bad) !important; }
+
+    /* Exam Checklist Callout */
+    .checklist-card {
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+      background: var(--surface);
+    }
+    .checklist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .checklist-title {
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .checklist-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 130ms var(--ease);
+    }
+    .check-row:hover { border-color: var(--border-strong); }
+    .check-row.is-ticked {
+      border-color: color-mix(in srgb, var(--good) 45%, var(--border));
+      background: var(--good-wash);
+    }
+    .check-box {
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-strong);
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface);
+      color: transparent;
+    }
+    .check-row.is-ticked .check-box {
+      background: var(--good);
+      border-color: var(--good);
+      color: #0c0c0b;
+    }
+    .check-text { font-size: 13px; color: var(--ink-muted); }
+    .check-text strong { color: var(--ink); }
+    .check-text code {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    /* Section 4: Worked Walkthrough & Randomized Practice */
+    .practice-bar {
+      padding: 15px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .practice-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .scenario-title {
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .scenario-given {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+    .given-pill {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+    .given-pill strong { color: var(--ink); }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .q-card {
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 140ms var(--ease);
+    }
+    .q-card.is-correct { border-color: color-mix(in srgb, var(--good) 52%, var(--border)); }
+    .q-card.is-wrong { border-color: color-mix(in srgb, var(--bad) 52%, var(--border)); }
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .q-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .q-formula-hint {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-faint);
+    }
+    .q-prompt {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .answer-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .answer-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      overflow: hidden;
+      transition: border-color 140ms var(--ease);
+    }
+    .answer-input-wrap:focus-within { border-color: var(--accent); }
+    .answer-affix {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+      padding: 0 9px;
+      background: var(--surface-2);
+      align-self: stretch;
+      display: inline-flex;
+      align-items: center;
+    }
+    .answer-input {
+      width: 140px;
+      height: 32px;
+      padding: 0 10px;
+      border: 0;
+      background: transparent;
+      font-family: var(--mono);
+      font-size: 13px;
+      outline: none;
+    }
+    .q-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sol-toggle {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .q-status {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-faint);
+    }
+    .q-status.is-right { color: var(--good); }
+    .q-status.is-wrong { color: var(--bad); }
+
+    /* Numbered Worked Solutions */
+    .solution {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border-left: 2px solid var(--accent);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .solution strong { color: var(--ink); }
+    .sol-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sol-step {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+    }
+    .sol-step-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .sol-step-body { min-width: 0; }
+    .sol-step-body .katex-display { margin: 0.35em 0 0.15em; text-align: left; }
+    .sol-note {
+      margin: 10px 0 0;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Section 5: Evaluation Flashcards */
+    .eval-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .eval-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .eval-card {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color 140ms var(--ease);
+    }
+    .eval-card.is-mastered { border-color: color-mix(in srgb, var(--good) 48%, var(--border)); }
+    .eval-trigger {
+      width: 100%;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: background-color 130ms var(--ease);
+    }
+    .eval-trigger:hover { background: var(--surface-hover); }
+    .eval-trigger-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .eval-kicker {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .eval-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .eval-summary {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .eval-chevron {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink-faint);
+      transition: transform 180ms var(--ease);
+      flex-shrink: 0;
+    }
+    .eval-card.is-open .eval-chevron { transform: rotate(180deg); color: var(--accent); }
+    .eval-body {
+      padding: 0 18px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .eval-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin: 14px 0 12px;
+    }
+    .eval-box {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .eval-box.is-context {
+      border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+      background: var(--bg);
+    }
+    .eval-box-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 5px;
+    }
+    .eval-box.is-context .eval-box-label { color: var(--accent); }
+    .eval-box strong { color: var(--ink); }
+    .eval-model-para {
+      padding: 11px 13px;
+      border-radius: 8px;
+      border-left: 2px solid var(--good);
+      background: var(--good-wash);
+      font-size: 12.8px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+    .eval-model-para strong { color: var(--ink); }
+    .eval-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .sol-step { grid-template-columns: 1fr; gap: 2px; }
+      .wrap { padding: 26px 14px 72px; }
+      .strip-top, .strip-nav { padding-left: 14px; padding-right: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="strip">
+    <div class="strip-top">
+      <div class="strip-brand">
+        <span class="temp-badge">IB SL Business</span>
+        <span class="case-pill">Units 3.1–3.3 · Dan Electro Case Study</span>
+      </div>
+      <div class="progress-meta">
+        <span id="mastery-summary">0 / 17 mastered</span>
+        <div class="progress-bar" aria-hidden="true">
+          <div class="progress-fill" id="mastery-fill"></div>
+        </div>
+      </div>
+    </div>
+    <nav class="strip-nav" aria-label="Study guide sections">
+      <a class="jump-link" href="#sec-costs">1. Cost Classifications</a>
+      <a class="jump-link" href="#sec-formulas">2. Formula Sheet</a>
+      <a class="jump-link" href="#sec-chart">3. Break-Even Chart</a>
+      <a class="jump-link" href="#sec-practice">4. Worked Walkthrough &amp; Drill</a>
+      <a class="jump-link" href="#sec-eval">5. Evaluation &amp; Limitations</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow">IB SL Business Management · Units 3.1–3.3</div>
+      <h1>Costs, Revenues &amp; <em>Break-Even Analysis</em></h1>
+      <p class="hero-sub">
+        Complete interactive review modeled around the <strong>Dan Electro Camera Business</strong> case study—from cost classification and IB formula recall to live break-even graphing, randomized algebraic drills, and context-linked AO3/AO4 evaluation.
+      </p>
+
+      <div class="case-brief">
+        <div class="case-brief-head">
+          <div>
+            <div class="case-brief-kicker">Anchor Case Study · Default Preset</div>
+            <div class="case-brief-title">Dan Electro Camera Business — Baseline Figures</div>
+          </div>
+          <span class="temp-badge">BEP = 600 units · $150,000</span>
+        </div>
+        <div class="stat-strip">
+          <div class="stat-tile">
+            <div class="stat-label">Total Fixed Costs (TFC)</div>
+            <div class="stat-val">$30,000</div>
+            <div class="stat-note">Rent, insurance, salaries</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Variable Cost (VC)</div>
+            <div class="stat-val">$200 / unit</div>
+            <div class="stat-note">$1,600 for 8 cameras</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Selling Price (P)</div>
+            <div class="stat-val">$250 / unit</div>
+            <div class="stat-note">Retail price per camera</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Contribution / Unit</div>
+            <div class="stat-val">$50 / unit</div>
+            <div class="stat-note">P − VC = $250 − $200</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Break-Even Point</div>
+            <div class="stat-val">600 cameras</div>
+            <div class="stat-note">BER = $150,000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-grid">
+        <a class="plan-card" href="#sec-costs">
+          <span class="plan-num">01 · Unit 3.1</span>
+          <span class="plan-title">Cost Classifications</span>
+          <span class="plan-desc">IB definitions + interactive sorting drill for VC/FC and Direct/Indirect.</span>
+        </a>
+        <a class="plan-card" href="#sec-formulas">
+          <span class="plan-num">02 · Units 3.1–3.3</span>
+          <span class="plan-title">Formula Cheat Sheet</span>
+          <span class="plan-desc">All 12 exam formulas in LaTeX with blur-to-recall active study mode.</span>
+        </a>
+        <a class="plan-card" href="#sec-chart">
+          <span class="plan-num">03 · Unit 3.3</span>
+          <span class="plan-title">Break-Even Visualizer</span>
+          <span class="plan-desc">Live TFC/VC/P sliders, FC/TC/TR graph, data table &amp; IB chart checklist.</span>
+        </a>
+        <a class="plan-card" href="#sec-practice">
+          <span class="plan-num">04 · Exam Drill</span>
+          <span class="plan-title">8-Part Walkthrough</span>
+          <span class="plan-desc">Dan Electro solutions + unlimited random numbers with every step shown.</span>
+        </a>
+        <a class="plan-card" href="#sec-eval">
+          <span class="plan-num">05 · AO3 / AO4</span>
+          <span class="plan-title">Limitations &amp; Eval</span>
+          <span class="plan-desc">Collapsible flashcards linking model flaws directly to Dan Electro.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Cost Classifications & Sorting Drill -->
+    <section class="unit" id="sec-costs">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Section 01 · Unit 3.1 Sources &amp; Types of Costs</div>
+          <h2>Cost Classifications &amp; Sorting Drill</h2>
+          <p class="unit-lead">Master both classification axes tested on IB exams: how a cost behaves with output (Variable vs. Fixed) and whether it traces to a single product (Direct vs. Indirect).</p>
+        </div>
+        <button class="done-check" type="button" data-section-done="sec-costs"><span>○</span> Mark section done</button>
+      </div>
+
+      <div class="def-grid">
+        <article class="def-card">
+          <div class="def-top">
+            <h3 class="def-title">Variable Costs (VC)</h3>
+            <span class="def-chip is-vc">Output-Linked</span>
+          </div>
+          <p class="def-body">
+            Costs that change <strong>directly in proportion</strong> to the level of output or goods produced. When output is zero (\(Q = 0\)), total variable cost is \(\$0\).
+          </p>
+          <div class="def-examples">
+            <strong>Dan Electro examples:</strong> Camera lenses, image sensors, individual packaging boxes, shipping per camera sold.
+          </div>
+        </article>
+
+        <article class="def-card">
+          <div class="def-top">
+            <h3 class="def-title">Fixed Costs (FC)</h3>
+            <span class="def-chip is-fc">Short-Run Constant</span>
+          </div>
+          <p class="def-body">
+            Costs that <strong>do not change</strong> with the level of output in the short run. They must still be paid even if Dan Electro produces zero cameras.
+          </p>
+          <div class="def-examples">
+            <strong>Dan Electro examples:</strong> Factory rent, business insurance, management salaries, equipment leases.
+          </div>
+        </article>
+
+        <article class="def-card">
+          <div class="def-top">
+            <h3 class="def-title">Direct Costs</h3>
+            <span class="def-chip is-direct">Product-Traceable</span>
+          </div>
+          <p class="def-body">
+            Costs that can be <strong>clearly and directly attributed</strong> to the production of a specific good, service, or cost center.
+          </p>
+          <div class="def-examples">
+            <strong>Dan Electro examples:</strong> Raw materials &amp; optical components, camera packaging, piece-rate assembly wages for cameras.
+          </div>
+        </article>
+
+        <article class="def-card">
+          <div class="def-top">
+            <h3 class="def-title">Indirect Costs (Overheads)</h3>
+            <span class="def-chip is-indirect">Shared Overheads</span>
+          </div>
+          <p class="def-body">
+            Costs that <strong>cannot be directly linked</strong> to a single unit of output—they support the whole organization across departments or products.
+          </p>
+          <div class="def-examples">
+            <strong>Dan Electro examples:</strong> Factory/office rent, general utilities, legal &amp; administrative expenses, brand marketing.
+          </div>
+        </article>
+      </div>
+
+      <div class="callout is-rubric">
+        <span class="callout-label">IB Exam Distinction · Avoid Mixing the Two Axes</span>
+        <strong>Variable vs. Fixed</strong> asks: <em>"Does this cost rise if we make one more camera?"</em><br>
+        <strong>Direct vs. Indirect</strong> asks: <em>"Can we trace this cost specifically to the camera line?"</em><br>
+        They often overlap (e.g., camera lenses are both <strong>Variable &amp; Direct</strong>; factory rent is both <strong>Fixed &amp; Indirect</strong>), but not always—for instance, a lease on a camera-only lens-polishing machine is <strong>Fixed</strong> yet <strong>Direct</strong> to the camera division.
+      </div>
+
+      <div class="drill-shell">
+        <div class="drill-bar">
+          <div class="seg-group" id="drill-mode-group" role="tablist" aria-label="Sorting drill mode">
+            <button class="pill-btn is-active" type="button" data-drill-mode="vf">Variable vs. Fixed</button>
+            <button class="pill-btn" type="button" data-drill-mode="di">Direct vs. Indirect</button>
+            <button class="pill-btn" type="button" data-drill-mode="both">Dual-Axis Challenge</button>
+          </div>
+          <div class="drill-score">
+            <span id="drill-score-text">0 / 8 sorted</span>
+            <button class="pill-btn" type="button" id="btn-drill-shuffle">Shuffle</button>
+            <button class="pill-btn" type="button" id="btn-drill-reset">Reset</button>
+          </div>
+        </div>
+        <div class="drill-list" id="drill-list"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Formula Cheat Sheet -->
+    <section class="unit" id="sec-formulas">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Section 02 · Exam Formula Sheet</div>
+          <h2>Formula Cheat Sheet</h2>
+          <p class="unit-lead">Every break-even, cost, revenue, contribution, and target calculation required on IB SL Business Management exams. Toggle <strong>Hide Formulas</strong> to test active recall.</p>
+        </div>
+        <button class="done-check" type="button" data-section-done="sec-formulas"><span>○</span> Mark section done</button>
+      </div>
+
+      <div class="formula-controls">
+        <div class="seg-group" id="formula-filter-group">
+          <button class="pill-btn is-active" type="button" data-fcat="all">All 12</button>
+          <button class="pill-btn" type="button" data-fcat="core">Costs &amp; Revenue</button>
+          <button class="pill-btn" type="button" data-fcat="contrib">Contribution</button>
+          <button class="pill-btn" type="button" data-fcat="bep">Break-Even</button>
+          <button class="pill-btn" type="button" data-fcat="target">Targets &amp; Safety</button>
+        </div>
+        <button class="pill-btn" type="button" id="btn-mask-formulas">Test Myself (Hide Formulas)</button>
+      </div>
+
+      <div class="formula-grid" id="formula-grid"></div>
+    </section>
+
+    <!-- SECTION 3: Interactive Break-Even Chart Visualizer -->
+    <section class="unit" id="sec-chart">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Section 03 · Interactive Break-Even Lab</div>
+          <h2>Break-Even Chart Visualizer</h2>
+          <p class="unit-lead">Adjust Dan Electro's <strong>TFC</strong>, <strong>VC per unit</strong>, and <strong>Selling Price (P)</strong> to see how cost/revenue lines, the Break-Even Point, and Profit/Loss regions shift in real time.</p>
+        </div>
+        <button class="done-check" type="button" data-section-done="sec-chart"><span>○</span> Mark section done</button>
+      </div>
+
+      <div class="viz-shell">
+        <div class="viz-presets">
+          <div class="seg-group">
+            <button class="pill-btn is-primary" type="button" data-preset="dan">Dan Electro Default</button>
+            <button class="pill-btn" type="button" data-preset="rent">Rent Hike ($40k TFC)</button>
+            <button class="pill-btn" type="button" data-preset="bulk">Bulk Lens Discount ($180 VC)</button>
+            <button class="pill-btn" type="button" data-preset="cut">Price Cut ($230 P)</button>
+          </div>
+          <label class="pill-btn" style="cursor:pointer;">
+            <input type="checkbox" id="toggle-mos" checked style="margin:0 4px 0 0; accent-color: var(--accent);">
+            Show Margin of Safety
+          </label>
+        </div>
+
+        <div class="slider-grid">
+          <div class="slider-card">
+            <div class="slider-head">
+              <label class="slider-label" for="slider-tfc">Total Fixed Costs (TFC)</label>
+              <span class="slider-val" id="val-tfc">$30,000</span>
+            </div>
+            <input type="range" id="slider-tfc" min="5000" max="80000" step="1000" value="30000">
+            <div class="slider-bounds"><span>$5,000</span><span>$80,000</span></div>
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-head">
+              <label class="slider-label" for="slider-vc">Variable Cost / Unit (VC)</label>
+              <span class="slider-val" id="val-vc">$200</span>
+            </div>
+            <input type="range" id="slider-vc" min="50" max="380" step="5" value="200">
+            <div class="slider-bounds"><span>$50</span><span>Dan Electro: $1,600 ÷ 8</span><span>$380</span></div>
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-head">
+              <label class="slider-label" for="slider-p">Selling Price (P)</label>
+              <span class="slider-val" id="val-p">$250</span>
+            </div>
+            <input type="range" id="slider-p" min="100" max="500" step="5" value="250">
+            <div class="slider-bounds"><span>$100</span><span>$500</span></div>
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-head">
+              <label class="slider-label" for="slider-q">Actual / Target Output (Q)</label>
+              <span class="slider-val" id="val-q">700 units</span>
+            </div>
+            <input type="range" id="slider-q" min="0" max="1200" step="50" value="700">
+            <div class="slider-bounds"><span>0</span><span>For MoS &amp; Profit</span><span>1,200</span></div>
+          </div>
+        </div>
+
+        <div class="callout is-warn" id="chart-warning" hidden>
+          <span class="callout-label">No Break-Even Possible</span>
+          <span id="chart-warning-text"></span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Contribution / Unit</div>
+            <div class="kpi-num" id="kpi-contrib">$50</div>
+            <div class="kpi-sub">P − VC</div>
+          </div>
+          <div class="kpi-card is-accent">
+            <div class="kpi-label">Break-Even Qty (BEQ)</div>
+            <div class="kpi-num" id="kpi-beq">600 units</div>
+            <div class="kpi-sub" id="kpi-beq-sub">TFC ÷ (P − VC)</div>
+          </div>
+          <div class="kpi-card is-accent">
+            <div class="kpi-label">Break-Even Rev (BER)</div>
+            <div class="kpi-num" id="kpi-ber">$150,000</div>
+            <div class="kpi-sub">BEQ × P</div>
+          </div>
+          <div class="kpi-card" id="kpi-mos-card">
+            <div class="kpi-label">Margin of Safety</div>
+            <div class="kpi-num" id="kpi-mos">+100 units</div>
+            <div class="kpi-sub" id="kpi-mos-sub">At Q = 700 units</div>
+          </div>
+          <div class="kpi-card" id="kpi-profit-card">
+            <div class="kpi-label">Profit at Output Q</div>
+            <div class="kpi-num" id="kpi-profit">$5,000</div>
+            <div class="kpi-sub" id="kpi-profit-sub">TR − TC at 700 units</div>
+          </div>
+        </div>
+
+        <div class="chart-frame">
+          <div class="chart-legend">
+            <div class="legend-items">
+              <span class="legend-item"><span class="legend-swatch is-dashed"></span>FC (Fixed Costs)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--bad);"></span>TC (Total Costs)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--good);"></span>TR (Total Revenue)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--accent); height:8px; width:8px; border-radius:999px;"></span>BEP</span>
+            </div>
+            <span style="font-family:var(--mono); font-size:10.5px; color:var(--ink-faint);">Hover chart to inspect any Q</span>
+          </div>
+          <svg id="bep-svg" class="chart-svg" viewBox="0 0 760 440" role="img" aria-label="Interactive Break-Even Chart"></svg>
+          <div class="chart-hover-bar" id="chart-hover-bar">
+            <span>Inspecting: <strong id="hv-q">Q = 600 units</strong></span>
+            <span>FC: <strong id="hv-fc">$30,000</strong></span>
+            <span>TVC: <strong id="hv-tvc">$120,000</strong></span>
+            <span>TC: <strong id="hv-tc">$150,000</strong></span>
+            <span>TR: <strong id="hv-tr">$150,000</strong></span>
+            <span>Profit/Loss: <strong id="hv-profit">$0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" aria-label="Break-even schedule across output levels">
+          <thead>
+            <tr>
+              <th>Output (Q)</th>
+              <th>Fixed Costs (FC)</th>
+              <th>Variable Costs (VC × Q)</th>
+              <th>Total Cost (TC)</th>
+              <th>Total Revenue (TR)</th>
+              <th>Profit / Loss</th>
+            </tr>
+          </thead>
+          <tbody id="bep-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="checklist-card">
+        <div class="checklist-head">
+          <div>
+            <span class="callout-label" style="margin-bottom:2px;">Never Lose Easy Paper Marks</span>
+            <div class="checklist-title">IB Exam Chart Checklist</div>
+          </div>
+          <span class="case-pill" id="checklist-count">0 / 5 checked</span>
+        </div>
+        <ul class="checklist-list" id="exam-checklist">
+          <li class="check-row" data-chk="axes" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="check-box" aria-hidden="true">✓</span>
+            <span class="check-text">Label the <strong>Y-axis</strong> as <code>Costs / Revenue ($)</code> and the <strong>X-axis</strong> as <code>Output / Quantity (units)</code> with an even, ruler-drawn scale.</span>
+          </li>
+          <li class="check-row" data-chk="lines" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="check-box" aria-hidden="true">✓</span>
+            <span class="check-text">Draw and clearly label all 3 straight lines: <code>FC</code> (horizontal), <code>TC</code> (starts at <code>FC</code> on the y-axis, never at 0), and <code>TR</code> (starts at the origin <code>(0, 0)</code>).</span>
+          </li>
+          <li class="check-row" data-chk="bep" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="check-box" aria-hidden="true">✓</span>
+            <span class="check-text">Mark and label the <strong>Break-Even Point (BEP)</strong> where <code>TR = TC</code>, and drop <strong>dotted lines to both axes</strong> showing BEQ and BER.</span>
+          </li>
+          <li class="check-row" data-chk="regions" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="check-box" aria-hidden="true">✓</span>
+            <span class="check-text">Label the <strong>Loss Region</strong> to the left of BEP (where <code>TC &gt; TR</code>) and the <strong>Profit Region</strong> to the right of BEP (where <code>TR &gt; TC</code>).</span>
+          </li>
+          <li class="check-row" data-chk="title" tabindex="0" role="checkbox" aria-checked="false">
+            <span class="check-box" aria-hidden="true">✓</span>
+            <span class="check-text">Include a clear <strong>chart title</strong> naming the business (e.g., <em>Break-Even Chart for Dan Electro Camera Business</em>) and mark <strong>Margin of Safety</strong> if actual output is given.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Worked Walkthrough & Randomized Practice Generator -->
+    <section class="unit" id="sec-practice">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Section 04 · 8 Core Calculations</div>
+          <h2>Worked Walkthrough &amp; Practice Generator</h2>
+          <p class="unit-lead">Practice all 8 exam calculations using Dan Electro's baseline numbers, then hit <strong>New Random Numbers</strong> to drill unlimited fresh problem sets with full algebraic steps.</p>
+        </div>
+        <button class="done-check" type="button" data-section-done="sec-practice"><span>○</span> Mark section done</button>
+      </div>
+
+      <div class="practice-bar">
+        <div class="practice-bar-top">
+          <div>
+            <div class="unit-kicker" id="scenario-kicker" style="margin-bottom:2px;">Default Case Study · Worksheet Preset</div>
+            <div class="scenario-title" id="scenario-title">Dan Electro Camera Business</div>
+          </div>
+          <div class="seg-group">
+            <button class="pill-btn is-primary" type="button" id="btn-random-set">New Random Numbers</button>
+            <button class="pill-btn" type="button" id="btn-reset-dan">Reset to Dan Electro</button>
+            <button class="pill-btn" type="button" id="btn-load-chart">Plot in Chart ↑</button>
+            <button class="pill-btn" type="button" id="btn-toggle-all-sol">Show All Steps</button>
+          </div>
+        </div>
+        <div class="scenario-given" id="scenario-given"></div>
+      </div>
+
+      <div class="q-list" id="practice-list"></div>
+    </section>
+
+    <!-- SECTION 5: Evaluation — Limitations of Break-Even Analysis -->
+    <section class="unit" id="sec-eval">
+      <div class="unit-head">
+        <div>
+          <div class="unit-kicker">Section 05 · AO3 / AO4 Evaluation Flashcards</div>
+          <h2>Limitations of Break-Even Analysis</h2>
+          <p class="unit-lead">IB examiners cap generic textbook lists at low marks. Click each flashcard to compare the generic limitation against a full-marks <strong>Dan Electro</strong> contextualized argument.</p>
+        </div>
+        <button class="done-check" type="button" data-section-done="sec-eval"><span>○</span> Mark section done</button>
+      </div>
+
+      <div class="callout is-rubric">
+        <span class="callout-label">AO3 / AO4 Evaluation Formula (4-Mark &amp; 6-Mark Responses)</span>
+        <strong>1. State the assumption</strong> → <strong>2. Explain why it fails in reality</strong> → <strong>3. Anchor to Dan Electro's exact data</strong> (cameras, lenses/sensors, $30,000 TFC, $200 VC, $250 price) → <strong>4. Conclude with strategic impact</strong> (e.g., actual BEQ may rise above 600 units, so pair BEA with market research &amp; cash-flow forecasting).
+      </div>
+
+      <div class="eval-controls">
+        <span class="case-pill" id="eval-progress">0 / 4 limitations mastered</span>
+        <div class="seg-group">
+          <button class="pill-btn" type="button" id="btn-eval-expand">Expand All</button>
+          <button class="pill-btn" type="button" id="btn-eval-collapse">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="eval-list" id="eval-list"></div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const STORE_KEY = 'ascendo:business-breakeven:v1';
+
+      // ======================================================================
+      // Utilities & KaTeX Math Rendering (safe with $ currency amounts)
+      // ======================================================================
+      function typesetMath(root = document.body) {
+        if (typeof window.renderMathInElement !== 'function') return;
+        window.renderMathInElement(root, {
+          delimiters: [
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false },
+          ],
+          throwOnError: false,
+        });
+      }
+
+      function fmtMoney(n, decimals = 0) {
+        const neg = n < 0;
+        const abs = Math.abs(n);
+        const formatted = abs.toLocaleString('en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        });
+        return `${neg ? '−$' : '$'}${formatted}`;
+      }
+
+      function fmtTexMoney(n, decimals = 0) {
+        const neg = n < 0;
+        const abs = Math.abs(n);
+        const formatted = abs.toLocaleString('en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        }).replace(/,/g, '{,}');
+        return `${neg ? '-\\$' : '\\$'}${formatted}`;
+      }
+
+      function fmtInt(n) {
+        return Math.round(n).toLocaleString('en-US');
+      }
+
+      function fmtTexInt(n) {
+        return Math.round(n).toLocaleString('en-US').replace(/,/g, '{,}');
+      }
+
+      // ======================================================================
+      // Persisted Study State
+      // ======================================================================
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              sections: parsed.sections || {},
+              checklist: parsed.checklist || {},
+              evalMastered: parsed.evalMastered || {},
+              solvedDefault: parsed.solvedDefault || {},
+            };
+          }
+        } catch (_) {}
+        return { sections: {}, checklist: {}, evalMastered: {}, solvedDefault: {} };
+      }
+
+      const appState = loadState();
+      function saveState() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(appState));
+        } catch (_) {}
+      }
+
+      // ======================================================================
+      // Section 1: Cost Classification Sorting Drill
+      // ======================================================================
+      const COST_ITEMS = [
+        {
+          id: 'lenses',
+          name: 'Optical camera lenses & glass elements',
+          sub: 'Purchased per camera assembled on the line',
+          vf: 'VC',
+          di: 'Direct',
+          whyVF: 'Every additional camera assembled requires another lens unit, so total lens spend rises linearly with output.',
+          whyDI: 'Lens components are physically built into each camera and directly traceable to camera production.',
+        },
+        {
+          id: 'rent',
+          name: 'Factory building rent ($14,000 / quarter)',
+          sub: 'Signed 2-year commercial warehouse lease',
+          vf: 'FC',
+          di: 'Indirect',
+          whyVF: 'The lease payment stays fixed whether Dan Electro builds 0 or 1,200 cameras this quarter.',
+          whyDI: 'Facility rent supports administration, storage, and general operations—not a single traceable camera unit.',
+        },
+        {
+          id: 'sensors',
+          name: 'CMOS image sensors',
+          sub: 'One sensor chip installed inside each camera body',
+          vf: 'VC',
+          di: 'Direct',
+          whyVF: 'Zero output means zero sensors consumed; doubling output doubles sensor expenditure.',
+          whyDI: 'A core raw component directly attributable to each unit of camera output.',
+        },
+        {
+          id: 'mgmt',
+          name: 'Management & finance salaries',
+          sub: 'Fixed monthly contracts for operations managers',
+          vf: 'FC',
+          di: 'Indirect',
+          whyVF: 'Salaried managers earn the same pay in the short run regardless of monthly camera volume.',
+          whyDI: 'Management oversees the entire firm rather than directly assembling an individual camera.',
+        },
+        {
+          id: 'packaging',
+          name: 'Branded retail camera boxes & foam inserts',
+          sub: 'One custom box and manual printed per camera',
+          vf: 'VC',
+          di: 'Direct',
+          whyVF: 'Packaging spend scales directly with the number of cameras finished and packed.',
+          whyDI: 'Clearly and directly attributable to each individual camera unit sold.',
+        },
+        {
+          id: 'insurance',
+          name: 'Annual business liability & fire insurance',
+          sub: 'Flat policy premium covering the premises',
+          vf: 'FC',
+          di: 'Indirect',
+          whyVF: 'Insurance premiums do not fluctuate day-to-day with camera output levels.',
+          whyDI: 'An overhead cost protecting the business as a whole, not linkable to one specific unit.',
+        },
+        {
+          id: 'shipping',
+          name: 'Per-unit courier shipping & fulfillment fee',
+          sub: 'Charged by logistics partner per camera dispatched',
+          vf: 'VC',
+          di: 'Direct',
+          whyVF: 'Each camera shipped triggers an extra delivery charge, varying directly with sales volume.',
+          whyDI: 'Directly tied to delivering a specific camera unit to a customer.',
+        },
+        {
+          id: 'legal',
+          name: 'Legal, accounting & general admin expenses',
+          sub: 'Retainer for corporate compliance and bookkeeping',
+          vf: 'FC',
+          di: 'Indirect',
+          whyVF: 'Administrative retainers remain constant in the short run regardless of production volume.',
+          whyDI: 'Classic business overhead—cannot be directly traced to any single unit of output.',
+        },
+        {
+          id: 'lease',
+          name: 'Dedicated camera calibration machine lease',
+          sub: 'Fixed monthly lease used solely for Dan Electro cameras',
+          vf: 'FC',
+          di: 'Direct',
+          whyVF: 'The monthly equipment lease stays constant even if output rises or falls in the short run.',
+          whyDI: 'Exam nuance! Because this machine is dedicated exclusively to the camera line, it is a Fixed Direct cost.',
+        },
+        {
+          id: 'marketing',
+          name: 'Brand awareness & social media ad campaign',
+          sub: 'Quarterly brand budget promoting Dan Electro',
+          vf: 'FC',
+          di: 'Indirect',
+          whyVF: 'Committed as a fixed campaign budget in the short run rather than changing per unit built.',
+          whyDI: 'General brand marketing is an overhead that cannot be linked to a single unit of output.',
+        },
+      ];
+
+      let drillMode = 'vf'; // 'vf' | 'di' | 'both'
+      let drillOrder = COST_ITEMS.map((item) => item.id);
+      const drillPicks = { vf: {}, di: {}, both: {} };
+
+      function renderDrill() {
+        const host = document.getElementById('drill-list');
+        host.innerHTML = '';
+
+        let totalCorrect = 0;
+        let totalItems = drillOrder.length;
+
+        drillOrder.forEach((id) => {
+          const item = COST_ITEMS.find((c) => c.id === id);
+          const card = document.createElement('div');
+          card.className = 'sort-item';
+
+          if (drillMode === 'vf' || drillMode === 'di') {
+            const pick = drillPicks[drillMode][id];
+            const correctAns = drillMode === 'vf' ? item.vf : item.di;
+            const opts = drillMode === 'vf'
+              ? [{ val: 'VC', label: 'Variable Cost (VC)' }, { val: 'FC', label: 'Fixed Cost (FC)' }]
+              : [{ val: 'Direct', label: 'Direct Cost' }, { val: 'Indirect', label: 'Indirect (Overhead)' }];
+
+            const isRight = pick && pick === correctAns;
+            const isWrong = pick && pick !== correctAns;
+            if (isRight) {
+              card.classList.add('is-right');
+              totalCorrect++;
+            } else if (isWrong) {
+              card.classList.add('is-wrong');
+            }
+
+            const why = drillMode === 'vf' ? item.whyVF : item.whyDI;
+            card.innerHTML = `
+              <div class="sort-item-head">
+                <div>
+                  <div class="sort-name">${item.name}</div>
+                  <div class="sort-sub">${item.sub}</div>
+                </div>
+              </div>
+              <div class="sort-actions">
+                ${opts.map((o) => {
+                  let cls = 'sort-btn';
+                  if (pick === o.val && o.val === correctAns) cls += ' is-picked-right';
+                  else if (pick === o.val && o.val !== correctAns) cls += ' is-picked-wrong';
+                  else if (pick && o.val === correctAns) cls += ' is-reveal-right';
+                  return `<button type="button" class="${cls}" data-sort-id="${id}" data-sort-axis="${drillMode}" data-sort-val="${o.val}">${o.label}</button>`;
+                }).join('')}
+              </div>
+              ${pick ? `<div class="sort-feedback"><strong>${isRight ? 'Correct.' : `Not quite — ${correctAns}.`}</strong> ${why}</div>` : ''}
+            `;
+          } else {
+            // Dual-axis challenge
+            const pickObj = drillPicks.both[id] || {};
+            const vfRight = pickObj.vf === item.vf;
+            const diRight = pickObj.di === item.di;
+            const bothDone = Boolean(pickObj.vf && pickObj.di);
+            if (bothDone && vfRight && diRight) {
+              card.classList.add('is-right');
+              totalCorrect++;
+            } else if ((pickObj.vf && !vfRight) || (pickObj.di && !diRight)) {
+              card.classList.add('is-wrong');
+            }
+
+            const btnCls = (axis, val, ans) => {
+              const chosen = pickObj[axis];
+              let c = 'sort-btn';
+              if (chosen === val && val === ans) c += ' is-picked-right';
+              else if (chosen === val && val !== ans) c += ' is-picked-wrong';
+              else if (chosen && val === ans) c += ' is-reveal-right';
+              return c;
+            };
+
+            card.innerHTML = `
+              <div class="sort-item-head">
+                <div>
+                  <div class="sort-name">${item.name}</div>
+                  <div class="sort-sub">${item.sub}</div>
+                </div>
+              </div>
+              <div>
+                <div class="dual-axis-label">1. Output Behavior</div>
+                <div class="sort-actions">
+                  <button type="button" class="${btnCls('vf', 'VC', item.vf)}" data-sort-id="${id}" data-sort-axis="both-vf" data-sort-val="VC">Variable (VC)</button>
+                  <button type="button" class="${btnCls('vf', 'FC', item.vf)}" data-sort-id="${id}" data-sort-axis="both-vf" data-sort-val="FC">Fixed (FC)</button>
+                </div>
+              </div>
+              <div>
+                <div class="dual-axis-label">2. Product Traceability</div>
+                <div class="sort-actions">
+                  <button type="button" class="${btnCls('di', 'Direct', item.di)}" data-sort-id="${id}" data-sort-axis="both-di" data-sort-val="Direct">Direct</button>
+                  <button type="button" class="${btnCls('di', 'Indirect', item.di)}" data-sort-id="${id}" data-sort-axis="both-di" data-sort-val="Indirect">Indirect</button>
+                </div>
+              </div>
+              ${bothDone ? `<div class="sort-feedback"><strong>${vfRight && diRight ? 'Both axes correct!' : `Key: ${item.vf} & ${item.di}.`}</strong> ${item.whyVF} ${item.whyDI}</div>` : ''}
+            `;
+          }
+
+          host.appendChild(card);
+        });
+
+        document.getElementById('drill-score-text').textContent = `${totalCorrect} / ${totalItems} correct`;
+      }
+
+      document.getElementById('drill-mode-group').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-drill-mode]');
+        if (!btn) return;
+        drillMode = btn.dataset.drillMode;
+        document.querySelectorAll('#drill-mode-group [data-drill-mode]').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.drillMode === drillMode);
+        });
+        renderDrill();
+      });
+
+      document.getElementById('drill-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('.sort-btn');
+        if (!btn) return;
+        const { sortId, sortAxis, sortVal } = btn.dataset;
+        if (sortAxis === 'vf' || sortAxis === 'di') {
+          drillPicks[sortAxis][sortId] = sortVal;
+        } else if (sortAxis === 'both-vf') {
+          drillPicks.both[sortId] = { ...(drillPicks.both[sortId] || {}), vf: sortVal };
+        } else if (sortAxis === 'both-di') {
+          drillPicks.both[sortId] = { ...(drillPicks.both[sortId] || {}), di: sortVal };
+        }
+        renderDrill();
+      });
+
+      document.getElementById('btn-drill-shuffle').addEventListener('click', () => {
+        for (let i = drillOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [drillOrder[i], drillOrder[j]] = [drillOrder[j], drillOrder[i]];
+        }
+        renderDrill();
+      });
+
+      document.getElementById('btn-drill-reset').addEventListener('click', () => {
+        drillPicks[drillMode] = {};
+        renderDrill();
+      });
+
+      // ======================================================================
+      // Section 2: Formula Cheat Sheet (All 12 Exam Formulas)
+      // ======================================================================
+      const FORMULAS = [
+        {
+          num: '01',
+          cat: 'core',
+          catLabel: 'Costs & Revenue',
+          name: 'Variable Cost per Unit',
+          tex: '\\text{VC} = \\frac{\\text{Total Variable Cost}}{\\text{Quantity}}',
+          tip: '<strong>Dan Electro:</strong> $1,600 ÷ 8 cameras = <strong>$200/camera</strong>. Always convert batch costs to per-unit VC first.',
+        },
+        {
+          num: '02',
+          cat: 'core',
+          catLabel: 'Costs & Revenue',
+          name: 'Total Cost',
+          tex: '\\text{TC} = \\text{TFC} + (\\text{VC} \\times Q)',
+          tip: '<strong>Graph link:</strong> TC begins at TFC ($30,000) on the y-axis when Q = 0 and rises with slope VC ($200).',
+        },
+        {
+          num: '03',
+          cat: 'core',
+          catLabel: 'Costs & Revenue',
+          name: 'Total Revenue',
+          tex: '\\text{TR} = P \\times Q',
+          tip: '<strong>Graph link:</strong> TR starts at the origin (0, 0) and rises with slope P ($250).',
+        },
+        {
+          num: '04',
+          cat: 'contrib',
+          catLabel: 'Contribution',
+          name: 'Contribution per Unit',
+          tex: '\\text{Contribution per Unit} = P - \\text{VC}',
+          tip: '<strong>Dan Electro:</strong> $250 − $200 = <strong>$50</strong> left from each camera to pay off fixed costs (then generate profit).',
+        },
+        {
+          num: '05',
+          cat: 'contrib',
+          catLabel: 'Contribution',
+          name: 'Total Contribution',
+          tex: '\\text{Total Contribution} = (P - \\text{VC}) \\times Q',
+          tip: '<strong>Dan Electro (700 units):</strong> $50 × 700 = <strong>$35,000</strong>. Equivalent to TR − TVC.',
+        },
+        {
+          num: '06',
+          cat: 'contrib',
+          catLabel: 'Contribution',
+          name: 'Profit (via Contribution)',
+          tex: '\\text{Profit} = \\text{Total Contribution} - \\text{TFC}',
+          tip: '<strong>Dan Electro (700 units):</strong> $35,000 − $30,000 = <strong>$5,000 profit</strong>. Negative result = loss.',
+        },
+        {
+          num: '07',
+          cat: 'bep',
+          catLabel: 'Break-Even',
+          name: 'Break-Even Quantity (BEQ)',
+          tex: '\\text{BEQ} = \\frac{\\text{TFC}}{P - \\text{VC}}',
+          tip: '<strong>Exam rule:</strong> Always round <strong>up</strong> to the next whole unit if BEQ is a decimal (you cannot sell half a camera to break even).',
+        },
+        {
+          num: '08',
+          cat: 'bep',
+          catLabel: 'Break-Even',
+          name: 'Break-Even Revenue (BER)',
+          tex: '\\text{BER} = \\text{BEQ} \\times P',
+          tip: '<strong>Dan Electro:</strong> 600 × $250 = <strong>$150,000</strong>. Matches the y-coordinate of the BEP on the chart.',
+        },
+        {
+          num: '09',
+          cat: 'target',
+          catLabel: 'Targets & Safety',
+          name: 'Target Profit Output (TPO)',
+          tex: '\\text{TPO} = \\frac{\\text{TFC} + \\text{Target Profit}}{P - \\text{VC}}',
+          tip: '<strong>Dan Electro ($10k target):</strong> ($30,000 + $10,000) ÷ $50 = <strong>800 units</strong>. Round up if non-integer.',
+        },
+        {
+          num: '10',
+          cat: 'target',
+          catLabel: 'Targets & Safety',
+          name: 'Target Profit',
+          tex: '\\text{Target Profit} = \\bigl(\\text{Output} \\times (P - \\text{VC})\\bigr) - \\text{TFC}',
+          tip: '<strong>Dan Electro (850 units):</strong> (850 × $50) − $30,000 = <strong>$12,500</strong>.',
+        },
+        {
+          num: '11',
+          cat: 'target',
+          catLabel: 'Targets & Safety',
+          name: 'Target Price',
+          tex: 'P = \\frac{\\text{TFC} + \\text{Target Profit}}{\\text{Target Output}} + \\text{VC}',
+          tip: '<strong>Dan Electro (700 units, $10k):</strong> ($40,000 ÷ 700) + $200 = <strong>$257.14</strong>. State prices to 2 decimal places.',
+        },
+        {
+          num: '12',
+          cat: 'target',
+          catLabel: 'Targets & Safety',
+          name: 'Margin of Safety (MoS)',
+          tex: '\\text{MoS} = \\text{Actual/Target Output} - \\text{BEQ}',
+          tip: '<strong>Meaning:</strong> How far sales can drop before Dan Electro starts making a loss. At 700 units, MoS = <strong>+100 cameras</strong>.',
+        },
+      ];
+
+      let activeFormulaCat = 'all';
+      let formulasMasked = false;
+      const peekedFormulas = new Set();
+
+      function renderFormulas() {
+        const host = document.getElementById('formula-grid');
+        host.innerHTML = '';
+
+        FORMULAS
+          .filter((f) => activeFormulaCat === 'all' || f.cat === activeFormulaCat)
+          .forEach((f) => {
+            const isMasked = formulasMasked && !peekedFormulas.has(f.num);
+            const card = document.createElement('article');
+            card.className = 'formula-card';
+            card.innerHTML = `
+              <div class="formula-meta">
+                <span class="formula-num">Formula ${f.num}</span>
+                <span class="formula-cat">${f.catLabel}</span>
+              </div>
+              <h3 class="formula-name">${f.name}</h3>
+              <div class="formula-math ${isMasked ? 'is-masked' : ''}" data-fnum="${f.num}" title="${isMasked ? 'Click to reveal formula' : ''}">
+                <div class="formula-eq">\\[${f.tex}\\]</div>
+                <span class="formula-mask-hint">Click to reveal</span>
+              </div>
+              <p class="formula-tip">${f.tip}</p>
+            `;
+            host.appendChild(card);
+          });
+
+        typesetMath(host);
+      }
+
+      document.getElementById('formula-filter-group').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-fcat]');
+        if (!btn) return;
+        activeFormulaCat = btn.dataset.fcat;
+        document.querySelectorAll('#formula-filter-group [data-fcat]').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.fcat === activeFormulaCat);
+        });
+        renderFormulas();
+      });
+
+      const btnMaskFormulas = document.getElementById('btn-mask-formulas');
+      btnMaskFormulas.addEventListener('click', () => {
+        formulasMasked = !formulasMasked;
+        peekedFormulas.clear();
+        btnMaskFormulas.classList.toggle('is-active', formulasMasked);
+        btnMaskFormulas.textContent = formulasMasked ? 'Reveal All Formulas' : 'Test Myself (Hide Formulas)';
+        renderFormulas();
+      });
+
+      document.getElementById('formula-grid').addEventListener('click', (e) => {
+        const box = e.target.closest('.formula-math');
+        if (!box || !formulasMasked) return;
+        const num = box.dataset.fnum;
+        if (peekedFormulas.has(num)) peekedFormulas.delete(num);
+        else peekedFormulas.add(num);
+        box.classList.toggle('is-masked', !peekedFormulas.has(num));
+      });
+
+      // ======================================================================
+      // Section 3: Interactive Break-Even Chart Visualizer (SVG + Auto Table)
+      // ======================================================================
+      const TABLE_QS = [0, 200, 400, 600, 800, 1000, 1200];
+      const MAX_Q = 1200;
+
+      const sliderTfc = document.getElementById('slider-tfc');
+      const sliderVc = document.getElementById('slider-vc');
+      const sliderP = document.getElementById('slider-p');
+      const sliderQ = document.getElementById('slider-q');
+      const toggleMos = document.getElementById('toggle-mos');
+      const svgEl = document.getElementById('bep-svg');
+
+      const chartState = {
+        tfc: 30000,
+        vc: 200,
+        p: 250,
+        actualQ: 700,
+        showMos: true,
+        hoverQ: 600,
+      };
+
+      const CHART_PRESETS = {
+        dan: { tfc: 30000, vc: 200, p: 250, actualQ: 700 },
+        rent: { tfc: 40000, vc: 200, p: 250, actualQ: 700 },
+        bulk: { tfc: 30000, vc: 180, p: 250, actualQ: 700 },
+        cut: { tfc: 30000, vc: 200, p: 230, actualQ: 700 },
+      };
+
+      function niceCeiling(maxVal) {
+        const raw = Math.max(maxVal, 40000);
+        const stepCandidates = [10000, 20000, 25000, 50000, 75000, 100000, 150000, 200000];
+        for (const step of stepCandidates) {
+          const ticks = Math.ceil(raw / step);
+          if (ticks <= 6) {
+            return { yMax: Math.max(ticks, 4) * step, yStep: step };
+          }
+        }
+        const fallbackStep = Math.ceil(raw / 6 / 50000) * 50000;
+        return { yMax: fallbackStep * 6, yStep: fallbackStep };
+      }
+
+      function updateHoverBar(q) {
+        const { tfc, vc, p } = chartState;
+        const clampedQ = Math.max(0, Math.min(MAX_Q, Math.round(q)));
+        const tvc = vc * clampedQ;
+        const tc = tfc + tvc;
+        const tr = p * clampedQ;
+        const prof = tr - tc;
+
+        document.getElementById('hv-q').textContent = `Q = ${fmtInt(clampedQ)} units`;
+        document.getElementById('hv-fc').textContent = fmtMoney(tfc);
+        document.getElementById('hv-tvc').textContent = fmtMoney(tvc);
+        document.getElementById('hv-tc').textContent = fmtMoney(tc);
+        document.getElementById('hv-tr').textContent = fmtMoney(tr);
+
+        const profEl = document.getElementById('hv-profit');
+        profEl.textContent = prof > 0 ? `+${fmtMoney(prof)}` : fmtMoney(prof);
+        profEl.style.color = prof > 0 ? 'var(--good)' : prof < 0 ? 'var(--bad)' : 'var(--accent)';
+      }
+
+      function renderChartAndTable() {
+        const { tfc, vc, p, actualQ, showMos } = chartState;
+        const contrib = p - vc;
+        const hasBEP = contrib > 0;
+        const beqExact = hasBEP ? tfc / contrib : null;
+        const beqCeil = hasBEP ? Math.ceil(beqExact) : null;
+        const berExact = hasBEP ? beqExact * p : null;
+        const mos = hasBEP ? actualQ - beqExact : null;
+        const profitAtQ = (p * actualQ) - (tfc + vc * actualQ);
+
+        // Slider labels
+        document.getElementById('val-tfc').textContent = fmtMoney(tfc);
+        document.getElementById('val-vc').textContent = fmtMoney(vc);
+        document.getElementById('val-p').textContent = fmtMoney(p);
+        document.getElementById('val-q').textContent = `${fmtInt(actualQ)} units`;
+
+        // Warning banner when P <= VC
+        const warnEl = document.getElementById('chart-warning');
+        const warnText = document.getElementById('chart-warning-text');
+        if (!hasBEP) {
+          warnEl.hidden = false;
+          warnText.textContent = `Selling Price (${fmtMoney(p)}) is ${p === vc ? 'equal to' : 'below'} Variable Cost (${fmtMoney(vc)}). Contribution per unit is ${fmtMoney(contrib)}, so TR can never overtake TC.`;
+        } else if (beqExact > MAX_Q) {
+          warnEl.hidden = false;
+          warnText.textContent = `Break-Even Quantity (${Math.round(beqExact * 10) / 10} units) exceeds the 0–1,200 camera chart window. Raise P, lower VC, or reduce TFC to bring BEP inside 1,200 units.`;
+        } else {
+          warnEl.hidden = true;
+        }
+
+        // KPIs
+        document.getElementById('kpi-contrib').textContent = fmtMoney(contrib);
+        if (hasBEP) {
+          const isExactInt = Math.abs(beqExact - Math.round(beqExact)) < 1e-6;
+          document.getElementById('kpi-beq').textContent = isExactInt
+            ? `${fmtInt(beqExact)} units`
+            : `${beqExact.toFixed(1)} → ${fmtInt(beqCeil)} units`;
+          document.getElementById('kpi-beq-sub').textContent = isExactInt
+            ? `${fmtMoney(tfc)} ÷ ${fmtMoney(contrib)}`
+            : `Round up to ${fmtInt(beqCeil)} whole units`;
+          document.getElementById('kpi-ber').textContent = fmtMoney(Math.round(berExact));
+
+          const mosRounded = Math.round(mos * 10) / 10;
+          document.getElementById('kpi-mos').textContent = `${mosRounded >= 0 ? '+' : ''}${mosRounded.toLocaleString('en-US')} units`;
+          document.getElementById('kpi-mos-sub').textContent = mosRounded >= 0
+            ? `Buffer above BEQ at Q = ${fmtInt(actualQ)}`
+            : `Below BEQ by ${Math.abs(mosRounded).toLocaleString('en-US')} units`;
+          const mosCard = document.getElementById('kpi-mos-card');
+          mosCard.classList.toggle('is-good', mosRounded > 0);
+          mosCard.classList.toggle('is-bad', mosRounded < 0);
+        } else {
+          document.getElementById('kpi-beq').textContent = 'No BEP';
+          document.getElementById('kpi-beq-sub').textContent = 'Requires P > VC';
+          document.getElementById('kpi-ber').textContent = '—';
+          document.getElementById('kpi-mos').textContent = '—';
+          document.getElementById('kpi-mos-sub').textContent = 'No break-even reached';
+          document.getElementById('kpi-mos-card').classList.remove('is-good', 'is-bad');
+        }
+
+        document.getElementById('kpi-profit').textContent = profitAtQ > 0 ? `+${fmtMoney(profitAtQ)}` : fmtMoney(profitAtQ);
+        document.getElementById('kpi-profit-sub').textContent = `TR − TC at Q = ${fmtInt(actualQ)} units`;
+        const profCard = document.getElementById('kpi-profit-card');
+        profCard.classList.toggle('is-good', profitAtQ > 0);
+        profCard.classList.toggle('is-bad', profitAtQ < 0);
+
+        // SVG Geometry
+        const W = 760;
+        const H = 440;
+        const padL = 88;
+        const padR = 58;
+        const padT = 34;
+        const padB = 64;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const maxDataY = Math.max(p * MAX_Q, tfc + vc * MAX_Q, tfc * 1.35);
+        const { yMax, yStep } = niceCeiling(maxDataY);
+
+        const xOf = (q) => padL + (q / MAX_Q) * plotW;
+        const yOf = (val) => padT + plotH - (val / yMax) * plotH;
+
+        const y0 = yOf(0);
+        const tc0 = yOf(tfc);
+        const tcEnd = yOf(tfc + vc * MAX_Q);
+        const tr0 = yOf(0);
+        const trEnd = yOf(p * MAX_Q);
+        const fcY = yOf(tfc);
+
+        const bepInRange = hasBEP && beqExact >= 0 && beqExact <= MAX_Q;
+        const bx = bepInRange ? xOf(beqExact) : null;
+        const by = bepInRange ? yOf(berExact) : null;
+
+        // Regions (Loss & Profit polygons)
+        let regionsSvg = '';
+        if (bepInRange) {
+          const lossPts = `${xOf(0).toFixed(1)},${tr0.toFixed(1)} ${xOf(0).toFixed(1)},${tc0.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+          const profitPts = `${bx.toFixed(1)},${by.toFixed(1)} ${xOf(MAX_Q).toFixed(1)},${trEnd.toFixed(1)} ${xOf(MAX_Q).toFixed(1)},${tcEnd.toFixed(1)}`;
+          regionsSvg += `<polygon points="${lossPts}" fill="var(--bad-wash)"/>`;
+          regionsSvg += `<polygon points="${profitPts}" fill="var(--good-wash)"/>`;
+
+          // Region Labels (placed at centroids if space allows)
+          if (beqExact >= 180) {
+            const lx = xOf(beqExact * 0.32);
+            const ly = yOf((tfc + (tfc + vc * beqExact * 0.32) + p * beqExact * 0.32) / 3);
+            regionsSvg += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="var(--bad)" font-family="var(--mono)" font-size="11" font-weight="600" letter-spacing="0.08em">LOSS</text>`;
+          }
+          if (MAX_Q - beqExact >= 180) {
+            const pq = beqExact + (MAX_Q - beqExact) * 0.68;
+            const px = xOf(pq);
+            const py = yOf(((tfc + vc * pq) + (p * pq)) / 2);
+            regionsSvg += `<text x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="middle" fill="var(--good)" font-family="var(--mono)" font-size="11" font-weight="600" letter-spacing="0.08em">PROFIT</text>`;
+          }
+        } else {
+          // Entire window is loss
+          const allLoss = `${xOf(0).toFixed(1)},${tr0.toFixed(1)} ${xOf(0).toFixed(1)},${tc0.toFixed(1)} ${xOf(MAX_Q).toFixed(1)},${tcEnd.toFixed(1)} ${xOf(MAX_Q).toFixed(1)},${trEnd.toFixed(1)}`;
+          regionsSvg += `<polygon points="${allLoss}" fill="var(--bad-wash)"/>`;
+          const midQ = MAX_Q * 0.55;
+          const ly = yOf(((tfc + vc * midQ) + (p * midQ)) / 2);
+          regionsSvg += `<text x="${xOf(midQ).toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="var(--bad)" font-family="var(--mono)" font-size="11" font-weight="600" letter-spacing="0.08em">LOSS REGION</text>`;
+        }
+
+        // Gridlines & Ticks
+        let gridSvg = '';
+        for (let v = 0; v <= yMax + 1; v += yStep) {
+          const yy = yOf(v);
+          const lbl = v === 0 ? '$0' : `$${Math.round(v / 1000)}k`;
+          gridSvg += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="var(--border)" stroke-width="1"/>`;
+          gridSvg += `<text x="${padL - 10}" y="${(yy + 4).toFixed(1)}" text-anchor="end" fill="var(--ink-muted)" font-family="var(--mono)" font-size="11">${lbl}</text>`;
+        }
+
+        TABLE_QS.forEach((q) => {
+          const xx = xOf(q);
+          gridSvg += `<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>`;
+          gridSvg += `<line x1="${xx.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${xx.toFixed(1)}" y2="${(y0 + 5).toFixed(1)}" stroke="var(--border-strong)" stroke-width="1.2"/>`;
+          gridSvg += `<text x="${xx.toFixed(1)}" y="${(y0 + 20).toFixed(1)}" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--mono)" font-size="11">${q}</text>`;
+        });
+
+        // Margin of Safety overlay
+        let mosSvg = '';
+        if (showMos && bepInRange && actualQ !== Math.round(beqExact)) {
+          const ax = xOf(actualQ);
+          const isPositive = actualQ > beqExact;
+          const color = isPositive ? 'var(--good)' : 'var(--bad)';
+          const yBracket = y0 - 14;
+          mosSvg += `
+            <line x1="${ax.toFixed(1)}" y1="${padT}" x2="${ax.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="${color}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7"/>
+            <line x1="${bx.toFixed(1)}" y1="${yBracket.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${yBracket.toFixed(1)}" stroke="${color}" stroke-width="2.2"/>
+            <circle cx="${ax.toFixed(1)}" cy="${yBracket.toFixed(1)}" r="3" fill="${color}"/>
+            <text x="${((bx + ax) / 2).toFixed(1)}" y="${(yBracket - 6).toFixed(1)}" text-anchor="middle" fill="${color}" font-family="var(--mono)" font-size="10.5" font-weight="600">
+              MoS ${isPositive ? '+' : ''}${Math.round((actualQ - beqExact) * 10) / 10}
+            </text>
+          `;
+        }
+
+        // BEP Dotted Guides & Callout
+        let bepSvg = '';
+        if (bepInRange) {
+          const labelOnRight = bx < W - padR - 175;
+          const pillX = labelOnRight ? bx + 10 : bx - 166;
+          const pillY = Math.max(padT + 6, Math.min(by - 32, y0 - 44));
+          const bepQText = Math.abs(beqExact - Math.round(beqExact)) < 1e-6 ? fmtInt(beqExact) : beqExact.toFixed(1);
+          const bepRevText = fmtMoney(Math.round(berExact));
+
+          bepSvg = `
+            <line x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <line x1="${padL}" y1="${by.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="6" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.6"/>
+            <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="2.5" fill="var(--accent)"/>
+            <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="156" height="24" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1"/>
+            <text x="${(pillX + 78).toFixed(1)}" y="${(pillY + 15.5).toFixed(1)}" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="10.5" font-weight="600">BEP (${bepQText}, ${bepRevText})</text>
+          `;
+        }
+
+        // Right-edge line labels with gentle collision avoidance
+        const endLabels = [
+          { key: 'TR', y: trEnd, color: 'var(--good)' },
+          { key: 'TC', y: tcEnd, color: 'var(--bad)' },
+          { key: 'FC', y: fcY, color: 'var(--info)' },
+        ].sort((a, b) => a.y - b.y);
+        for (let i = 1; i < endLabels.length; i++) {
+          if (endLabels[i].y - endLabels[i - 1].y < 16) {
+            endLabels[i].y = endLabels[i - 1].y + 16;
+          }
+        }
+        const endLabelsSvg = endLabels
+          .map((lbl) => `<text x="${(W - padR + 8).toFixed(1)}" y="${(lbl.y + 4).toFixed(1)}" fill="${lbl.color}" font-family="var(--mono)" font-size="11.5" font-weight="700">${lbl.key}</text>`)
+          .join('');
+
+        // Hover guide element (updated smoothly on mousemove)
+        const hx = xOf(chartState.hoverQ);
+
+        svgEl.innerHTML = `
+          ${gridSvg}
+          ${regionsSvg}
+          <!-- Axes -->
+          <line x1="${padL}" y1="${padT - 4}" x2="${padL}" y2="${y0.toFixed(1)}" stroke="var(--border-strong)" stroke-width="1.6"/>
+          <line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR + 4}" y2="${y0.toFixed(1)}" stroke="var(--border-strong)" stroke-width="1.6"/>
+          <!-- FC, TC, TR Lines -->
+          <line x1="${xOf(0).toFixed(1)}" y1="${fcY.toFixed(1)}" x2="${xOf(MAX_Q).toFixed(1)}" y2="${fcY.toFixed(1)}" stroke="var(--info)" stroke-width="2" stroke-dasharray="6 4"/>
+          <line x1="${xOf(0).toFixed(1)}" y1="${tc0.toFixed(1)}" x2="${xOf(MAX_Q).toFixed(1)}" y2="${tcEnd.toFixed(1)}" stroke="var(--bad)" stroke-width="2.4"/>
+          <line x1="${xOf(0).toFixed(1)}" y1="${tr0.toFixed(1)}" x2="${xOf(MAX_Q).toFixed(1)}" y2="${trEnd.toFixed(1)}" stroke="var(--good)" stroke-width="2.4"/>
+          ${mosSvg}
+          ${bepSvg}
+          ${endLabelsSvg}
+          <!-- Hover Crosshair -->
+          <line id="svg-hover-line" x1="${hx.toFixed(1)}" y1="${padT}" x2="${hx.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="var(--ink-faint)" stroke-width="1" stroke-dasharray="2 3" opacity="0"/>
+          <!-- Axis Titles -->
+          <text x="${(padL + plotW / 2).toFixed(1)}" y="${H - 14}" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="11.5" font-weight="600">Output / Quantity (units)</text>
+          <text transform="translate(20, ${(padT + plotH / 2).toFixed(1)}) rotate(-90)" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="11.5" font-weight="600">Costs / Revenue ($)</text>
+          <!-- Interactive Hit Overlay -->
+          <rect id="svg-hit" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair;"/>
+        `;
+
+        // Hover inspection handlers
+        const hitRect = document.getElementById('svg-hit');
+        const hoverLine = document.getElementById('svg-hover-line');
+        const onMove = (evt) => {
+          const rect = svgEl.getBoundingClientRect();
+          const svgX = ((evt.clientX - rect.left) / rect.width) * W;
+          const rawQ = ((svgX - padL) / plotW) * MAX_Q;
+          const snappedQ = Math.max(0, Math.min(MAX_Q, Math.round(rawQ / 10) * 10));
+          chartState.hoverQ = snappedQ;
+          const sx = xOf(snappedQ);
+          hoverLine.setAttribute('x1', sx.toFixed(1));
+          hoverLine.setAttribute('x2', sx.toFixed(1));
+          hoverLine.setAttribute('opacity', '0.85');
+          updateHoverBar(snappedQ);
+        };
+        hitRect.addEventListener('mousemove', onMove);
+        hitRect.addEventListener('click', onMove);
+        hitRect.addEventListener('mouseleave', () => {
+          hoverLine.setAttribute('opacity', '0');
+          updateHoverBar(bepInRange ? Math.round(beqExact) : actualQ);
+        });
+
+        updateHoverBar(bepInRange ? Math.round(beqExact) : actualQ);
+
+        // Auto-updating Data Table
+        const tbody = document.getElementById('bep-table-body');
+        tbody.innerHTML = TABLE_QS.map((q) => {
+          const tvc = vc * q;
+          const tc = tfc + tvc;
+          const tr = p * q;
+          const prof = tr - tc;
+          const isBEPRow = hasBEP && Math.abs(q - beqExact) < 0.001;
+          const profCls = prof > 0 ? 'val-pos' : prof < 0 ? 'val-neg' : '';
+          return `
+            <tr class="${isBEPRow ? 'is-bep' : ''}">
+              <td>${fmtInt(q)} units${isBEPRow ? '<span class="bep-pill">BEP</span>' : ''}</td>
+              <td>${fmtMoney(tfc)}</td>
+              <td>${fmtMoney(tvc)}</td>
+              <td>${fmtMoney(tc)}</td>
+              <td>${fmtMoney(tr)}</td>
+              <td class="${profCls}">${prof > 0 ? '+' : ''}${fmtMoney(prof)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function syncSlidersFromState() {
+        sliderTfc.value = Math.min(80000, Math.max(5000, chartState.tfc));
+        sliderVc.value = Math.min(380, Math.max(50, chartState.vc));
+        sliderP.value = Math.min(500, Math.max(100, chartState.p));
+        sliderQ.value = Math.min(1200, Math.max(0, chartState.actualQ));
+        toggleMos.checked = chartState.showMos;
+        renderChartAndTable();
+      }
+
+      sliderTfc.addEventListener('input', () => { chartState.tfc = Number(sliderTfc.value); renderChartAndTable(); });
+      sliderVc.addEventListener('input', () => { chartState.vc = Number(sliderVc.value); renderChartAndTable(); });
+      sliderP.addEventListener('input', () => { chartState.p = Number(sliderP.value); renderChartAndTable(); });
+      sliderQ.addEventListener('input', () => { chartState.actualQ = Number(sliderQ.value); renderChartAndTable(); });
+      toggleMos.addEventListener('change', () => { chartState.showMos = toggleMos.checked; renderChartAndTable(); });
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const preset = CHART_PRESETS[btn.dataset.preset];
+          if (!preset) return;
+          Object.assign(chartState, preset);
+          syncSlidersFromState();
+        });
+      });
+
+      // IB Exam Chart Checklist
+      function renderChecklist() {
+        const rows = document.querySelectorAll('#exam-checklist .check-row');
+        let checked = 0;
+        rows.forEach((row) => {
+          const key = row.dataset.chk;
+          const on = Boolean(appState.checklist[key]);
+          if (on) checked++;
+          row.classList.toggle('is-ticked', on);
+          row.setAttribute('aria-checked', String(on));
+        });
+        document.getElementById('checklist-count').textContent = `${checked} / ${rows.length} checked`;
+      }
+
+      document.getElementById('exam-checklist').addEventListener('click', (e) => {
+        const row = e.target.closest('.check-row');
+        if (!row) return;
+        const key = row.dataset.chk;
+        appState.checklist[key] = !appState.checklist[key];
+        saveState();
+        renderChecklist();
+      });
+      document.getElementById('exam-checklist').addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const row = e.target.closest('.check-row');
+        if (!row) return;
+        e.preventDefault();
+        row.click();
+      });
+
+      // ======================================================================
+      // Section 4: Worked Walkthrough & Randomized Practice Generator
+      // ======================================================================
+      const DAN_ELECTRO_SCENARIO = {
+        isDefault: true,
+        name: 'Dan Electro Camera Business',
+        product: 'camera',
+        products: 'cameras',
+        tfc: 30000,
+        batchQty: 8,
+        batchCost: 1600, // VC = $200
+        vc: 200,
+        p: 250,
+        q1: 700,          // Q2 & Q3
+        targetProfit1: 10000, // Q6
+        q2: 850,          // Q7
+        q3: 700,          // Q8
+        targetProfit2: 10000, // Q8
+      };
+
+      const RANDOM_BUSINESSES = [
+        { name: 'Dan Electro Pro Audio', product: 'studio mic', products: 'studio mics' },
+        { name: 'Dan Electro Action Optics', product: 'action camera', products: 'action cameras' },
+        { name: 'Dan Electro Lens Works', product: 'prime lens', products: 'prime lenses' },
+        { name: 'Dan Electro Drone Studio', product: 'camera drone', products: 'camera drones' },
+        { name: 'Dan Electro Field Lighting', product: 'LED rig', products: 'LED rigs' },
+      ];
+
+      let activeScenario = { ...DAN_ELECTRO_SCENARIO };
+      let allStepsOpen = false;
+      const currentInputStatus = {}; // { p1: 'right' | 'wrong', ... }
+      const currentInputValues = {};
+      const openSolutions = new Set();
+
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function generateRandomScenario() {
+        const biz = pick(RANDOM_BUSINESSES);
+        const contrib = pick([30, 40, 50, 60, 75, 80, 100]);
+        const vc = pick([80, 100, 120, 140, 150, 160, 180, 200, 220, 240]);
+        const p = vc + contrib;
+        const batchQty = pick([5, 6, 8, 10, 12]);
+        const batchCost = vc * batchQty;
+        const beq = pick([300, 400, 500, 600, 700, 800]);
+        const tfc = beq * contrib;
+
+        const tpoDelta = pick([100, 150, 200, 250, 300]);
+        const targetProfit1 = tpoDelta * contrib; // guarantees exact integer TPO
+
+        const q1 = beq + pick([100, 150, 200]);
+        const q2 = beq + pick([200, 250, 300, 350]);
+        const q3 = beq + pick([50, 100, 150]);
+        const targetProfit2 = pick([8000, 10000, 12000, 15000, 18000, 20000]);
+
+        return {
+          isDefault: false,
+          name: biz.name,
+          product: biz.product,
+          products: biz.products,
+          tfc,
+          batchQty,
+          batchCost,
+          vc,
+          p,
+          q1,
+          targetProfit1,
+          q2,
+          q3,
+          targetProfit2,
+        };
+      }
+
+      function buildProblems(s) {
+        const contrib = s.p - s.vc;
+        const totalContribQ1 = contrib * s.q1;
+        const profitQ1 = totalContribQ1 - s.tfc;
+        const beq = s.tfc / contrib;
+        const ber = beq * s.p;
+        const tpo = (s.tfc + s.targetProfit1) / contrib;
+        const totalContribQ2 = s.q2 * contrib;
+        const targetProfitQ2 = totalContribQ2 - s.tfc;
+        const reqContribPerUnitQ3 = (s.tfc + s.targetProfit2) / s.q3;
+        const targetPriceRaw = reqContribPerUnitQ3 + s.vc;
+        const targetPrice = Math.round(targetPriceRaw * 100) / 100;
+
+        return [
+          {
+            id: 'p1',
+            num: '01',
+            title: 'Contribution per Unit',
+            formulaHint: 'P − VC',
+            prompt: `Find the variable cost per ${s.product} (given ${fmtMoney(s.batchCost)} for ${s.batchQty} ${s.products}) and calculate the contribution per unit at a selling price of ${fmtMoney(s.p)}.`,
+            prefix: '$',
+            suffix: `/ ${s.product}`,
+            answer: contrib,
+            tolerance: 0.01,
+            displayAnswer: `${fmtMoney(contrib)} per ${s.product}`,
+            steps: [
+              `Find variable cost per unit (VC): \\[\\text{VC} = \\frac{\\text{Total Variable Cost}}{\\text{Quantity}} = \\frac{${fmtTexMoney(s.batchCost)}}{${s.batchQty}} = ${fmtTexMoney(s.vc)}\\text{ per ${s.product}}\\]`,
+              `Write the contribution per unit formula: \\[\\text{Contribution per Unit} = P - \\text{VC}\\]`,
+              `Substitute \\(P = ${fmtTexMoney(s.p)}\\) and \\(\\text{VC} = ${fmtTexMoney(s.vc)}\\): \\[\\text{Contribution per Unit} = ${fmtTexMoney(s.p)} - ${fmtTexMoney(s.vc)} = ${fmtTexMoney(contrib)}\\]`,
+            ],
+            note: `Each ${s.product} sold contributes ${fmtMoney(contrib)} toward paying off the ${fmtMoney(s.tfc)} in fixed costs.`,
+          },
+          {
+            id: 'p2',
+            num: '02',
+            title: `Total Contribution at ${fmtInt(s.q1)} Units`,
+            formulaHint: '(P − VC) × Q',
+            prompt: `Calculate the total contribution if ${s.name} produces and sells ${fmtInt(s.q1)} ${s.products}.`,
+            prefix: '$',
+            suffix: '',
+            answer: totalContribQ1,
+            tolerance: 0.5,
+            displayAnswer: fmtMoney(totalContribQ1),
+            steps: [
+              `Write the total contribution formula: \\[\\text{Total Contribution} = (P - \\text{VC}) \\times Q\\]`,
+              `Substitute contribution per unit \\(= ${fmtTexMoney(contrib)}\\) and \\(Q = ${fmtTexInt(s.q1)}\\): \\[\\text{Total Contribution} = ${fmtTexMoney(contrib)} \\times ${fmtTexInt(s.q1)}\\]`,
+              `Multiply to simplify: \\[\\text{Total Contribution} = ${fmtTexMoney(totalContribQ1)}\\]`,
+            ],
+            note: `Alternative check: \\(\\text{TR} - \\text{TVC} = (${fmtTexMoney(s.p)} \\times ${fmtTexInt(s.q1)}) - (${fmtTexMoney(s.vc)} \\times ${fmtTexInt(s.q1)}) = ${fmtTexMoney(s.p * s.q1)} - ${fmtTexMoney(s.vc * s.q1)} = ${fmtTexMoney(totalContribQ1)}\\).`,
+          },
+          {
+            id: 'p3',
+            num: '03',
+            title: `Profit at ${fmtInt(s.q1)} Units`,
+            formulaHint: 'Total Contribution − TFC',
+            prompt: `Using your total contribution at ${fmtInt(s.q1)} units and Total Fixed Costs of ${fmtMoney(s.tfc)}, calculate the profit.`,
+            prefix: '$',
+            suffix: '',
+            answer: profitQ1,
+            tolerance: 0.5,
+            displayAnswer: fmtMoney(profitQ1),
+            steps: [
+              `Write the profit formula via contribution: \\[\\text{Profit} = \\text{Total Contribution} - \\text{TFC}\\]`,
+              `Substitute \\(\\text{Total Contribution} = ${fmtTexMoney(totalContribQ1)}\\) and \\(\\text{TFC} = ${fmtTexMoney(s.tfc)}\\): \\[\\text{Profit} = ${fmtTexMoney(totalContribQ1)} - ${fmtTexMoney(s.tfc)}\\]`,
+              `Subtract to find profit: \\[\\text{Profit} = ${fmtTexMoney(profitQ1)}\\]`,
+            ],
+            note: `Because ${fmtInt(s.q1)} units is ${fmtInt(s.q1 - beq)} units above BEQ (Margin of Safety = ${fmtInt(s.q1 - beq)}), profit also equals \\(\\text{MoS} \\times \\text{Contribution/unit} = ${fmtTexInt(s.q1 - beq)} \\times ${fmtTexMoney(contrib)} = ${fmtTexMoney(profitQ1)}\\).`,
+          },
+          {
+            id: 'p4',
+            num: '04',
+            title: 'Break-Even Quantity (BEQ)',
+            formulaHint: 'TFC ÷ (P − VC)',
+            prompt: `Calculate the Break-Even Quantity (number of ${s.products} ${s.name} must sell to cover all costs).`,
+            prefix: '',
+            suffix: 'units',
+            answer: beq,
+            tolerance: 0.01,
+            displayAnswer: `${fmtInt(beq)} units`,
+            steps: [
+              `Write the Break-Even Quantity formula: \\[\\text{BEQ} = \\frac{\\text{TFC}}{P - \\text{VC}}\\]`,
+              `Substitute \\(\\text{TFC} = ${fmtTexMoney(s.tfc)}\\), \\(P = ${fmtTexMoney(s.p)}\\), and \\(\\text{VC} = ${fmtTexMoney(s.vc)}\\): \\[\\text{BEQ} = \\frac{${fmtTexMoney(s.tfc)}}{${fmtTexMoney(s.p)} - ${fmtTexMoney(s.vc)}} = \\frac{${fmtTexMoney(s.tfc)}}{${fmtTexMoney(contrib)}}\\]`,
+              `Divide to find BEQ: \\[\\text{BEQ} = ${fmtTexInt(beq)}\\text{ units}\\]`,
+            ],
+            note: `At ${fmtInt(beq)} ${s.products}, \\(\\text{TR} = \\text{TC} = ${fmtTexMoney(ber)}\\), so profit is exactly \\(\\$0\\).`,
+          },
+          {
+            id: 'p5',
+            num: '05',
+            title: 'Break-Even Revenue (BER)',
+            formulaHint: 'BEQ × P',
+            prompt: `Calculate the Break-Even Revenue (total sales revenue at the break-even point).`,
+            prefix: '$',
+            suffix: '',
+            answer: ber,
+            tolerance: 0.5,
+            displayAnswer: fmtMoney(ber),
+            steps: [
+              `Write the Break-Even Revenue formula: \\[\\text{BER} = \\text{BEQ} \\times P\\]`,
+              `Substitute \\(\\text{BEQ} = ${fmtTexInt(beq)}\\) and \\(P = ${fmtTexMoney(s.p)}\\): \\[\\text{BER} = ${fmtTexInt(beq)} \\times ${fmtTexMoney(s.p)}\\]`,
+              `Multiply to find BER: \\[\\text{BER} = ${fmtTexMoney(ber)}\\]`,
+            ],
+            note: `Verify against Total Cost at BEQ: \\(\\text{TC} = ${fmtTexMoney(s.tfc)} + (${fmtTexMoney(s.vc)} \\times ${fmtTexInt(beq)}) = ${fmtTexMoney(s.tfc)} + ${fmtTexMoney(s.vc * beq)} = ${fmtTexMoney(ber)}\\).`,
+          },
+          {
+            id: 'p6',
+            num: '06',
+            title: `Target Profit Output for ${fmtMoney(s.targetProfit1)} Profit`,
+            formulaHint: '(TFC + Target Profit) ÷ (P − VC)',
+            prompt: `How many ${s.products} must ${s.name} sell to achieve a target profit of ${fmtMoney(s.targetProfit1)}?`,
+            prefix: '',
+            suffix: 'units',
+            answer: tpo,
+            tolerance: 0.01,
+            displayAnswer: `${fmtInt(tpo)} units`,
+            steps: [
+              `Write the Target Profit Output formula: \\[\\text{TPO} = \\frac{\\text{TFC} + \\text{Target Profit}}{P - \\text{VC}}\\]`,
+              `Substitute \\(\\text{TFC} = ${fmtTexMoney(s.tfc)}\\), \\(\\text{Target Profit} = ${fmtTexMoney(s.targetProfit1)}\\), and \\(P - \\text{VC} = ${fmtTexMoney(contrib)}\\): \\[\\text{TPO} = \\frac{${fmtTexMoney(s.tfc)} + ${fmtTexMoney(s.targetProfit1)}}{${fmtTexMoney(contrib)}}\\]`,
+              `Simplify the numerator first: \\[\\text{TPO} = \\frac{${fmtTexMoney(s.tfc + s.targetProfit1)}}{${fmtTexMoney(contrib)}}\\]`,
+              `Divide to find required output: \\[\\text{TPO} = ${fmtTexInt(tpo)}\\text{ units}\\]`,
+            ],
+            note: `Notice TPO is ${fmtInt(tpo - beq)} units above BEQ: those extra ${fmtInt(tpo - beq)} units generate \\(${fmtTexInt(tpo - beq)} \\times ${fmtTexMoney(contrib)} = ${fmtTexMoney(s.targetProfit1)}\\) in profit.`,
+          },
+          {
+            id: 'p7',
+            num: '07',
+            title: `Target Profit at ${fmtInt(s.q2)} Units`,
+            formulaHint: '(Output × (P − VC)) − TFC',
+            prompt: `Calculate the profit ${s.name} will earn if it sells ${fmtInt(s.q2)} ${s.products} at a price of ${fmtMoney(s.p)}.`,
+            prefix: '$',
+            suffix: '',
+            answer: targetProfitQ2,
+            tolerance: 0.5,
+            displayAnswer: fmtMoney(targetProfitQ2),
+            steps: [
+              `Write the Target Profit formula: \\[\\text{Target Profit} = \\bigl(\\text{Output} \\times (P - \\text{VC})\\bigr) - \\text{TFC}\\]`,
+              `Substitute \\(\\text{Output} = ${fmtTexInt(s.q2)}\\), \\(P - \\text{VC} = ${fmtTexMoney(contrib)}\\), and \\(\\text{TFC} = ${fmtTexMoney(s.tfc)}\\): \\[\\text{Target Profit} = (${fmtTexInt(s.q2)} \\times ${fmtTexMoney(contrib)}) - ${fmtTexMoney(s.tfc)}\\]`,
+              `Compute Total Contribution first: \\[\\text{Target Profit} = ${fmtTexMoney(totalContribQ2)} - ${fmtTexMoney(s.tfc)}\\]`,
+              `Subtract TFC to get profit: \\[\\text{Target Profit} = ${fmtTexMoney(targetProfitQ2)}\\]`,
+            ],
+            note: `Always multiply inside parentheses before subtracting TFC.`,
+          },
+          {
+            id: 'p8',
+            num: '08',
+            title: `Target Price for ${fmtInt(s.q3)} Units & ${fmtMoney(s.targetProfit2)} Profit`,
+            formulaHint: '((TFC + Target Profit) ÷ Q) + VC',
+            prompt: `What selling price must ${s.name} charge to earn ${fmtMoney(s.targetProfit2)} in profit when selling ${fmtInt(s.q3)} ${s.products}? (Round to 2 decimal places.)`,
+            prefix: '$',
+            suffix: `/ ${s.product}`,
+            answer: targetPrice,
+            tolerance: 0.02,
+            displayAnswer: fmtMoney(targetPrice, 2),
+            steps: [
+              `Write the Target Price formula (derived from \\((P - \\text{VC}) \\times Q = \\text{TFC} + \\text{Target Profit}\\)): \\[P = \\frac{\\text{TFC} + \\text{Target Profit}}{\\text{Target Output}} + \\text{VC}\\]`,
+              `Substitute \\(\\text{TFC} = ${fmtTexMoney(s.tfc)}\\), \\(\\text{Target Profit} = ${fmtTexMoney(s.targetProfit2)}\\), \\(\\text{Target Output} = ${fmtTexInt(s.q3)}\\), and \\(\\text{VC} = ${fmtTexMoney(s.vc)}\\): \\[P = \\frac{${fmtTexMoney(s.tfc)} + ${fmtTexMoney(s.targetProfit2)}}{${fmtTexInt(s.q3)}} + ${fmtTexMoney(s.vc)}\\]`,
+              `Add the numerator (total contribution needed): \\[P = \\frac{${fmtTexMoney(s.tfc + s.targetProfit2)}}{${fmtTexInt(s.q3)}} + ${fmtTexMoney(s.vc)}\\]`,
+              `Divide by target output (required contribution per unit): \\[P \\approx ${fmtTexMoney(reqContribPerUnitQ3, 4)} + ${fmtTexMoney(s.vc)}\\]`,
+              `Add variable cost per unit and round to 2 decimal places: \\[P = ${fmtTexMoney(targetPrice, 2)}\\]`,
+            ],
+            note: `Never round too early in intermediate steps—keep at least 4 decimal places until the final dollar-and-cents answer.`,
+          },
+        ];
+      }
+
+      let activeProblems = buildProblems(activeScenario);
+
+      function renderPractice() {
+        const s = activeScenario;
+        activeProblems = buildProblems(s);
+
+        document.getElementById('scenario-kicker').textContent = s.isDefault
+          ? 'Default Case Study · Worksheet Preset'
+          : 'Randomized Practice Set · Fresh Numbers';
+        document.getElementById('scenario-title').textContent = s.name;
+
+        document.getElementById('scenario-given').innerHTML = `
+          <span class="given-pill">TFC = <strong>${fmtMoney(s.tfc)}</strong></span>
+          <span class="given-pill">Variable Cost = <strong>${fmtMoney(s.batchCost)} for ${s.batchQty} ${s.products}</strong></span>
+          <span class="given-pill">Selling Price (P) = <strong>${fmtMoney(s.p)}</strong></span>
+        `;
+
+        const host = document.getElementById('practice-list');
+        host.innerHTML = '';
+
+        activeProblems.forEach((prob) => {
+          const status = currentInputStatus[prob.id];
+          const val = currentInputValues[prob.id] || '';
+          const isOpen = allStepsOpen || openSolutions.has(prob.id);
+
+          const card = document.createElement('article');
+          card.className = `q-card${status === 'right' ? ' is-correct' : status === 'wrong' ? ' is-wrong' : ''}`;
+          card.innerHTML = `
+            <div class="q-top">
+              <span class="q-tag">Problem ${prob.num} · ${prob.title}</span>
+              <span class="q-formula-hint">Formula: ${prob.formulaHint}</span>
+            </div>
+            <p class="q-prompt">${prob.prompt}</p>
+            <div class="answer-row">
+              <div class="answer-input-wrap">
+                ${prob.prefix ? `<span class="answer-affix">${prob.prefix}</span>` : ''}
+                <input class="answer-input" type="text" inputmode="decimal" data-ans-input="${prob.id}" value="${val}" placeholder="Your answer" aria-label="Answer for Problem ${prob.num}">
+                ${prob.suffix ? `<span class="answer-affix">${prob.suffix}</span>` : ''}
+              </div>
+              <button class="pill-btn" type="button" data-check-prob="${prob.id}">Check Answer</button>
+              <span class="q-status ${status === 'right' ? 'is-right' : status === 'wrong' ? 'is-wrong' : ''}" id="status-${prob.id}">
+                ${status === 'right' ? `✓ Correct (${prob.displayAnswer})` : status === 'wrong' ? 'Try again or expand worked steps' : 'Enter a number to test yourself'}
+              </span>
+            </div>
+            <div class="q-actions">
+              <button class="sol-toggle" type="button" data-sol-toggle="${prob.id}">
+                ${isOpen ? 'Hide step-by-step solution' : 'Show step-by-step solution'}
+              </button>
+            </div>
+            <div class="solution" id="sol-${prob.id}" ${isOpen ? '' : 'hidden'}>
+              <ol class="sol-steps">
+                ${prob.steps.map((step, i) => `
+                  <li class="sol-step">
+                    <span class="sol-step-label">Step ${i + 1}</span>
+                    <div class="sol-step-body">${step}</div>
+                  </li>
+                `).join('')}
+              </ol>
+              <p class="sol-note">${prob.note}</p>
+            </div>
+          `;
+          host.appendChild(card);
+        });
+
+        typesetMath(host);
+      }
+
+      function checkProblem(probId) {
+        const prob = activeProblems.find((p) => p.id === probId);
+        if (!prob) return;
+        const input = document.querySelector(`[data-ans-input="${probId}"]`);
+        if (!input) return;
+        const raw = input.value.trim();
+        currentInputValues[probId] = raw;
+
+        const cleaned = raw.replace(/[$,\s]/g, '').replace(/units?$/i, '');
+        const num = Number(cleaned);
+        if (!cleaned || Number.isNaN(num)) {
+          currentInputStatus[probId] = 'wrong';
+        } else if (Math.abs(num - prob.answer) <= prob.tolerance) {
+          currentInputStatus[probId] = 'right';
+          if (activeScenario.isDefault) {
+            appState.solvedDefault[probId] = true;
+            saveState();
+          }
+          openSolutions.add(probId);
+        } else {
+          currentInputStatus[probId] = 'wrong';
+        }
+        renderPractice();
+        updateMastery();
+      }
+
+      document.getElementById('practice-list').addEventListener('click', (e) => {
+        const checkBtn = e.target.closest('[data-check-prob]');
+        if (checkBtn) {
+          checkProblem(checkBtn.dataset.checkProb);
+          return;
+        }
+        const solBtn = e.target.closest('[data-sol-toggle]');
+        if (solBtn) {
+          const id = solBtn.dataset.solToggle;
+          const box = document.getElementById(`sol-${id}`);
+          if (!box) return;
+          const willOpen = box.hidden;
+          box.hidden = !willOpen;
+          if (willOpen) openSolutions.add(id);
+          else openSolutions.delete(id);
+          solBtn.textContent = willOpen ? 'Hide step-by-step solution' : 'Show step-by-step solution';
+          if (willOpen) typesetMath(box);
+        }
+      });
+
+      document.getElementById('practice-list').addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        const inp = e.target.closest('[data-ans-input]');
+        if (!inp) return;
+        checkProblem(inp.dataset.ansInput);
+      });
+
+      document.getElementById('btn-random-set').addEventListener('click', () => {
+        activeScenario = generateRandomScenario();
+        Object.keys(currentInputStatus).forEach((k) => delete currentInputStatus[k]);
+        Object.keys(currentInputValues).forEach((k) => delete currentInputValues[k]);
+        openSolutions.clear();
+        allStepsOpen = false;
+        document.getElementById('btn-toggle-all-sol').textContent = 'Show All Steps';
+        renderPractice();
+      });
+
+      document.getElementById('btn-reset-dan').addEventListener('click', () => {
+        activeScenario = { ...DAN_ELECTRO_SCENARIO };
+        Object.keys(currentInputStatus).forEach((k) => delete currentInputStatus[k]);
+        Object.keys(currentInputValues).forEach((k) => delete currentInputValues[k]);
+        openSolutions.clear();
+        allStepsOpen = false;
+        document.getElementById('btn-toggle-all-sol').textContent = 'Show All Steps';
+        renderPractice();
+      });
+
+      document.getElementById('btn-load-chart').addEventListener('click', () => {
+        chartState.tfc = activeScenario.tfc;
+        chartState.vc = activeScenario.vc;
+        chartState.p = activeScenario.p;
+        chartState.actualQ = Math.min(1200, activeScenario.q1);
+        syncSlidersFromState();
+        document.getElementById('sec-chart').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-toggle-all-sol').addEventListener('click', (e) => {
+        allStepsOpen = !allStepsOpen;
+        if (allStepsOpen) {
+          activeProblems.forEach((p) => openSolutions.add(p.id));
+        } else {
+          openSolutions.clear();
+        }
+        e.target.textContent = allStepsOpen ? 'Hide All Steps' : 'Show All Steps';
+        renderPractice();
+      });
+
+      // ======================================================================
+      // Section 5: Evaluation Flashcards (Limitations of BEA)
+      // ======================================================================
+      const LIMITATIONS = [
+        {
+          id: 'lim-sold',
+          num: '01',
+          title: 'Assumes All Output Produced Is Sold',
+          summary: 'Ignores unsold inventory, demand volatility, or supply/shipping disruptions.',
+          generic: 'Break-even analysis assumes output equals sales (zero closing stock). If a firm produces units it cannot sell, it still pays variable production costs without receiving revenue.',
+          context: 'Dan Electro may manufacture 700 cameras expecting a $5,000 profit, yet smartphone camera upgrades, post-holiday demand slumps, or port/tariff delays could leave 150 cameras unsold in inventory—incurring warehousing costs and turning a forecast profit into a cash-flow shortfall.',
+          model: '<strong>Exam-ready sentence:</strong> "Although Dan Electro’s break-even chart predicts a $5,000 profit at 700 cameras, BEA assumes every camera produced is immediately sold; if tariff or shipping disruptions delay retail delivery or rival camera launches dampen demand, Dan Electro bears $200/unit in variable costs on unsold stock without earning the $250 revenue."',
+        },
+        {
+          id: 'lim-linear',
+          num: '02',
+          title: 'Assumes Linear Cost & Revenue Lines',
+          summary: 'Ignores bulk-buying economies of scale, tariffs, or volume discounts that curve TC and TR.',
+          generic: 'Standard BEA plots TC and TR as straight lines, assuming VC per unit and selling price remain identical at every output level.',
+          context: 'If Dan Electro scales from 400 to 1,200 cameras, bulk-buying optical lenses and sensors from suppliers could lower VC below $200/camera (purchasing economies of scale), bending TC downward. Conversely, sudden import tariffs on components raise VC, while wholesale discounts to electronics chains bend TR downward.',
+          model: '<strong>Exam-ready sentence:</strong> "Dan Electro’s straight-line TC assumes lenses and sensors always cost $200 per camera regardless of volume; however, ordering components for 1,200 cameras could unlock purchasing economies of scale—or conversely, retailer bulk discounts below $250 would curve the TR line and shift the true BEP away from 600 units."',
+        },
+        {
+          id: 'lim-static',
+          num: '03',
+          title: 'Static Model (Assumes Fixed Ceteris Paribus)',
+          summary: 'Assumes TFC, VC, and selling price stay constant over time.',
+          generic: 'A break-even chart is a snapshot frozen at one point in time. In dynamic markets, costs and prices shift frequently, making the chart outdated quickly.',
+          context: 'Dan Electro’s 600-unit BEQ only holds while TFC = $30,000, VC = $200, and P = $250. If factory rent rises by $10,000, chip shortages push sensor prices up, or competitors force a price cut to $230, Dan Electro’s break-even quantity jumps sharply (e.g., to 800 or 1,000 cameras).',
+          model: '<strong>Exam-ready sentence:</strong> "Because BEA is a static model, Dan Electro’s 600-camera BEP becomes unreliable as soon as external conditions shift; for instance, an inflation-driven rent hike or a $20 price cut to match rival camera brands would reduce contribution per unit from $50 to $30 and surge BEQ to 1,000 cameras."',
+        },
+        {
+          id: 'lim-single',
+          num: '04',
+          title: 'Single-Product Assumption',
+          summary: 'Difficult to apply when a business sells multiple models with different margins.',
+          generic: 'Standard break-even charts only model one uniform product with a single selling price and variable cost. Multi-product firms face complex sales mixes and shared fixed overheads.',
+          context: 'If Dan Electro expands beyond its $250 flagship camera to sell budget action cams, pro mirrorless bodies, lenses, and tripods—each with a different contribution per unit—allocating the $30,000 fixed overheads across lines becomes arbitrary, and the BEQ changes whenever the customer sales mix shifts.',
+          model: '<strong>Exam-ready sentence:</strong> "While BEA works neatly for Dan Electro’s single $250 camera model, it loses accuracy if Dan Electro diversifies into accessories or pro cameras with differing contribution margins, as shared $30,000 overheads cannot be uniquely assigned to one product without assuming a fixed sales mix."',
+        },
+      ];
+
+      const openEvalCards = new Set(['lim-sold']);
+
+      function renderEval() {
+        const host = document.getElementById('eval-list');
+        host.innerHTML = '';
+
+        let masteredCount = 0;
+
+        LIMITATIONS.forEach((lim) => {
+          const isOpen = openEvalCards.has(lim.id);
+          const isMastered = Boolean(appState.evalMastered[lim.id]);
+          if (isMastered) masteredCount++;
+
+          const card = document.createElement('article');
+          card.className = `eval-card${isOpen ? ' is-open' : ''}${isMastered ? ' is-mastered' : ''}`;
+          card.innerHTML = `
+            <button class="eval-trigger" type="button" data-eval-toggle="${lim.id}" aria-expanded="${isOpen}">
+              <div class="eval-trigger-left">
+                <span class="eval-kicker">Limitation ${lim.num}${isMastered ? ' · ✓ Mastered' : ''}</span>
+                <span class="eval-title">${lim.title}</span>
+                <span class="eval-summary">${lim.summary}</span>
+              </div>
+              <span class="eval-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="eval-body" ${isOpen ? '' : 'hidden'}>
+              <div class="eval-split">
+                <div class="eval-box">
+                  <div class="eval-box-label">Generic Limitation (AO1/AO2)</div>
+                  ${lim.generic}
+                </div>
+                <div class="eval-box is-context">
+                  <div class="eval-box-label">Dan Electro Context (AO3/AO4)</div>
+                  ${lim.context}
+                </div>
+              </div>
+              <div class="eval-model-para">${lim.model}</div>
+              <div class="eval-foot">
+                <span style="font-family:var(--mono); font-size:11px; color:var(--ink-faint);">Tip: Always pair a limitation with a quantitative figure from the case.</span>
+                <button class="pill-btn ${isMastered ? 'is-active' : ''}" type="button" data-eval-master="${lim.id}">
+                  ${isMastered ? '✓ Mastered' : 'Mark as mastered'}
+                </button>
+              </div>
+            </div>
+          `;
+          host.appendChild(card);
+        });
+
+        document.getElementById('eval-progress').textContent = `${masteredCount} / ${LIMITATIONS.length} limitations mastered`;
+      }
+
+      document.getElementById('eval-list').addEventListener('click', (e) => {
+        const masterBtn = e.target.closest('[data-eval-master]');
+        if (masterBtn) {
+          const id = masterBtn.dataset.evalMaster;
+          appState.evalMastered[id] = !appState.evalMastered[id];
+          saveState();
+          renderEval();
+          updateMastery();
+          return;
+        }
+        const trig = e.target.closest('[data-eval-toggle]');
+        if (trig) {
+          const id = trig.dataset.evalToggle;
+          if (openEvalCards.has(id)) openEvalCards.delete(id);
+          else openEvalCards.add(id);
+          renderEval();
+        }
+      });
+
+      document.getElementById('btn-eval-expand').addEventListener('click', () => {
+        LIMITATIONS.forEach((l) => openEvalCards.add(l.id));
+        renderEval();
+      });
+
+      document.getElementById('btn-eval-collapse').addEventListener('click', () => {
+        openEvalCards.clear();
+        renderEval();
+      });
+
+      // ======================================================================
+      // Section Completion & Overall Mastery Progress
+      // ======================================================================
+      const SECTION_IDS = ['sec-costs', 'sec-formulas', 'sec-chart', 'sec-practice', 'sec-eval'];
+
+      function updateMastery() {
+        const secDone = SECTION_IDS.filter((id) => appState.sections[id]).length;
+        const probDone = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8'].filter((id) => appState.solvedDefault[id]).length;
+        const evalDone = LIMITATIONS.filter((l) => appState.evalMastered[l.id]).length;
+
+        const total = SECTION_IDS.length + 8 + LIMITATIONS.length; // 5 + 8 + 4 = 17
+        const done = secDone + probDone + evalDone;
+        document.getElementById('mastery-summary').textContent = `${done} / ${total} mastered`;
+        document.getElementById('mastery-fill').style.width = `${Math.round((done / total) * 100)}%`;
+
+        document.querySelectorAll('[data-section-done]').forEach((btn) => {
+          const id = btn.dataset.sectionDone;
+          const isDone = Boolean(appState.sections[id]);
+          btn.classList.toggle('is-checked', isDone);
+          btn.innerHTML = isDone ? '<span>✓</span> Section done' : '<span>○</span> Mark section done';
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-section-done]');
+        if (!btn) return;
+        const id = btn.dataset.sectionDone;
+        appState.sections[id] = !appState.sections[id];
+        saveState();
+        updateMastery();
+      });
+
+      // Keep theme in sync if changed in another tab
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ascendo:theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
+          document.documentElement.dataset.theme = e.newValue;
+        }
+      });
+
+      // Initial render
+      renderDrill();
+      renderFormulas();
+      syncSlidersFromState();
+      renderChecklist();
+      renderPractice();
+      renderEval();
+      updateMastery();
+
+      window.addEventListener('DOMContentLoaded', () => typesetMath(document.body));
+      window.addEventListener('load', () => typesetMath(document.body));
+    })();
+  </script>
+</body>
+</html>
