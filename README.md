@@ -10,6 +10,7 @@ A minimalist personal hub uniting your projects into one quiet, extensible works
   - **CLSTHNCS** — Beginner calisthenics guide, program, exercises, and goals
 - **Music**
   - **Rums** — 40 PAS drum rudiments, metronome, practice sessions, and fills/grooves
+  - **Listen** — Personal music listening queue organized by date added and genre
 - **Travel**
   - **Somewhere** — Travel bucket list, photography, and hiking trail journal
 

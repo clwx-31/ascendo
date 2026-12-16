@@ -94,6 +94,20 @@ export const DEFAULT_SPACES = [
     ],
   },
   {
+    id: 'listen',
+    domain: 'music',
+    hideTopRoutes: true,
+    name: 'Listen',
+    shortName: 'Listen',
+    description: 'Personal music listening queue organized by date added and genre.',
+    url: 'listen.html#all',
+    routes: [
+      { label: 'Both', url: 'listen.html#all' },
+      { label: 'Date Added', url: 'listen.html#date' },
+      { label: 'Genre', url: 'listen.html#genre' },
+    ],
+  },
+  {
     id: 'somewhere',
     domain: 'travel',
     name: 'Somewhere',

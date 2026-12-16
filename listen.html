@@ -1,0 +1,1630 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Listen — Ascendo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ascendo:theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme =
+          saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --surface-hover: #efeee8;
+      --surface-subtle: #efeee8;
+      --ink: #141413;
+      --ink-muted: #686762;
+      --ink-faint: #96948d;
+      --accent: #8c6d43;
+      --accent-wash: rgba(140, 109, 67, 0.11);
+      --music-accent: #b36a3c;
+      --border: #e5e4dc;
+      --border-strong: #d0cec5;
+      --shadow-modal: 0 24px 64px -16px rgba(20, 20, 19, 0.16), 0 0 0 1px var(--border);
+      --backdrop: rgba(20, 20, 19, 0.28);
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0c0c0b;
+      --surface: #141413;
+      --surface-hover: #20201d;
+      --surface-subtle: #1a1a18;
+      --ink: #f1f0ec;
+      --ink-muted: #989790;
+      --ink-faint: #676660;
+      --accent: #d6b88d;
+      --accent-wash: rgba(214, 184, 141, 0.13);
+      --music-accent: #cf8555;
+      --border: #252522;
+      --border-strong: #383833;
+      --shadow-modal: 0 28px 80px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--border-strong);
+      --backdrop: rgba(0, 0, 0, 0.56);
+      color-scheme: dark;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease);
+    }
+
+    ::selection {
+      background: var(--accent-wash);
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* ========================================================================
+       Page Shell
+       ======================================================================== */
+
+    .page {
+      padding: clamp(36px, 6.5vh, 68px) 20px 72px;
+    }
+
+    .page-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Hero */
+
+    .hero {
+      margin-bottom: 36px;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 14px;
+    }
+
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--music-accent);
+      flex-shrink: 0;
+    }
+
+    .meta-sep {
+      opacity: 0.6;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.08em;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    /* Toolbar */
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      transition: color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+
+    .filter-pill:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .filter-pill.is-active {
+      color: var(--bg);
+      background: var(--ink);
+    }
+
+    .filter-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    .subtle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      transition: border-color 140ms var(--ease), color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+
+    .subtle-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 500;
+      transition: opacity 140ms var(--ease);
+    }
+
+    .primary-btn:hover {
+      opacity: 0.88;
+    }
+
+    /* ========================================================================
+       Sections (01 Date Added / 02 Genre)
+       ======================================================================== */
+
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .music-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .section-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      transition: color 130ms var(--ease), background-color 130ms var(--ease);
+    }
+
+    .section-control:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    /* Genre Filter Bar inside Section 02 */
+
+    .genre-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .genre-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: color 130ms var(--ease), border-color 130ms var(--ease), background-color 130ms var(--ease);
+    }
+
+    .genre-filter-chip:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .genre-filter-chip.is-active {
+      color: var(--bg);
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .genre-filter-chip.is-active .chip-count {
+      color: color-mix(in srgb, var(--bg) 72%, transparent);
+    }
+
+    .chip-count {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-faint);
+    }
+
+    /* Sub-groups (each Date or Genre bucket) */
+
+    .subgroup-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .subgroup {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .subgroup-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .subgroup-header.is-mono {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.02em;
+    }
+
+    .subgroup-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+
+    /* Music Rows */
+
+    .music-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .music-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 22px 24px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 12px;
+      margin: 0 -12px;
+      border-radius: var(--radius-md);
+      transition: background-color 150ms var(--ease), opacity 150ms var(--ease);
+    }
+
+    .music-row + .music-row::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 12px;
+      right: 12px;
+      height: 1px;
+      background: var(--border);
+      pointer-events: none;
+      transition: opacity 150ms var(--ease);
+    }
+
+    .music-row:hover {
+      background: var(--surface);
+      box-shadow: 0 0 0 1px var(--border);
+    }
+
+    .music-row:hover::before,
+    .music-row:hover + .music-row::before {
+      opacity: 0;
+    }
+
+    .music-row.is-listened .row-artist,
+    .music-row.is-listened .row-release {
+      color: var(--ink-faint);
+      text-decoration: line-through;
+      text-decoration-color: var(--border-strong);
+    }
+
+    .music-row.is-listened .row-note {
+      opacity: 0.65;
+    }
+
+    .check-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: transparent;
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .check-btn:hover {
+      border-color: var(--ink-muted);
+    }
+
+    .check-btn.is-checked {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .row-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-faint);
+      user-select: none;
+    }
+
+    .row-body {
+      min-width: 0;
+    }
+
+    .row-title-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .row-artist {
+      font-size: 15px;
+      font-weight: 550;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      transition: color 140ms var(--ease);
+    }
+
+    .row-release {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    .row-alias {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+
+    .row-note {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .genre-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: color 130ms var(--ease), border-color 130ms var(--ease), background-color 130ms var(--ease);
+    }
+
+    .genre-tag:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: var(--bg);
+    }
+
+    .date-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-faint);
+      white-space: nowrap;
+    }
+
+    .row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      opacity: 0;
+      transition: opacity 130ms var(--ease);
+    }
+
+    .music-row:hover .row-actions,
+    .music-row:focus-within .row-actions {
+      opacity: 1;
+    }
+
+    .row-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-sm);
+      color: var(--ink-faint);
+      transition: color 130ms var(--ease), background-color 130ms var(--ease);
+    }
+
+    .row-icon-btn:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .row-icon-btn.is-danger:hover {
+      color: #c2413b;
+    }
+
+    /* Empty state */
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      color: var(--ink-faint);
+    }
+
+    /* Footer */
+
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .text-btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .text-btn:hover {
+      color: var(--ink);
+    }
+
+    /* ========================================================================
+       Modal (Add / Edit Music)
+       ======================================================================== */
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: min(14vh, 100px) 16px 24px;
+      background: var(--backdrop);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      padding: 18px 20px 20px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      animation: modal-in 140ms var(--ease);
+    }
+
+    @keyframes modal-in {
+      from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      color: var(--ink-muted);
+      transition: color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+
+    .icon-btn:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .modal-note {
+      margin: 0 0 16px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .music-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 140px;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field span {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .field input {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 140ms var(--ease);
+    }
+
+    .field input:focus {
+      border-color: var(--ink);
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    /* Toast */
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 150;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    /* ========================================================================
+       Responsive
+       ======================================================================== */
+
+    @media (max-width: 640px) {
+      .music-row {
+        grid-template-columns: 20px minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 12px 8px;
+        margin: 0 -8px;
+      }
+
+      .row-num {
+        display: none;
+      }
+
+      .row-actions {
+        opacity: 1;
+      }
+
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="page-inner">
+      <header class="hero">
+        <div class="hero-meta">
+          <span class="hero-dot" aria-hidden="true"></span>
+          <span>Personal</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span>Music</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span id="meta-counts">10 queued</span>
+        </div>
+        <h1 class="hero-title">Music to <em>listen</em> to.</h1>
+        <p class="hero-sub">Artists and records waiting in the queue — organized by date added and genre.</p>
+      </header>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div role="tablist" aria-label="Section view" style="display:flex;align-items:center;gap:4px;">
+            <button class="filter-pill is-active" type="button" data-view="all" role="tab" aria-selected="true">Both</button>
+            <button class="filter-pill" type="button" data-view="date" role="tab" aria-selected="false">Date Added</button>
+            <button class="filter-pill" type="button" data-view="genre" role="tab" aria-selected="false">Genre</button>
+          </div>
+          <span class="filter-divider" aria-hidden="true"></span>
+          <div role="tablist" aria-label="Status filter" style="display:flex;align-items:center;gap:4px;">
+            <button class="filter-pill is-active" type="button" data-status="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-pill" type="button" data-status="queued" role="tab" aria-selected="false">Queued</button>
+            <button class="filter-pill" type="button" data-status="listened" role="tab" aria-selected="false">Listened</button>
+          </div>
+        </div>
+
+        <button class="subtle-btn" id="btn-add-music" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span>Add music</span>
+        </button>
+      </div>
+
+      <div class="sections-stack">
+        <!-- Section 01: Date Added -->
+        <section class="music-section" id="section-date" aria-labelledby="heading-date">
+          <h2 class="section-heading" id="heading-date">
+            <span>01</span>
+            <span class="section-dot" style="background: var(--music-accent);" aria-hidden="true"></span>
+            <span>Date Added</span>
+            <span class="section-line" aria-hidden="true"></span>
+            <button class="section-control" id="btn-sort-date" type="button" title="Toggle date order">
+              <span id="sort-date-label">Newest</span>
+            </button>
+          </h2>
+          <div class="subgroup-stack" id="date-groups"></div>
+        </section>
+
+        <!-- Section 02: Genre -->
+        <section class="music-section" id="section-genre" aria-labelledby="heading-genre">
+          <h2 class="section-heading" id="heading-genre">
+            <span>02</span>
+            <span class="section-dot" style="background: var(--accent);" aria-hidden="true"></span>
+            <span>Genre</span>
+            <span class="section-line" aria-hidden="true"></span>
+            <span id="genre-total"></span>
+          </h2>
+          <div class="genre-pills" id="genre-pills" role="tablist" aria-label="Filter by genre"></div>
+          <div class="subgroup-stack" id="genre-groups"></div>
+        </section>
+      </div>
+
+      <footer class="page-footer">
+        <span class="footer-meta" id="footer-progress"></span>
+        <div class="footer-actions">
+          <button class="text-btn" id="btn-copy-list" type="button">Copy JSON</button>
+          <button class="text-btn" id="btn-reset-list" type="button" hidden>Reset defaults</button>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Add / Edit Music Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title">Add to listening queue</h2>
+        <button class="icon-btn" id="btn-close-modal" type="button" aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-note">Saved locally in this browser. Export JSON anytime to commit changes.</p>
+      <form class="music-form" id="music-form">
+        <input type="hidden" name="id">
+        <label class="field">
+          <span>Artist</span>
+          <input name="artist" type="text" required placeholder="e.g. Porcupine Tree" maxlength="80">
+        </label>
+        <label class="field">
+          <span>Album or release <em style="font-style:normal;color:var(--ink-faint);">(optional)</em></span>
+          <input name="release" type="text" placeholder="e.g. At Fillmore East (Live)" maxlength="90">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Genre</span>
+            <input name="genre" type="text" required list="genre-suggestions" placeholder="Progressive Rock" maxlength="48">
+            <datalist id="genre-suggestions"></datalist>
+          </label>
+          <label class="field">
+            <span>Date added</span>
+            <input name="dateAdded" type="date" required>
+          </label>
+        </div>
+        <label class="field">
+          <span>Note <em style="font-style:normal;color:var(--ink-faint);">(optional)</em></span>
+          <input name="note" type="text" placeholder="Where to start or why it's here" maxlength="140">
+        </label>
+        <div class="form-actions">
+          <button class="subtle-btn" id="btn-cancel-modal" type="button">Cancel</button>
+          <button class="primary-btn" id="btn-submit-modal" type="submit">Add to queue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    const STORAGE_KEY = 'ascendo:music-list:v1';
+
+    const DEFAULT_ITEMS = [
+      {
+        id: 'sonoio',
+        artist: 'SONOIO',
+        release: '',
+        alias: '',
+        genre: 'Industrial & Electronic',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'the-dear-hunter',
+        artist: 'The Dear Hunter',
+        release: '',
+        alias: '',
+        genre: 'Progressive Rock',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'set-and-setting',
+        artist: 'Set and Setting',
+        release: '',
+        alias: '',
+        genre: 'Post-Metal & Post-Rock',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'rishloo',
+        artist: 'Rishloo',
+        release: '',
+        alias: '',
+        genre: 'Progressive Rock',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'genesis',
+        artist: 'Genesis',
+        release: '',
+        alias: '',
+        genre: 'Progressive Rock',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'nin',
+        artist: 'NIN',
+        release: '',
+        alias: 'Nine Inch Nails',
+        genre: 'Industrial & Electronic',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'isis',
+        artist: 'ISIS',
+        release: '',
+        alias: '',
+        genre: 'Post-Metal & Post-Rock',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'allman-brothers-fillmore-east',
+        artist: 'The Allman Brothers Band',
+        release: 'At Fillmore East (Live)',
+        alias: '',
+        genre: 'Southern & Blues Rock',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'billy-joel',
+        artist: 'Billy Joel',
+        release: '',
+        alias: '',
+        genre: 'Classic Rock',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'queen',
+        artist: 'Queen',
+        release: '',
+        alias: '',
+        genre: 'Classic Rock',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+    ];
+
+    const GENRE_ACCENTS = {
+      'Progressive Rock': '#4a6fa5',
+      'Post-Metal & Post-Rock': '#6f608a',
+      'Industrial & Electronic': '#3f7a7c',
+      'Classic Rock': '#b36a3c',
+      'Southern & Blues Rock': '#8c6d43',
+    };
+    const FALLBACK_ACCENTS = ['#5a7a5c', '#8c6565', '#6b6e70', '#7c6a5a', '#4a6fa5'];
+
+    const state = {
+      items: loadItems(),
+      view: readHashView(),
+      status: 'all',
+      activeGenre: 'all',
+      dateOrder: 'desc',
+      toastTimer: null,
+    };
+
+    const els = {
+      metaCounts: document.getElementById('meta-counts'),
+      sectionDate: document.getElementById('section-date'),
+      sectionGenre: document.getElementById('section-genre'),
+      dateGroups: document.getElementById('date-groups'),
+      genrePills: document.getElementById('genre-pills'),
+      genreGroups: document.getElementById('genre-groups'),
+      genreTotal: document.getElementById('genre-total'),
+      btnSortDate: document.getElementById('btn-sort-date'),
+      sortDateLabel: document.getElementById('sort-date-label'),
+      footerProgress: document.getElementById('footer-progress'),
+      btnAddMusic: document.getElementById('btn-add-music'),
+      btnCopyList: document.getElementById('btn-copy-list'),
+      btnResetList: document.getElementById('btn-reset-list'),
+      modalBackdrop: document.getElementById('modal-backdrop'),
+      modalTitle: document.getElementById('modal-title'),
+      btnCloseModal: document.getElementById('btn-close-modal'),
+      btnCancelModal: document.getElementById('btn-cancel-modal'),
+      btnSubmitModal: document.getElementById('btn-submit-modal'),
+      musicForm: document.getElementById('music-form'),
+      genreSuggestions: document.getElementById('genre-suggestions'),
+      toast: document.getElementById('toast'),
+    };
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return DEFAULT_ITEMS.map((item) => ({ ...item }));
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.every((x) => x && typeof x.artist === 'string')) {
+          return parsed;
+        }
+      } catch (_) {}
+      return DEFAULT_ITEMS.map((item) => ({ ...item }));
+    }
+
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
+      } catch (_) {}
+    }
+
+    function hasCustomChanges() {
+      return JSON.stringify(state.items) !== JSON.stringify(DEFAULT_ITEMS);
+    }
+
+    function readHashView() {
+      const hash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+      if (hash === 'date' || hash === 'genre' || hash === 'all') return hash;
+      return 'all';
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatDate(iso) {
+      if (!iso) return 'Undated';
+      const parts = iso.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(Number.isNaN)) return iso;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return d.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      });
+    }
+
+    function genreAccent(genre) {
+      if (GENRE_ACCENTS[genre]) return GENRE_ACCENTS[genre];
+      let hash = 0;
+      for (let i = 0; i < genre.length; i += 1) {
+        hash = (hash * 31 + genre.charCodeAt(i)) >>> 0;
+      }
+      return FALLBACK_ACCENTS[hash % FALLBACK_ACCENTS.length];
+    }
+
+    function createEl(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function createCheckSvg() {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('width', '11');
+      svg.setAttribute('height', '11');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '3');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', 'M5 13l4 4L19 7');
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function createEditSvg() {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('width', '13');
+      svg.setAttribute('height', '13');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '1.75');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      const p1 = document.createElementNS(ns, 'path');
+      p1.setAttribute('d', 'M12 20h9');
+      const p2 = document.createElementNS(ns, 'path');
+      p2.setAttribute('d', 'M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z');
+      svg.append(p1, p2);
+      return svg;
+    }
+
+    function createTrashSvg() {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('width', '13');
+      svg.setAttribute('height', '13');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '1.75');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      const p1 = document.createElementNS(ns, 'path');
+      p1.setAttribute('d', 'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6');
+      svg.appendChild(p1);
+      return svg;
+    }
+
+    function getFilteredItems() {
+      return state.items.filter((item) => {
+        if (state.status === 'queued') return !item.listened;
+        if (state.status === 'listened') return item.listened;
+        return true;
+      });
+    }
+
+    function buildRow(item, indexNum, mode) {
+      const row = createEl('article', 'music-row');
+      if (item.listened) row.classList.add('is-listened');
+
+      const check = createEl('button', 'check-btn');
+      check.type = 'button';
+      if (item.listened) check.classList.add('is-checked');
+      check.setAttribute('aria-pressed', String(Boolean(item.listened)));
+      check.setAttribute('aria-label', item.listened ? `Mark ${item.artist} as unlistened` : `Mark ${item.artist} as listened`);
+      check.title = item.listened ? 'Mark as queued' : 'Mark as listened';
+      check.appendChild(createCheckSvg());
+      check.addEventListener('click', () => toggleListened(item.id));
+      row.appendChild(check);
+
+      row.appendChild(createEl('span', 'row-num', String(indexNum).padStart(2, '0')));
+
+      const body = createEl('div', 'row-body');
+      const titleLine = createEl('div', 'row-title-line');
+      titleLine.appendChild(createEl('span', 'row-artist', item.artist));
+
+      if (item.release) {
+        titleLine.appendChild(createEl('span', 'row-release', item.release));
+      }
+      if (item.alias) {
+        titleLine.appendChild(createEl('span', 'row-alias', item.alias));
+      }
+      body.appendChild(titleLine);
+
+      if (item.note) {
+        body.appendChild(createEl('p', 'row-note', item.note));
+      }
+      row.appendChild(body);
+
+      const right = createEl('div', 'row-right');
+
+      if (mode === 'date') {
+        const tag = createEl('button', 'genre-tag');
+        tag.type = 'button';
+        tag.title = `Filter genre: ${item.genre}`;
+        const dot = createEl('span', 'section-dot');
+        dot.style.background = genreAccent(item.genre);
+        dot.setAttribute('aria-hidden', 'true');
+        tag.appendChild(dot);
+        tag.appendChild(createEl('span', '', item.genre));
+        tag.addEventListener('click', () => {
+          state.activeGenre = item.genre;
+          if (state.view === 'date') setView('all');
+          render();
+          els.sectionGenre.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        right.appendChild(tag);
+      } else {
+        right.appendChild(createEl('span', 'date-meta', formatDate(item.dateAdded)));
+      }
+
+      const actions = createEl('div', 'row-actions');
+      const editBtn = createEl('button', 'row-icon-btn');
+      editBtn.type = 'button';
+      editBtn.title = `Edit ${item.artist}`;
+      editBtn.setAttribute('aria-label', `Edit ${item.artist}`);
+      editBtn.appendChild(createEditSvg());
+      editBtn.addEventListener('click', () => openModal(item));
+
+      const delBtn = createEl('button', 'row-icon-btn is-danger');
+      delBtn.type = 'button';
+      delBtn.title = `Remove ${item.artist}`;
+      delBtn.setAttribute('aria-label', `Remove ${item.artist}`);
+      delBtn.appendChild(createTrashSvg());
+      delBtn.addEventListener('click', () => removeItem(item.id));
+
+      actions.append(editBtn, delBtn);
+      right.appendChild(actions);
+      row.appendChild(right);
+
+      return row;
+    }
+
+    function renderDateSection(items) {
+      els.dateGroups.replaceChildren();
+      els.sortDateLabel.textContent = state.dateOrder === 'desc' ? 'Newest ↓' : 'Oldest ↑';
+
+      if (items.length === 0) {
+        els.dateGroups.appendChild(createEl('div', 'empty-state', 'No music matches this filter yet.'));
+        return;
+      }
+
+      const byDate = new Map();
+      for (const item of items) {
+        const key = item.dateAdded || '0000-00-00';
+        if (!byDate.has(key)) byDate.set(key, []);
+        byDate.get(key).push(item);
+      }
+
+      const dates = Array.from(byDate.keys()).sort((a, b) =>
+        state.dateOrder === 'desc' ? b.localeCompare(a) : a.localeCompare(b)
+      );
+
+      let runningIndex = 1;
+      for (const dateKey of dates) {
+        const groupItems = byDate.get(dateKey);
+        const subgroup = createEl('div', 'subgroup');
+
+        const header = createEl('div', 'subgroup-header is-mono');
+        header.appendChild(createEl('span', '', formatDate(dateKey)));
+        header.appendChild(createEl('span', 'subgroup-count', `· ${groupItems.length}`));
+        subgroup.appendChild(header);
+
+        const list = createEl('div', 'music-list');
+        for (const item of groupItems) {
+          list.appendChild(buildRow(item, runningIndex, 'date'));
+          runningIndex += 1;
+        }
+        subgroup.appendChild(list);
+        els.dateGroups.appendChild(subgroup);
+      }
+    }
+
+    function renderGenreSection(items) {
+      els.genrePills.replaceChildren();
+      els.genreGroups.replaceChildren();
+
+      const byGenre = new Map();
+      for (const item of items) {
+        const g = item.genre || 'Uncategorized';
+        if (!byGenre.has(g)) byGenre.set(g, []);
+        byGenre.get(g).push(item);
+      }
+
+      const genres = Array.from(byGenre.keys()).sort((a, b) => {
+        const diff = byGenre.get(b).length - byGenre.get(a).length;
+        return diff !== 0 ? diff : a.localeCompare(b);
+      });
+
+      if (state.activeGenre !== 'all' && !byGenre.has(state.activeGenre)) {
+        state.activeGenre = 'all';
+      }
+
+      els.genreTotal.textContent = `${genres.length} ${genres.length === 1 ? 'genre' : 'genres'}`;
+
+      if (items.length === 0) {
+        els.genreGroups.appendChild(createEl('div', 'empty-state', 'No music matches this filter yet.'));
+        return;
+      }
+
+      // Genre filter chips
+      const allChip = createEl('button', 'genre-filter-chip');
+      allChip.type = 'button';
+      allChip.setAttribute('role', 'tab');
+      allChip.setAttribute('aria-selected', String(state.activeGenre === 'all'));
+      if (state.activeGenre === 'all') allChip.classList.add('is-active');
+      allChip.appendChild(createEl('span', '', 'All genres'));
+      allChip.appendChild(createEl('span', 'chip-count', String(items.length)));
+      allChip.addEventListener('click', () => {
+        state.activeGenre = 'all';
+        render();
+      });
+      els.genrePills.appendChild(allChip);
+
+      for (const genre of genres) {
+        const chip = createEl('button', 'genre-filter-chip');
+        chip.type = 'button';
+        chip.setAttribute('role', 'tab');
+        chip.setAttribute('aria-selected', String(state.activeGenre === genre));
+        if (state.activeGenre === genre) chip.classList.add('is-active');
+        const dot = createEl('span', 'section-dot');
+        dot.style.background = genreAccent(genre);
+        dot.setAttribute('aria-hidden', 'true');
+        chip.appendChild(dot);
+        chip.appendChild(createEl('span', '', genre));
+        chip.appendChild(createEl('span', 'chip-count', String(byGenre.get(genre).length)));
+        chip.addEventListener('click', () => {
+          state.activeGenre = state.activeGenre === genre ? 'all' : genre;
+          render();
+        });
+        els.genrePills.appendChild(chip);
+      }
+
+      const visibleGenres =
+        state.activeGenre === 'all' ? genres : genres.filter((g) => g === state.activeGenre);
+
+      for (const genre of visibleGenres) {
+        const groupItems = [...byGenre.get(genre)].sort((a, b) =>
+          a.artist.localeCompare(b.artist)
+        );
+        const subgroup = createEl('div', 'subgroup');
+
+        const header = createEl('div', 'subgroup-header');
+        const dot = createEl('span', 'section-dot');
+        dot.style.background = genreAccent(genre);
+        dot.setAttribute('aria-hidden', 'true');
+        header.appendChild(dot);
+        header.appendChild(createEl('span', '', genre));
+        header.appendChild(createEl('span', 'subgroup-count', String(groupItems.length)));
+        subgroup.appendChild(header);
+
+        const list = createEl('div', 'music-list');
+        groupItems.forEach((item, idx) => {
+          list.appendChild(buildRow(item, idx + 1, 'genre'));
+        });
+        subgroup.appendChild(list);
+        els.genreGroups.appendChild(subgroup);
+      }
+    }
+
+    function syncGenreSuggestions() {
+      const genres = new Set([
+        ...Object.keys(GENRE_ACCENTS),
+        ...state.items.map((x) => x.genre).filter(Boolean),
+      ]);
+      els.genreSuggestions.replaceChildren();
+      for (const g of Array.from(genres).sort()) {
+        const opt = document.createElement('option');
+        opt.value = g;
+        els.genreSuggestions.appendChild(opt);
+      }
+    }
+
+    function render() {
+      const total = state.items.length;
+      const listened = state.items.filter((x) => x.listened).length;
+      const queued = total - listened;
+      const uniqueGenres = new Set(state.items.map((x) => x.genre).filter(Boolean)).size;
+
+      els.metaCounts.textContent =
+        listened > 0
+          ? `${queued} queued · ${listened} listened`
+          : `${queued} queued · ${uniqueGenres} genres`;
+
+      els.footerProgress.textContent = `${listened} of ${total} listened`;
+      els.btnResetList.hidden = !hasCustomChanges();
+
+      document.querySelectorAll('[data-view]').forEach((btn) => {
+        const active = btn.dataset.view === state.view;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      document.querySelectorAll('[data-status]').forEach((btn) => {
+        const active = btn.dataset.status === state.status;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      els.sectionDate.hidden = state.view === 'genre';
+      els.sectionGenre.hidden = state.view === 'date';
+
+      const visible = getFilteredItems();
+      renderDateSection(visible);
+      renderGenreSection(visible);
+      syncGenreSuggestions();
+    }
+
+    function setView(nextView, updateHash = true) {
+      if (!['all', 'date', 'genre'].includes(nextView)) return;
+      state.view = nextView;
+      if (updateHash && window.location.hash !== `#${nextView}`) {
+        history.replaceState(null, '', `#${nextView}`);
+      }
+      render();
+    }
+
+    function toggleListened(id) {
+      const item = state.items.find((x) => x.id === id);
+      if (!item) return;
+      item.listened = !item.listened;
+      saveItems();
+      render();
+      showToast(item.listened ? `Listened to ${item.artist}` : `Moved ${item.artist} back to queue`);
+    }
+
+    function removeItem(id) {
+      const item = state.items.find((x) => x.id === id);
+      if (!item) return;
+      state.items = state.items.filter((x) => x.id !== id);
+      saveItems();
+      render();
+      showToast(`Removed ${item.artist}`);
+    }
+
+    function openModal(item = null) {
+      els.musicForm.reset();
+      if (item) {
+        els.modalTitle.textContent = `Edit ${item.artist}`;
+        els.btnSubmitModal.textContent = 'Save changes';
+        els.musicForm.elements.id.value = item.id;
+        els.musicForm.elements.artist.value = item.artist || '';
+        els.musicForm.elements.release.value = item.release || '';
+        els.musicForm.elements.genre.value = item.genre || '';
+        els.musicForm.elements.dateAdded.value = item.dateAdded || todayISO();
+        els.musicForm.elements.note.value = item.note || '';
+      } else {
+        els.modalTitle.textContent = 'Add to listening queue';
+        els.btnSubmitModal.textContent = 'Add to queue';
+        els.musicForm.elements.id.value = '';
+        els.musicForm.elements.dateAdded.value = todayISO();
+      }
+      els.modalBackdrop.hidden = false;
+      requestAnimationFrame(() => els.musicForm.elements.artist.focus());
+    }
+
+    function closeModal() {
+      els.modalBackdrop.hidden = true;
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(els.musicForm);
+      const id = String(fd.get('id') || '').trim();
+      const artist = String(fd.get('artist') || '').trim();
+      const release = String(fd.get('release') || '').trim();
+      const genre = String(fd.get('genre') || '').trim();
+      const dateAdded = String(fd.get('dateAdded') || '').trim() || todayISO();
+      const note = String(fd.get('note') || '').trim();
+
+      if (!artist || !genre) return;
+
+      if (id) {
+        const existing = state.items.find((x) => x.id === id);
+        if (existing) {
+          existing.artist = artist;
+          existing.release = release;
+          existing.genre = genre;
+          existing.dateAdded = dateAdded;
+          existing.note = note;
+        }
+        showToast(`Updated ${artist}`);
+      } else {
+        const slug = artist.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'music';
+        const newId = `${slug}-${Date.now().toString(36).slice(-4)}`;
+        state.items.unshift({
+          id: newId,
+          artist,
+          release,
+          alias: '',
+          genre,
+          dateAdded,
+          note,
+          listened: false,
+        });
+        showToast(`Added ${artist}`);
+      }
+
+      saveItems();
+      closeModal();
+      render();
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.hidden = false;
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        els.toast.hidden = true;
+      }, 2400);
+    }
+
+    /* Events */
+
+    document.querySelectorAll('[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => setView(btn.dataset.view, true));
+    });
+
+    document.querySelectorAll('[data-status]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.status = btn.dataset.status;
+        render();
+      });
+    });
+
+    els.btnSortDate.addEventListener('click', () => {
+      state.dateOrder = state.dateOrder === 'desc' ? 'asc' : 'desc';
+      render();
+    });
+
+    els.btnAddMusic.addEventListener('click', () => openModal(null));
+    els.btnCloseModal.addEventListener('click', closeModal);
+    els.btnCancelModal.addEventListener('click', closeModal);
+    els.musicForm.addEventListener('submit', handleFormSubmit);
+
+    els.modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === els.modalBackdrop) closeModal();
+    });
+
+    els.btnCopyList.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(state.items, null, 2));
+        showToast('Listening queue JSON copied');
+      } catch (_) {
+        showToast('Could not access clipboard');
+      }
+    });
+
+    els.btnResetList.addEventListener('click', () => {
+      state.items = DEFAULT_ITEMS.map((item) => ({ ...item }));
+      saveItems();
+      state.activeGenre = 'all';
+      render();
+      showToast('Restored default listening queue');
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !els.modalBackdrop.hidden) {
+        e.preventDefault();
+        closeModal();
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const next = readHashView();
+      if (next !== state.view) {
+        state.view = next;
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
