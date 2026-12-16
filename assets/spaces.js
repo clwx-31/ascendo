@@ -100,9 +100,8 @@ export const DEFAULT_SPACES = [
     name: 'Listen',
     shortName: 'Listen',
     description: 'Personal music listening queue organized by date added and genre.',
-    url: 'listen.html#all',
+    url: 'listen.html#date',
     routes: [
-      { label: 'Both', url: 'listen.html#all' },
       { label: 'Date Added', url: 'listen.html#date' },
       { label: 'Genre', url: 'listen.html#genre' },
     ],

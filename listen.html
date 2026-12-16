@@ -180,7 +180,7 @@
       margin: 0;
       font-size: 15px;
       color: var(--ink-muted);
-      max-width: 52ch;
+      max-width: 56ch;
     }
 
     /* Toolbar */
@@ -192,7 +192,7 @@
       gap: 12px;
       flex-wrap: wrap;
       padding-bottom: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -203,11 +203,17 @@
       flex-wrap: wrap;
     }
 
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
     .filter-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 13px;
       color: var(--ink-muted);
@@ -228,7 +234,7 @@
       width: 1px;
       height: 14px;
       background: var(--border);
-      margin: 0 4px;
+      margin: 0 6px;
     }
 
     .subtle-btn {
@@ -269,14 +275,8 @@
     }
 
     /* ========================================================================
-       Sections (01 Date Added / 02 Genre)
+       Sections (Date Added / Genre)
        ======================================================================== */
-
-    .sections-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 44px;
-    }
 
     .music-section {
       display: flex;
@@ -328,7 +328,7 @@
       background: var(--surface-hover);
     }
 
-    /* Genre Filter Bar inside Section 02 */
+    /* Genre Filter Bar */
 
     .genre-pills {
       display: flex;
@@ -372,7 +372,7 @@
       color: var(--ink-faint);
     }
 
-    /* Sub-groups (each Date or Genre bucket) */
+    /* Sub-groups */
 
     .subgroup-stack {
       display: flex;
@@ -423,6 +423,7 @@
       padding: 12px 12px;
       margin: 0 -12px;
       border-radius: var(--radius-md);
+      cursor: pointer;
       transition: background-color 150ms var(--ease), opacity 150ms var(--ease);
     }
 
@@ -446,6 +447,11 @@
     .music-row:hover::before,
     .music-row:hover + .music-row::before {
       opacity: 0;
+    }
+
+    .music-row:focus-visible {
+      outline: 1.5px solid var(--accent);
+      outline-offset: -1px;
     }
 
     .music-row.is-listened .row-artist,
@@ -512,7 +518,7 @@
       font-family: var(--font-serif);
       font-style: italic;
       font-size: 16px;
-      color: var(--ink-muted);
+      color: var(--accent);
       line-height: 1.2;
     }
 
@@ -574,6 +580,19 @@
     .music-row:hover .row-actions,
     .music-row:focus-within .row-actions {
       opacity: 1;
+    }
+
+    .row-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-faint);
+      transition: transform 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .music-row:hover .row-chevron {
+      color: var(--ink);
+      transform: translateX(2px);
     }
 
     .row-icon-btn {
@@ -646,7 +665,7 @@
     }
 
     /* ========================================================================
-       Modal (Add / Edit Music)
+       Modals (Add/Edit & Band Detail)
        ======================================================================== */
 
     .modal-backdrop {
@@ -656,10 +675,11 @@
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      padding: min(14vh, 100px) 16px 24px;
+      padding: min(9vh, 72px) 16px 24px;
       background: var(--backdrop);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
+      overflow-y: auto;
     }
 
     .modal {
@@ -670,6 +690,15 @@
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-modal);
       animation: modal-in 140ms var(--ease);
+    }
+
+    .detail-modal {
+      max-width: 580px;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: min(82dvh, 720px);
     }
 
     @keyframes modal-in {
@@ -765,6 +794,277 @@
       margin-top: 6px;
     }
 
+    /* Detail Modal */
+
+    .detail-header {
+      padding: 20px 22px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .detail-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 6px;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 550;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .detail-release-title {
+      margin: 4px 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 21px;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .detail-summary {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .detail-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .listen-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      transition: color 130ms var(--ease), border-color 130ms var(--ease);
+    }
+
+    .listen-link:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .detail-body {
+      padding: 16px 22px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .album-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .album-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      overflow: hidden;
+      transition: border-color 140ms var(--ease);
+    }
+
+    .album-card.is-open {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .album-toggle {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      text-align: left;
+      transition: background-color 130ms var(--ease);
+    }
+
+    .album-toggle:hover {
+      background: var(--surface-hover);
+    }
+
+    .album-year {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-faint);
+    }
+
+    .album-info {
+      min-width: 0;
+    }
+
+    .album-name {
+      font-size: 14px;
+      font-weight: 550;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .album-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .album-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-faint);
+    }
+
+    .album-chevron {
+      transition: transform 160ms var(--ease);
+    }
+
+    .album-card.is-open .album-chevron {
+      transform: rotate(90deg);
+    }
+
+    .tracklist-wrap {
+      border-top: 1px solid var(--border);
+      padding: 6px 10px 10px;
+      background: var(--surface);
+    }
+
+    .track-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .track-row {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 6px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+    }
+
+    .track-row + .track-row {
+      border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+    }
+
+    .track-row:hover {
+      background: var(--surface-subtle);
+    }
+
+    .track-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+      text-align: right;
+    }
+
+    .track-title {
+      color: var(--ink);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .track-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .track-dur {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+
+    .preview-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      transition: color 130ms var(--ease), border-color 130ms var(--ease), background-color 130ms var(--ease);
+    }
+
+    .preview-btn:hover,
+    .preview-btn.is-playing {
+      color: var(--bg);
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .track-status {
+      padding: 12px 8px;
+      font-size: 12.5px;
+      color: var(--ink-faint);
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    .detail-footer {
+      padding: 12px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .detail-footer-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+
     /* Toast */
 
     .toast {
@@ -805,6 +1105,13 @@
       .field-row {
         grid-template-columns: 1fr;
       }
+
+      .detail-header,
+      .detail-body,
+      .detail-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
     }
   </style>
 </head>
@@ -818,21 +1125,20 @@
           <span class="meta-sep" aria-hidden="true">·</span>
           <span>Music</span>
           <span class="meta-sep" aria-hidden="true">·</span>
-          <span id="meta-counts">10 queued</span>
+          <span id="meta-counts">16 queued</span>
         </div>
         <h1 class="hero-title">Music to <em>listen</em> to.</h1>
-        <p class="hero-sub">Artists and records waiting in the queue — organized by date added and genre.</p>
+        <p class="hero-sub">Artists and specific records in the queue — click any entry to browse its music.</p>
       </header>
 
       <div class="toolbar">
         <div class="toolbar-left">
-          <div role="tablist" aria-label="Section view" style="display:flex;align-items:center;gap:4px;">
-            <button class="filter-pill is-active" type="button" data-view="all" role="tab" aria-selected="true">Both</button>
-            <button class="filter-pill" type="button" data-view="date" role="tab" aria-selected="false">Date Added</button>
+          <div class="pill-group" role="tablist" aria-label="Section view">
+            <button class="filter-pill is-active" type="button" data-view="date" role="tab" aria-selected="true">Date Added</button>
             <button class="filter-pill" type="button" data-view="genre" role="tab" aria-selected="false">Genre</button>
           </div>
           <span class="filter-divider" aria-hidden="true"></span>
-          <div role="tablist" aria-label="Status filter" style="display:flex;align-items:center;gap:4px;">
+          <div class="pill-group" role="tablist" aria-label="Status filter">
             <button class="filter-pill is-active" type="button" data-status="all" role="tab" aria-selected="true">All</button>
             <button class="filter-pill" type="button" data-status="queued" role="tab" aria-selected="false">Queued</button>
             <button class="filter-pill" type="button" data-status="listened" role="tab" aria-selected="false">Listened</button>
@@ -847,34 +1153,32 @@
         </button>
       </div>
 
-      <div class="sections-stack">
-        <!-- Section 01: Date Added -->
-        <section class="music-section" id="section-date" aria-labelledby="heading-date">
-          <h2 class="section-heading" id="heading-date">
-            <span>01</span>
-            <span class="section-dot" style="background: var(--music-accent);" aria-hidden="true"></span>
-            <span>Date Added</span>
-            <span class="section-line" aria-hidden="true"></span>
-            <button class="section-control" id="btn-sort-date" type="button" title="Toggle date order">
-              <span id="sort-date-label">Newest</span>
-            </button>
-          </h2>
-          <div class="subgroup-stack" id="date-groups"></div>
-        </section>
+      <!-- Section 01: Date Added -->
+      <section class="music-section" id="section-date" aria-labelledby="heading-date">
+        <h2 class="section-heading" id="heading-date">
+          <span>01</span>
+          <span class="section-dot" style="background: var(--music-accent);" aria-hidden="true"></span>
+          <span>Date Added</span>
+          <span class="section-line" aria-hidden="true"></span>
+          <button class="section-control" id="btn-sort-date" type="button" title="Toggle date order">
+            <span id="sort-date-label">Newest ↓</span>
+          </button>
+        </h2>
+        <div class="subgroup-stack" id="date-groups"></div>
+      </section>
 
-        <!-- Section 02: Genre -->
-        <section class="music-section" id="section-genre" aria-labelledby="heading-genre">
-          <h2 class="section-heading" id="heading-genre">
-            <span>02</span>
-            <span class="section-dot" style="background: var(--accent);" aria-hidden="true"></span>
-            <span>Genre</span>
-            <span class="section-line" aria-hidden="true"></span>
-            <span id="genre-total"></span>
-          </h2>
-          <div class="genre-pills" id="genre-pills" role="tablist" aria-label="Filter by genre"></div>
-          <div class="subgroup-stack" id="genre-groups"></div>
-        </section>
-      </div>
+      <!-- Section 02: Genre -->
+      <section class="music-section" id="section-genre" aria-labelledby="heading-genre" hidden>
+        <h2 class="section-heading" id="heading-genre">
+          <span>02</span>
+          <span class="section-dot" style="background: var(--accent);" aria-hidden="true"></span>
+          <span>Genre</span>
+          <span class="section-line" aria-hidden="true"></span>
+          <span id="genre-total"></span>
+        </h2>
+        <div class="genre-pills" id="genre-pills" role="tablist" aria-label="Filter by genre"></div>
+        <div class="subgroup-stack" id="genre-groups"></div>
+      </section>
 
       <footer class="page-footer">
         <span class="footer-meta" id="footer-progress"></span>
@@ -885,6 +1189,33 @@
       </footer>
     </div>
   </main>
+
+  <!-- Band / Specific Release Detail Modal -->
+  <div class="modal-backdrop" id="detail-backdrop" hidden>
+    <div class="modal detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <div class="detail-header">
+        <div>
+          <div class="detail-kicker" id="detail-kicker"></div>
+          <h2 class="detail-title" id="detail-title"></h2>
+          <div class="detail-release-title" id="detail-release-title" hidden></div>
+          <p class="detail-summary" id="detail-summary" hidden></p>
+          <div class="detail-links" id="detail-links"></div>
+        </div>
+        <button class="icon-btn" id="btn-close-detail" type="button" aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="detail-body" id="detail-body"></div>
+
+      <div class="detail-footer">
+        <span class="detail-footer-hint" id="detail-footer-hint">Click an album to load tracks</span>
+        <button class="subtle-btn" id="btn-detail-listened" type="button">Mark as listened</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Add / Edit Music Modal -->
   <div class="modal-backdrop" id="modal-backdrop" hidden>
@@ -897,21 +1228,21 @@
           </svg>
         </button>
       </div>
-      <p class="modal-note">Saved locally in this browser. Export JSON anytime to commit changes.</p>
+      <p class="modal-note">Add a band, or include parentheses like <code>Artist (Album)</code> for a specific release.</p>
       <form class="music-form" id="music-form">
         <input type="hidden" name="id">
         <label class="field">
           <span>Artist</span>
-          <input name="artist" type="text" required placeholder="e.g. Porcupine Tree" maxlength="80">
+          <input name="artist" type="text" required placeholder="e.g. Porcupine Tree or Pink Floyd (Animals)" maxlength="90">
         </label>
         <label class="field">
-          <span>Album or release <em style="font-style:normal;color:var(--ink-faint);">(optional)</em></span>
+          <span>Specific release <em style="font-style:normal;color:var(--ink-faint);">(optional — limits view to just this piece)</em></span>
           <input name="release" type="text" placeholder="e.g. At Fillmore East (Live)" maxlength="90">
         </label>
         <div class="field-row">
           <label class="field">
             <span>Genre</span>
-            <input name="genre" type="text" required list="genre-suggestions" placeholder="Progressive Rock" maxlength="48">
+            <input name="genre" type="text" required list="genre-suggestions" placeholder="Progressive Rock & Metal" maxlength="48">
             <datalist id="genre-suggestions"></datalist>
           </label>
           <label class="field">
@@ -934,7 +1265,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
-    const STORAGE_KEY = 'ascendo:music-list:v1';
+    const STORAGE_KEY_V1 = 'ascendo:music-list:v1';
+    const STORAGE_KEY = 'ascendo:music-list:v2';
 
     const DEFAULT_ITEMS = [
       {
@@ -952,7 +1284,7 @@
         artist: 'The Dear Hunter',
         release: '',
         alias: '',
-        genre: 'Progressive Rock',
+        genre: 'Progressive Rock & Metal',
         dateAdded: '2026-12-15',
         note: '',
         listened: false,
@@ -962,7 +1294,7 @@
         artist: 'Set and Setting',
         release: '',
         alias: '',
-        genre: 'Post-Metal & Post-Rock',
+        genre: 'Post-Metal & Atmospheric',
         dateAdded: '2026-12-15',
         note: '',
         listened: false,
@@ -972,7 +1304,7 @@
         artist: 'Rishloo',
         release: '',
         alias: '',
-        genre: 'Progressive Rock',
+        genre: 'Progressive Rock & Metal',
         dateAdded: '2026-12-15',
         note: '',
         listened: false,
@@ -982,7 +1314,7 @@
         artist: 'Genesis',
         release: '',
         alias: '',
-        genre: 'Progressive Rock',
+        genre: 'Progressive Rock & Metal',
         dateAdded: '2026-12-15',
         note: '',
         listened: false,
@@ -1002,7 +1334,7 @@
         artist: 'ISIS',
         release: '',
         alias: '',
-        genre: 'Post-Metal & Post-Rock',
+        genre: 'Post-Metal & Atmospheric',
         dateAdded: '2026-12-15',
         note: '',
         listened: false,
@@ -1037,16 +1369,286 @@
         note: '',
         listened: false,
       },
+      {
+        id: 'the-turtles-greatest-hits',
+        artist: 'The Turtles',
+        release: 'Greatest Hits',
+        alias: '',
+        genre: 'Classic Rock',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'the-eagles',
+        artist: 'The Eagles',
+        release: '',
+        alias: '',
+        genre: 'Classic Rock',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'tool',
+        artist: 'TOOL',
+        release: '',
+        alias: '',
+        genre: 'Progressive Rock & Metal',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'agalloch',
+        artist: 'Agalloch',
+        release: '',
+        alias: '',
+        genre: 'Post-Metal & Atmospheric',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'alcest',
+        artist: 'Alcest',
+        release: '',
+        alias: '',
+        genre: 'Post-Metal & Atmospheric',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
+      {
+        id: 'anathema',
+        artist: 'Anathema',
+        release: '',
+        alias: '',
+        genre: 'Progressive Rock & Metal',
+        dateAdded: '2026-12-15',
+        note: '',
+        listened: false,
+      },
     ];
 
+    /**
+     * Curated catalog for instant discography & specific-release views.
+     * Specific-release entries (items with `release` set) show ONLY that piece of music.
+     * Clicking any album also queries iTunes Search API when online for live tracklists & 30s previews.
+     */
+    const CATALOG = {
+      'sonoio': {
+        summary: 'Electronic and industrial solo project by Alessandro Cortini (Nine Inch Nails).',
+        albums: [
+          { title: 'Blue', year: '2010', note: 'Debut album — dark synth-pop and analog textures' },
+          { title: 'Red', year: '2011', note: 'Pulsing industrial electronics and vocal hooks' },
+          { title: 'Fine', year: '2018', note: 'Atmospheric modular synthesis and minimalism' },
+        ],
+      },
+      'the-dear-hunter': {
+        summary: 'Theatrical progressive and indie rock centered around the multi-album Acts concept saga.',
+        albums: [
+          { title: 'Act I: The Lake South, the River North', year: '2006', note: 'Opening chapter of the Acts story' },
+          { title: 'Act II: The Meaning of, and All Things Regarding Ms. Leading', year: '2007', note: 'Expanded orchestration and rock dynamics' },
+          { title: 'Act III: Life and Death', year: '2009', note: 'WWI-set chapter with heavier passages' },
+          { title: 'The Color Spectrum', year: '2011', note: '9-EP collection themed around colors' },
+          { title: 'Act IV: Rebirth in Reprise', year: '2015', note: 'Lush symphonic prog — great starting point' },
+          { title: 'Act V: Hymns with the Devil in Confessional', year: '2016', note: 'Cinematic companion to Act IV' },
+          { title: 'Antimai', year: '2022', note: 'Funk-infused sci-fi concept album' },
+        ],
+      },
+      'set-and-setting': {
+        summary: 'Instrumental post-metal and post-rock featuring dual drummers and towering crescendos.',
+        albums: [
+          { title: 'Equanimity', year: '2013', note: 'Debut full-length — heavy, atmospheric swells' },
+          { title: 'A Vivid Memory', year: '2014', note: 'Melodic post-rock woven with sludge weight' },
+          { title: 'Reflectionless', year: '2017', note: 'Focused, darker instrumental arrangements' },
+          { title: 'Tabula Rasa', year: '2020', note: 'Expansive dual-percussion post-metal' },
+        ],
+      },
+      'rishloo': {
+        summary: 'Seattle art-rock and progressive metal known for soaring vocals and dynamic shifts.',
+        albums: [
+          { title: 'Terras Fames', year: '2004', note: 'Raw debut blending alt-metal and prog' },
+          { title: 'Eidolon', year: '2007', note: 'Breakthrough record — intricate and brooding' },
+          { title: 'Feathergun', year: '2009', note: 'Fan favorite — theatrical and emotionally charged' },
+          { title: 'Living as Ghosts with Buildings as Teeth', year: '2014', note: 'Expansive, polished art-rock opus' },
+        ],
+      },
+      'genesis': {
+        summary: 'Pioneering British progressive rock — from Peter Gabriel-era epics to 80s art-pop.',
+        albums: [
+          { title: 'Nursery Cryme', year: '1971', note: 'First album with Phil Collins and Steve Hackett' },
+          { title: 'Foxtrot', year: '1972', note: 'Home to the 23-minute epic "Supper\'s Ready"' },
+          { title: 'Selling England by the Pound', year: '1973', note: 'Landmark classic progressive rock peak' },
+          { title: 'The Lamb Lies Down on Broadway', year: '1974', note: 'Surreal double concept album' },
+          { title: 'A Trick of the Tail', year: '1976', note: 'First album with Phil Collins on lead vocals' },
+          { title: 'Duke', year: '1980', note: 'Bridge between prog suites and punchy rock' },
+          { title: 'Invisible Touch', year: '1986', note: 'Iconic 80s pop-rock era' },
+        ],
+      },
+      'nin': {
+        searchArtist: 'Nine Inch Nails',
+        summary: 'Trent Reznor\'s industrial rock project fusing harsh electronics, guitars, and cinematic mood.',
+        albums: [
+          { title: 'Pretty Hate Machine', year: '1989', note: 'Synth-driven industrial debut' },
+          { title: 'Broken', year: '1992', note: 'Abrasive guitar-heavy EP' },
+          { title: 'The Downward Spiral', year: '1994', note: 'Landmark industrial concept album' },
+          { title: 'The Fragile', year: '1999', note: 'Sprawling, layered double album' },
+          { title: 'With Teeth', year: '2005', note: 'Stripped-back, groove-forward rock' },
+          { title: 'Year Zero', year: '2007', note: 'Dystopian electronic concept record' },
+          { title: 'Hesitation Marks', year: '2013', note: 'Rhythmic, nuanced late-era electronics' },
+        ],
+      },
+      'isis': {
+        searchArtist: 'ISIS',
+        summary: 'Seminal post-metal band blending heavy sludge riffs with patient, ambient post-rock.',
+        albums: [
+          { title: 'Celestial', year: '2000', note: 'Crushing, cavernous sludge-metal debut' },
+          { title: 'Oceanic', year: '2002', note: 'Defining post-metal masterpiece' },
+          { title: 'Panopticon', year: '2004', note: 'More melodic, expansive, and hypnotic' },
+          { title: 'In the Absence of Truth', year: '2006', note: 'Clean vocals and progressive songcraft' },
+          { title: 'Wavering Radiant', year: '2009', note: 'Grand, psychedelic final studio album' },
+        ],
+      },
+      'allman-brothers-fillmore-east': {
+        searchArtist: 'The Allman Brothers Band',
+        summary: 'Recorded live in March 1971 at New York\'s Fillmore East — one of rock\'s greatest live albums.',
+        specificRelease: {
+          title: 'At Fillmore East',
+          year: '1971',
+          note: 'Live double album — twin lead guitars and blues-jazz improvisation',
+          tracks: [
+            { title: 'Statesboro Blues', duration: '4:17' },
+            { title: 'Done Somebody Wrong', duration: '4:33' },
+            { title: 'Stormy Monday', duration: '8:44' },
+            { title: 'You Don\'t Love Me', duration: '19:15' },
+            { title: 'Hot \'Lanta', duration: '5:17' },
+            { title: 'In Memory of Elizabeth Reed', duration: '13:04' },
+            { title: 'Whipping Post', duration: '22:56' },
+          ],
+        },
+      },
+      'billy-joel': {
+        summary: 'New York piano rock storyteller blending Tin Pan Alley melody, rock, and sharp lyricism.',
+        albums: [
+          { title: 'Piano Man', year: '1973', note: 'Signature breakthrough album' },
+          { title: 'Turnstiles', year: '1976', note: 'New York State of Mind & Scenes prelude' },
+          { title: 'The Stranger', year: '1977', note: 'All-time classic — wall-to-wall essentials' },
+          { title: '52nd Street', year: '1978', note: 'Jazz-tinged follow-up ("My Life", "Big Shot")' },
+          { title: 'Glass Houses', year: '1980', note: 'Sharper new-wave and hard-rock edge' },
+          { title: 'An Innocent Man', year: '1983', note: 'Tribute to 50s/60s doo-wop and soul' },
+          { title: 'River of Dreams', year: '1993', note: 'Reflective final pop-rock studio album' },
+        ],
+      },
+      'queen': {
+        summary: 'Operatic classic rock combining Brian May\'s layered guitars, arena anthems, and Freddie Mercury\'s voice.',
+        albums: [
+          { title: 'Queen II', year: '1974', note: 'Heavy, theatrical art-rock early gem' },
+          { title: 'Sheer Heart Attack', year: '1974', note: 'Sharp, genre-hopping breakthrough' },
+          { title: 'A Night at the Opera', year: '1975', note: 'Masterwork featuring "Bohemian Rhapsody"' },
+          { title: 'A Day at the Races', year: '1976', note: 'Companion piece ("Somebody to Love")' },
+          { title: 'News of the World', year: '1977', note: 'Direct, punchy arena rock classics' },
+          { title: 'The Game', year: '1980', note: 'Funk-rock crossover and first synth era' },
+          { title: 'Innuendo', year: '1991', note: 'Dramatic, poignant final studio album' },
+        ],
+      },
+      'the-turtles-greatest-hits': {
+        searchArtist: 'The Turtles',
+        summary: '60s sunshine pop and folk-rock singles collected on their essential Greatest Hits set.',
+        specificRelease: {
+          title: 'Greatest Hits',
+          year: '1967',
+          note: 'Essential 60s pop-rock singles compilation',
+          tracks: [
+            { title: 'Happy Together', duration: '2:56' },
+            { title: 'It Ain\'t Me Babe', duration: '2:08' },
+            { title: 'Let Me Be', duration: '2:22' },
+            { title: 'You Baby', duration: '2:16' },
+            { title: 'Grim Reaper of Love', duration: '2:21' },
+            { title: 'Outside Chance', duration: '2:04' },
+            { title: 'She\'d Rather Be with Me', duration: '2:21' },
+            { title: 'You Know What I Mean', duration: '2:02' },
+            { title: 'She\'s My Girl', duration: '2:37' },
+            { title: 'Elenore', duration: '2:31' },
+            { title: 'You Showed Me', duration: '3:16' },
+            { title: 'Sound Asleep', duration: '2:34' },
+          ],
+        },
+      },
+      'the-eagles': {
+        searchArtist: 'Eagles',
+        summary: 'California country-rock harmonies evolving into razor-sharp 70s classic rock.',
+        albums: [
+          { title: 'Eagles', year: '1972', note: 'Debut featuring "Take It Easy" and "Witchy Woman"' },
+          { title: 'Desperado', year: '1973', note: 'Western outlaw concept album' },
+          { title: 'On the Border', year: '1974', note: 'Harder rock edge with Don Felder joining' },
+          { title: 'One of These Nights', year: '1975', note: 'Slicker grooves and soaring harmonies' },
+          { title: 'Hotel California', year: '1976', note: 'Defining 70s rock classic with Joe Walsh' },
+          { title: 'The Long Run', year: '1979', note: 'Late-70s rock swan song of the classic era' },
+        ],
+      },
+      'tool': {
+        summary: 'Polyrhythmic progressive metal built on hypnotic basslines, odd time signatures, and slow-burn catharsis.',
+        albums: [
+          { title: 'Opiate', year: '1992', note: 'Raw, heavy debut EP' },
+          { title: 'Undertow', year: '1993', note: 'Dark, sludgy alt-metal debut full-length' },
+          { title: 'Ænima', year: '1996', note: 'Expansive, hallucinatory prog-metal leap' },
+          { title: 'Lateralus', year: '2001', note: 'Architectural, meditative progressive metal peak' },
+          { title: '10,000 Days', year: '2006', note: 'Heavy, intricate, and deeply personal' },
+          { title: 'Fear Inoculum', year: '2019', note: 'Sprawling, atmospheric 10+ minute epics' },
+        ],
+      },
+      'agalloch': {
+        summary: 'Pacific Northwest atmospheric folk, black, and post-metal steeped in acoustic winter melancholy.',
+        albums: [
+          { title: 'Pale Folklore', year: '1999', note: 'Debut weaving doom, folk, and black metal' },
+          { title: 'The Mantle', year: '2002', note: 'Essential masterpiece — neofolk and post-metal' },
+          { title: 'Ashes Against the Grain', year: '2006', note: 'Heavier, shimmering electric atmosphere' },
+          { title: 'Marrow of the Spirit', year: '2010', note: 'Rawer, harsher black-metal intensity' },
+          { title: 'The Serpent & the Sphere', year: '2014', note: 'Cosmic, brooding final studio record' },
+        ],
+      },
+      'alcest': {
+        summary: 'French pioneers of blackgaze — pairing dreamy shoegaze melodies with ethereal post-metal.',
+        albums: [
+          { title: 'Souvenirs d\'un autre monde', year: '2007', note: 'Dreamlike, luminous shoegaze debut' },
+          { title: 'Écailles de lune', year: '2010', note: 'Signature balance of black metal and shoegaze' },
+          { title: 'Les Voyages de l\'âme', year: '2012', note: 'Lush, uplifting, and deeply melodic' },
+          { title: 'Shelter', year: '2014', note: 'Pure warm shoegaze and dream-pop' },
+          { title: 'Kodama', year: '2016', note: 'Miyazaki-inspired return to metallic contrast' },
+          { title: 'Spiritual Instinct', year: '2019', note: 'Darker, sharper post-metal drive' },
+          { title: 'Les Chants de l\'Aurore', year: '2024', note: 'Radiant, sweeping modern blackgaze' },
+        ],
+      },
+      'anathema': {
+        summary: 'Liverpool band that evolved from doom metal into deeply emotional, atmospheric progressive rock.',
+        albums: [
+          { title: 'Alternative 4', year: '1998', note: 'Melancholic transition into atmospheric rock' },
+          { title: 'Judgement', year: '1999', note: 'Raw, intimate emotional rock classic' },
+          { title: 'A Fine Day to Exit', year: '2001', note: 'Introspective alternative/prog rock' },
+          { title: 'A Natural Disaster', year: '2003', note: 'Spacious, Pink Floyd-tinged mood pieces' },
+          { title: 'We\'re Here Because We\'re Here', year: '2010', note: 'Luminous, uplifting progressive rock rebirth' },
+          { title: 'Weather Systems', year: '2012', note: 'Soaring dual-vocal emotional peak' },
+          { title: 'Distant Satellites', year: '2014', note: 'Ambient electronics meet grand crescendos' },
+          { title: 'The Optimist', year: '2017', note: 'Noir, cinematic concept album' },
+        ],
+      },
+    };
+
     const GENRE_ACCENTS = {
-      'Progressive Rock': '#4a6fa5',
-      'Post-Metal & Post-Rock': '#6f608a',
+      'Progressive Rock & Metal': '#4a6fa5',
+      'Post-Metal & Atmospheric': '#6f608a',
       'Industrial & Electronic': '#3f7a7c',
       'Classic Rock': '#b36a3c',
       'Southern & Blues Rock': '#8c6d43',
     };
     const FALLBACK_ACCENTS = ['#5a7a5c', '#8c6565', '#6b6e70', '#7c6a5a', '#4a6fa5'];
+
+    const GENRE_MIGRATION = {
+      'Progressive Rock': 'Progressive Rock & Metal',
+      'Post-Metal & Post-Rock': 'Post-Metal & Atmospheric',
+    };
 
     const state = {
       items: loadItems(),
@@ -1054,8 +1656,14 @@
       status: 'all',
       activeGenre: 'all',
       dateOrder: 'desc',
+      detailItemId: null,
       toastTimer: null,
     };
+
+    const trackCache = new Map();
+    const artistAlbumsCache = new Map();
+    let activeAudio = null;
+    let activePreviewBtn = null;
 
     const els = {
       metaCounts: document.getElementById('meta-counts'),
@@ -1071,6 +1679,16 @@
       btnAddMusic: document.getElementById('btn-add-music'),
       btnCopyList: document.getElementById('btn-copy-list'),
       btnResetList: document.getElementById('btn-reset-list'),
+      detailBackdrop: document.getElementById('detail-backdrop'),
+      detailKicker: document.getElementById('detail-kicker'),
+      detailTitle: document.getElementById('detail-title'),
+      detailReleaseTitle: document.getElementById('detail-release-title'),
+      detailSummary: document.getElementById('detail-summary'),
+      detailLinks: document.getElementById('detail-links'),
+      detailBody: document.getElementById('detail-body'),
+      detailFooterHint: document.getElementById('detail-footer-hint'),
+      btnDetailListened: document.getElementById('btn-detail-listened'),
+      btnCloseDetail: document.getElementById('btn-close-detail'),
       modalBackdrop: document.getElementById('modal-backdrop'),
       modalTitle: document.getElementById('modal-title'),
       btnCloseModal: document.getElementById('btn-close-modal'),
@@ -1083,11 +1701,41 @@
 
     function loadItems() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return DEFAULT_ITEMS.map((item) => ({ ...item }));
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.every((x) => x && typeof x.artist === 'string')) {
-          return parsed;
+        const rawV2 = localStorage.getItem(STORAGE_KEY);
+        if (rawV2) {
+          const parsed = JSON.parse(rawV2);
+          if (Array.isArray(parsed) && parsed.every((x) => x && typeof x.artist === 'string')) {
+            return parsed;
+          }
+        }
+        // Migrate from v1 if present, preserving user progress & custom entries while adding new defaults
+        const rawV1 = localStorage.getItem(STORAGE_KEY_V1);
+        if (rawV1) {
+          const prev = JSON.parse(rawV1);
+          if (Array.isArray(prev)) {
+            const byId = new Map(prev.map((x) => [x.id, x]));
+            const merged = DEFAULT_ITEMS.map((def) => {
+              const old = byId.get(def.id);
+              if (!old) return { ...def };
+              return {
+                ...def,
+                listened: Boolean(old.listened),
+                note: old.note || def.note,
+                dateAdded: old.dateAdded || def.dateAdded,
+              };
+            });
+            const defaultIds = new Set(DEFAULT_ITEMS.map((d) => d.id));
+            for (const old of prev) {
+              if (old && old.id && !defaultIds.has(old.id)) {
+                merged.push({
+                  ...old,
+                  genre: GENRE_MIGRATION[old.genre] || old.genre,
+                });
+              }
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+            return merged;
+          }
         }
       } catch (_) {}
       return DEFAULT_ITEMS.map((item) => ({ ...item }));
@@ -1105,8 +1753,8 @@
 
     function readHashView() {
       const hash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
-      if (hash === 'date' || hash === 'genre' || hash === 'all') return hash;
-      return 'all';
+      if (hash === 'genre') return 'genre';
+      return 'date';
     }
 
     function todayISO() {
@@ -1129,6 +1777,14 @@
       });
     }
 
+    function formatMs(ms) {
+      if (!ms || Number.isNaN(ms)) return '';
+      const totalSec = Math.round(ms / 1000);
+      const mins = Math.floor(totalSec / 60);
+      const secs = String(totalSec % 60).padStart(2, '0');
+      return `${mins}:${secs}`;
+    }
+
     function genreAccent(genre) {
       if (GENRE_ACCENTS[genre]) return GENRE_ACCENTS[genre];
       let hash = 0;
@@ -1145,59 +1801,59 @@
       return el;
     }
 
-    function createCheckSvg() {
+    function makeSvg(size, paths, strokeWidth = '1.75') {
       const ns = 'http://www.w3.org/2000/svg';
       const svg = document.createElementNS(ns, 'svg');
-      svg.setAttribute('width', '11');
-      svg.setAttribute('height', '11');
+      svg.setAttribute('width', String(size));
+      svg.setAttribute('height', String(size));
       svg.setAttribute('viewBox', '0 0 24 24');
       svg.setAttribute('fill', 'none');
       svg.setAttribute('stroke', 'currentColor');
-      svg.setAttribute('stroke-width', '3');
+      svg.setAttribute('stroke-width', strokeWidth);
       svg.setAttribute('stroke-linecap', 'round');
       svg.setAttribute('stroke-linejoin', 'round');
       svg.setAttribute('aria-hidden', 'true');
-      const path = document.createElementNS(ns, 'path');
-      path.setAttribute('d', 'M5 13l4 4L19 7');
-      svg.appendChild(path);
+      for (const d of paths) {
+        const p = document.createElementNS(ns, 'path');
+        p.setAttribute('d', d);
+        svg.appendChild(p);
+      }
       return svg;
     }
 
-    function createEditSvg() {
-      const ns = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(ns, 'svg');
-      svg.setAttribute('width', '13');
-      svg.setAttribute('height', '13');
-      svg.setAttribute('viewBox', '0 0 24 24');
-      svg.setAttribute('fill', 'none');
-      svg.setAttribute('stroke', 'currentColor');
-      svg.setAttribute('stroke-width', '1.75');
-      svg.setAttribute('stroke-linecap', 'round');
-      svg.setAttribute('stroke-linejoin', 'round');
-      svg.setAttribute('aria-hidden', 'true');
-      const p1 = document.createElementNS(ns, 'path');
-      p1.setAttribute('d', 'M12 20h9');
-      const p2 = document.createElementNS(ns, 'path');
-      p2.setAttribute('d', 'M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z');
-      svg.append(p1, p2);
-      return svg;
-    }
+    const createCheckSvg = () => makeSvg(11, ['M5 13l4 4L19 7'], '3');
+    const createEditSvg = () => makeSvg(13, ['M12 20h9', 'M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z']);
+    const createTrashSvg = () => makeSvg(13, ['M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6']);
+    const createChevronSvg = () => makeSvg(13, ['m9 6 6 6-6 6'], '1.85');
+    const createExternalSvg = () => makeSvg(11, ['M7 17 17 7M7 7h10v10'], '1.9');
 
-    function createTrashSvg() {
+    function createPlaySvg(playing = false) {
       const ns = 'http://www.w3.org/2000/svg';
       const svg = document.createElementNS(ns, 'svg');
-      svg.setAttribute('width', '13');
-      svg.setAttribute('height', '13');
+      svg.setAttribute('width', '10');
+      svg.setAttribute('height', '10');
       svg.setAttribute('viewBox', '0 0 24 24');
-      svg.setAttribute('fill', 'none');
-      svg.setAttribute('stroke', 'currentColor');
-      svg.setAttribute('stroke-width', '1.75');
-      svg.setAttribute('stroke-linecap', 'round');
-      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('fill', 'currentColor');
       svg.setAttribute('aria-hidden', 'true');
-      const p1 = document.createElementNS(ns, 'path');
-      p1.setAttribute('d', 'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6');
-      svg.appendChild(p1);
+      if (playing) {
+        const r1 = document.createElementNS(ns, 'rect');
+        r1.setAttribute('x', '5');
+        r1.setAttribute('y', '4');
+        r1.setAttribute('width', '5');
+        r1.setAttribute('height', '16');
+        r1.setAttribute('rx', '1');
+        const r2 = document.createElementNS(ns, 'rect');
+        r2.setAttribute('x', '14');
+        r2.setAttribute('y', '4');
+        r2.setAttribute('width', '5');
+        r2.setAttribute('height', '16');
+        r2.setAttribute('rx', '1');
+        svg.append(r1, r2);
+      } else {
+        const poly = document.createElementNS(ns, 'polygon');
+        poly.setAttribute('points', '7,4 20,12 7,20');
+        svg.appendChild(poly);
+      }
       return svg;
     }
 
@@ -1211,16 +1867,37 @@
 
     function buildRow(item, indexNum, mode) {
       const row = createEl('article', 'music-row');
+      row.tabIndex = 0;
+      row.setAttribute('role', 'button');
+      row.setAttribute(
+        'aria-label',
+        item.release ? `View ${item.artist} — ${item.release}` : `View ${item.artist} discography`
+      );
       if (item.listened) row.classList.add('is-listened');
+
+      row.addEventListener('click', (e) => {
+        if (e.target.closest('button, a')) return;
+        openDetailModal(item.id);
+      });
+      row.addEventListener('keydown', (e) => {
+        if (e.target !== row) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDetailModal(item.id);
+        }
+      });
 
       const check = createEl('button', 'check-btn');
       check.type = 'button';
       if (item.listened) check.classList.add('is-checked');
       check.setAttribute('aria-pressed', String(Boolean(item.listened)));
-      check.setAttribute('aria-label', item.listened ? `Mark ${item.artist} as unlistened` : `Mark ${item.artist} as listened`);
+      check.setAttribute('aria-label', item.listened ? `Mark ${item.artist} as queued` : `Mark ${item.artist} as listened`);
       check.title = item.listened ? 'Mark as queued' : 'Mark as listened';
       check.appendChild(createCheckSvg());
-      check.addEventListener('click', () => toggleListened(item.id));
+      check.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleListened(item.id);
+      });
       row.appendChild(check);
 
       row.appendChild(createEl('span', 'row-num', String(indexNum).padStart(2, '0')));
@@ -1247,17 +1924,16 @@
       if (mode === 'date') {
         const tag = createEl('button', 'genre-tag');
         tag.type = 'button';
-        tag.title = `Filter genre: ${item.genre}`;
+        tag.title = `View ${item.genre}`;
         const dot = createEl('span', 'section-dot');
         dot.style.background = genreAccent(item.genre);
         dot.setAttribute('aria-hidden', 'true');
         tag.appendChild(dot);
         tag.appendChild(createEl('span', '', item.genre));
-        tag.addEventListener('click', () => {
+        tag.addEventListener('click', (e) => {
+          e.stopPropagation();
           state.activeGenre = item.genre;
-          if (state.view === 'date') setView('all');
-          render();
-          els.sectionGenre.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setView('genre', true);
         });
         right.appendChild(tag);
       } else {
@@ -1270,19 +1946,29 @@
       editBtn.title = `Edit ${item.artist}`;
       editBtn.setAttribute('aria-label', `Edit ${item.artist}`);
       editBtn.appendChild(createEditSvg());
-      editBtn.addEventListener('click', () => openModal(item));
+      editBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openModal(item);
+      });
 
       const delBtn = createEl('button', 'row-icon-btn is-danger');
       delBtn.type = 'button';
       delBtn.title = `Remove ${item.artist}`;
       delBtn.setAttribute('aria-label', `Remove ${item.artist}`);
       delBtn.appendChild(createTrashSvg());
-      delBtn.addEventListener('click', () => removeItem(item.id));
+      delBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        removeItem(item.id);
+      });
 
       actions.append(editBtn, delBtn);
       right.appendChild(actions);
-      row.appendChild(right);
 
+      const chev = createEl('span', 'row-chevron');
+      chev.appendChild(createChevronSvg());
+      right.appendChild(chev);
+
+      row.appendChild(right);
       return row;
     }
 
@@ -1353,7 +2039,6 @@
         return;
       }
 
-      // Genre filter chips
       const allChip = createEl('button', 'genre-filter-chip');
       allChip.type = 'button';
       allChip.setAttribute('role', 'tab');
@@ -1452,17 +2137,24 @@
         btn.setAttribute('aria-selected', String(active));
       });
 
-      els.sectionDate.hidden = state.view === 'genre';
-      els.sectionGenre.hidden = state.view === 'date';
+      els.sectionDate.hidden = state.view !== 'date';
+      els.sectionGenre.hidden = state.view !== 'genre';
 
       const visible = getFilteredItems();
       renderDateSection(visible);
       renderGenreSection(visible);
       syncGenreSuggestions();
+
+      if (state.detailItemId && !els.detailBackdrop.hidden) {
+        const activeItem = state.items.find((x) => x.id === state.detailItemId);
+        if (activeItem) {
+          els.btnDetailListened.textContent = activeItem.listened ? 'Mark as queued' : 'Mark as listened';
+        }
+      }
     }
 
     function setView(nextView, updateHash = true) {
-      if (!['all', 'date', 'genre'].includes(nextView)) return;
+      if (nextView !== 'date' && nextView !== 'genre') return;
       state.view = nextView;
       if (updateHash && window.location.hash !== `#${nextView}`) {
         history.replaceState(null, '', `#${nextView}`);
@@ -1483,12 +2175,402 @@
       const item = state.items.find((x) => x.id === id);
       if (!item) return;
       state.items = state.items.filter((x) => x.id !== id);
+      if (state.detailItemId === id) closeDetailModal();
       saveItems();
       render();
       showToast(`Removed ${item.artist}`);
     }
 
+    /* ========================================================================
+       Band / Specific Release Detail Modal + iTunes Lookup & Previews
+       ======================================================================== */
+
+    function stopPreview() {
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio = null;
+      }
+      if (activePreviewBtn) {
+        activePreviewBtn.classList.remove('is-playing');
+        activePreviewBtn.replaceChildren(createPlaySvg(false));
+        activePreviewBtn = null;
+      }
+    }
+
+    function togglePreview(url, btn) {
+      if (activePreviewBtn === btn && activeAudio) {
+        stopPreview();
+        return;
+      }
+      stopPreview();
+      const audio = new Audio(url);
+      activeAudio = audio;
+      activePreviewBtn = btn;
+      btn.classList.add('is-playing');
+      btn.replaceChildren(createPlaySvg(true));
+      audio.addEventListener('ended', stopPreview);
+      audio.addEventListener('error', () => {
+        stopPreview();
+        showToast('Preview unavailable');
+      });
+      audio.play().catch(() => {
+        stopPreview();
+        showToast('Could not play preview');
+      });
+    }
+
+    async function fetchItunesAlbumTracks(artistQuery, albumQuery) {
+      const cacheKey = `${artistQuery.toLowerCase()}::${albumQuery.toLowerCase()}`;
+      if (trackCache.has(cacheKey)) return trackCache.get(cacheKey);
+
+      const cleanAlbum = albumQuery.replace(/\s*\(live\)\s*$/i, '').trim();
+      const term = encodeURIComponent(`${artistQuery} ${cleanAlbum}`);
+      const searchRes = await fetch(
+        `https://itunes.apple.com/search?term=${term}&entity=album&limit=8`
+      );
+      if (!searchRes.ok) throw new Error('search failed');
+      const searchData = await searchRes.json();
+      const results = Array.isArray(searchData.results) ? searchData.results : [];
+
+      const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      const wantArtist = norm(artistQuery);
+      const wantAlbum = norm(cleanAlbum);
+
+      const match =
+        results.find((r) => norm(r.collectionName).includes(wantAlbum) && norm(r.artistName).includes(wantArtist.split(' ')[0])) ||
+        results.find((r) => norm(r.collectionName).includes(wantAlbum)) ||
+        results[0];
+
+      if (!match || !match.collectionId) {
+        trackCache.set(cacheKey, []);
+        return [];
+      }
+
+      const lookupRes = await fetch(
+        `https://itunes.apple.com/lookup?id=${match.collectionId}&entity=song`
+      );
+      if (!lookupRes.ok) throw new Error('lookup failed');
+      const lookupData = await lookupRes.json();
+      const tracks = (lookupData.results || [])
+        .filter((r) => r.wrapperType === 'track')
+        .map((r) => ({
+          title: r.trackName,
+          duration: formatMs(r.trackTimeMillis),
+          previewUrl: r.previewUrl || '',
+        }));
+
+      trackCache.set(cacheKey, tracks);
+      return tracks;
+    }
+
+    async function fetchItunesArtistAlbums(artistQuery) {
+      const key = artistQuery.toLowerCase();
+      if (artistAlbumsCache.has(key)) return artistAlbumsCache.get(key);
+
+      const term = encodeURIComponent(artistQuery);
+      const res = await fetch(
+        `https://itunes.apple.com/search?term=${term}&entity=album&limit=14`
+      );
+      if (!res.ok) throw new Error('search failed');
+      const data = await res.json();
+      const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      const want = norm(artistQuery);
+
+      const seen = new Set();
+      const albums = (data.results || [])
+        .filter((r) => {
+          const a = norm(r.artistName);
+          return a === want || a.includes(want) || want.includes(a);
+        })
+        .filter((r) => {
+          const titleKey = norm(r.collectionName);
+          if (!titleKey || seen.has(titleKey)) return false;
+          seen.add(titleKey);
+          return true;
+        })
+        .map((r) => ({
+          title: r.collectionName,
+          year: r.releaseDate ? String(r.releaseDate).slice(0, 4) : '',
+          note: r.trackCount ? `${r.trackCount} tracks` : '',
+          collectionId: r.collectionId,
+        }))
+        .sort((a, b) => (a.year || '9999').localeCompare(b.year || '9999'))
+        .slice(0, 10);
+
+      artistAlbumsCache.set(key, albums);
+      return albums;
+    }
+
+    async function fetchTracksByCollectionId(collectionId) {
+      const cacheKey = `col::${collectionId}`;
+      if (trackCache.has(cacheKey)) return trackCache.get(cacheKey);
+      const res = await fetch(`https://itunes.apple.com/lookup?id=${collectionId}&entity=song`);
+      if (!res.ok) throw new Error('lookup failed');
+      const data = await res.json();
+      const tracks = (data.results || [])
+        .filter((r) => r.wrapperType === 'track')
+        .map((r) => ({
+          title: r.trackName,
+          duration: formatMs(r.trackTimeMillis),
+          previewUrl: r.previewUrl || '',
+        }));
+      trackCache.set(cacheKey, tracks);
+      return tracks;
+    }
+
+    function renderTrackList(container, tracks) {
+      container.replaceChildren();
+      if (!tracks || tracks.length === 0) {
+        container.appendChild(createEl('div', 'track-status', 'Tracklist unavailable offline — use links above to listen.'));
+        return;
+      }
+      const ul = createEl('ul', 'track-list');
+      tracks.forEach((tr, idx) => {
+        const li = createEl('li', 'track-row');
+        li.appendChild(createEl('span', 'track-num', String(idx + 1).padStart(2, '0')));
+        li.appendChild(createEl('span', 'track-title', tr.title));
+
+        const right = createEl('span', 'track-right');
+        if (tr.duration) {
+          right.appendChild(createEl('span', 'track-dur', tr.duration));
+        }
+        if (tr.previewUrl) {
+          const btn = createEl('button', 'preview-btn');
+          btn.type = 'button';
+          btn.title = `Preview "${tr.title}"`;
+          btn.setAttribute('aria-label', `Preview ${tr.title}`);
+          btn.appendChild(createPlaySvg(false));
+          btn.addEventListener('click', () => togglePreview(tr.previewUrl, btn));
+          right.appendChild(btn);
+        }
+        li.appendChild(right);
+        ul.appendChild(li);
+      });
+      container.appendChild(ul);
+    }
+
+    function buildAlbumCard(artistQuery, album, startOpen = false) {
+      const card = createEl('div', 'album-card');
+      if (startOpen) card.classList.add('is-open');
+
+      const toggle = createEl('button', 'album-toggle');
+      toggle.type = 'button';
+      toggle.setAttribute('aria-expanded', String(startOpen));
+
+      toggle.appendChild(createEl('span', 'album-year', album.year || '—'));
+
+      const info = createEl('div', 'album-info');
+      info.appendChild(createEl('div', 'album-name', album.title));
+      if (album.note) {
+        info.appendChild(createEl('div', 'album-sub', album.note));
+      }
+      toggle.appendChild(info);
+
+      const badge = createEl('span', 'album-badge');
+      if (Array.isArray(album.tracks) && album.tracks.length > 0) {
+        badge.appendChild(createEl('span', '', `${album.tracks.length} tracks`));
+      } else {
+        badge.appendChild(createEl('span', '', 'Tracks'));
+      }
+      const chev = createEl('span', 'album-chevron');
+      chev.appendChild(createChevronSvg());
+      badge.appendChild(chev);
+      toggle.appendChild(badge);
+      card.appendChild(toggle);
+
+      const wrap = createEl('div', 'tracklist-wrap');
+      wrap.hidden = !startOpen;
+      card.appendChild(wrap);
+
+      let loaded = false;
+
+      async function ensureTracksLoaded() {
+        if (loaded) return;
+        loaded = true;
+
+        if (Array.isArray(album.tracks) && album.tracks.length > 0) {
+          renderTrackList(wrap, album.tracks);
+          // Silently enrich curated tracks with 30s audio previews if online
+          try {
+            const live = await fetchItunesAlbumTracks(artistQuery, album.title);
+            if (live.length > 0) {
+              const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
+              const liveMap = new Map(live.map((t) => [norm(t.title), t.previewUrl]));
+              const enriched = album.tracks.map((t) => ({
+                ...t,
+                previewUrl: t.previewUrl || liveMap.get(norm(t.title)) || '',
+              }));
+              if (enriched.some((t) => t.previewUrl)) {
+                renderTrackList(wrap, enriched);
+              }
+            }
+          } catch (_) {}
+          return;
+        }
+
+        wrap.replaceChildren(createEl('div', 'track-status', 'Loading tracklist…'));
+        try {
+          const tracks = album.collectionId
+            ? await fetchTracksByCollectionId(album.collectionId)
+            : await fetchItunesAlbumTracks(artistQuery, album.title);
+          renderTrackList(wrap, tracks);
+        } catch (_) {
+          wrap.replaceChildren(
+            createEl('div', 'track-status', 'Could not fetch tracklist — use the links above to listen.')
+          );
+        }
+      }
+
+      toggle.addEventListener('click', () => {
+        const nextOpen = !card.classList.contains('is-open');
+        card.classList.toggle('is-open', nextOpen);
+        toggle.setAttribute('aria-expanded', String(nextOpen));
+        wrap.hidden = !nextOpen;
+        if (nextOpen) ensureTracksLoaded();
+      });
+
+      if (startOpen) {
+        ensureTracksLoaded();
+      }
+
+      return card;
+    }
+
+    function openDetailModal(id) {
+      const item = state.items.find((x) => x.id === id);
+      if (!item) return;
+
+      stopPreview();
+      state.detailItemId = id;
+      const entry = CATALOG[item.id] || null;
+      const searchArtist = (entry && entry.searchArtist) || item.alias || item.artist;
+      const isSpecific = Boolean(item.release && item.release.trim());
+
+      // Kicker
+      els.detailKicker.replaceChildren();
+      const dot = createEl('span', 'section-dot');
+      dot.style.background = genreAccent(item.genre);
+      dot.setAttribute('aria-hidden', 'true');
+      els.detailKicker.append(
+        dot,
+        createEl('span', '', isSpecific ? 'Specific Release' : 'Discography'),
+        createEl('span', 'meta-sep', '·'),
+        createEl('span', '', item.genre),
+        createEl('span', 'meta-sep', '·'),
+        createEl('span', '', formatDate(item.dateAdded))
+      );
+
+      els.detailTitle.textContent = item.alias ? `${item.artist} (${item.alias})` : item.artist;
+
+      if (isSpecific) {
+        els.detailReleaseTitle.textContent = item.release;
+        els.detailReleaseTitle.hidden = false;
+      } else {
+        els.detailReleaseTitle.hidden = true;
+      }
+
+      const summaryText = item.note || (entry && entry.summary) || '';
+      if (summaryText) {
+        els.detailSummary.textContent = summaryText;
+        els.detailSummary.hidden = false;
+      } else {
+        els.detailSummary.hidden = true;
+      }
+
+      // Quick external listen links
+      const q = encodeURIComponent(isSpecific ? `${searchArtist} ${item.release}` : searchArtist);
+      const links = [
+        { label: 'Spotify', url: `https://open.spotify.com/search/${q}` },
+        { label: 'Apple Music', url: `https://music.apple.com/us/search?term=${q}` },
+        { label: 'YouTube Music', url: `https://music.youtube.com/search?q=${q}` },
+      ];
+      els.detailLinks.replaceChildren();
+      for (const l of links) {
+        const a = createEl('a', 'listen-link');
+        a.href = l.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.append(createEl('span', '', l.label), createExternalSvg());
+        els.detailLinks.appendChild(a);
+      }
+
+      els.btnDetailListened.textContent = item.listened ? 'Mark as queued' : 'Mark as listened';
+      els.detailBody.replaceChildren();
+
+      if (isSpecific) {
+        // Parentheses specified -> show ONLY that specific release and its tracklist
+        els.detailFooterHint.textContent = 'Showing only the specified release';
+        const label = createEl('div', 'detail-section-label');
+        label.append(createEl('span', '', 'Release & Tracklist'));
+        els.detailBody.appendChild(label);
+
+        const list = createEl('div', 'album-list');
+        const specificAlbum =
+          entry && entry.specificRelease
+            ? entry.specificRelease
+            : { title: item.release, year: '', note: 'Specified release' };
+        list.appendChild(buildAlbumCard(searchArtist, specificAlbum, true));
+        els.detailBody.appendChild(list);
+      } else if (entry && Array.isArray(entry.albums)) {
+        els.detailFooterHint.textContent = 'Click any album to view tracks & previews';
+        const label = createEl('div', 'detail-section-label');
+        label.append(
+          createEl('span', '', 'Albums'),
+          createEl('span', '', `${entry.albums.length} releases`)
+        );
+        els.detailBody.appendChild(label);
+
+        const list = createEl('div', 'album-list');
+        for (const album of entry.albums) {
+          list.appendChild(buildAlbumCard(searchArtist, album, false));
+        }
+        els.detailBody.appendChild(list);
+      } else {
+        // Dynamically added custom artist -> fetch discography live via iTunes Search API
+        els.detailFooterHint.textContent = 'Click any album to view tracks & previews';
+        const label = createEl('div', 'detail-section-label');
+        label.append(createEl('span', '', 'Albums'));
+        els.detailBody.appendChild(label);
+
+        const list = createEl('div', 'album-list');
+        list.appendChild(createEl('div', 'track-status', `Looking up ${searchArtist} discography…`));
+        els.detailBody.appendChild(list);
+
+        fetchItunesArtistAlbums(searchArtist)
+          .then((albums) => {
+            if (state.detailItemId !== id) return;
+            list.replaceChildren();
+            if (albums.length === 0) {
+              list.appendChild(createEl('div', 'track-status', 'No albums found — use the listen links above.'));
+              return;
+            }
+            for (const album of albums) {
+              list.appendChild(buildAlbumCard(searchArtist, album, false));
+            }
+          })
+          .catch(() => {
+            if (state.detailItemId !== id) return;
+            list.replaceChildren(
+              createEl('div', 'track-status', 'Could not load discography — use the listen links above.')
+            );
+          });
+      }
+
+      els.detailBackdrop.hidden = false;
+    }
+
+    function closeDetailModal() {
+      stopPreview();
+      state.detailItemId = null;
+      els.detailBackdrop.hidden = true;
+    }
+
+    /* ========================================================================
+       Add / Edit Music Modal
+       ======================================================================== */
+
     function openModal(item = null) {
+      closeDetailModal();
       els.musicForm.reset();
       if (item) {
         els.modalTitle.textContent = `Edit ${item.artist}`;
@@ -1513,12 +2595,28 @@
       els.modalBackdrop.hidden = true;
     }
 
+    function parseArtistAndRelease(rawArtist, rawRelease) {
+      let artist = rawArtist.trim();
+      let release = rawRelease.trim();
+      if (!release) {
+        const match = artist.match(/^(.+?)\s*\(([^)]+)\)?\s*$/);
+        if (match) {
+          artist = match[1].trim();
+          release = match[2].trim();
+        }
+      }
+      return { artist, release };
+    }
+
     function handleFormSubmit(e) {
       e.preventDefault();
       const fd = new FormData(els.musicForm);
       const id = String(fd.get('id') || '').trim();
-      const artist = String(fd.get('artist') || '').trim();
-      const release = String(fd.get('release') || '').trim();
+      const parsed = parseArtistAndRelease(
+        String(fd.get('artist') || ''),
+        String(fd.get('release') || '')
+      );
+      const { artist, release } = parsed;
       const genre = String(fd.get('genre') || '').trim();
       const dateAdded = String(fd.get('dateAdded') || '').trim() || todayISO();
       const note = String(fd.get('note') || '').trim();
@@ -1588,6 +2686,15 @@
     els.btnCancelModal.addEventListener('click', closeModal);
     els.musicForm.addEventListener('submit', handleFormSubmit);
 
+    els.btnCloseDetail.addEventListener('click', closeDetailModal);
+    els.btnDetailListened.addEventListener('click', () => {
+      if (state.detailItemId) toggleListened(state.detailItemId);
+    });
+
+    els.detailBackdrop.addEventListener('click', (e) => {
+      if (e.target === els.detailBackdrop) closeDetailModal();
+    });
+
     els.modalBackdrop.addEventListener('click', (e) => {
       if (e.target === els.modalBackdrop) closeModal();
     });
@@ -1610,9 +2717,14 @@
     });
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !els.modalBackdrop.hidden) {
-        e.preventDefault();
-        closeModal();
+      if (e.key === 'Escape') {
+        if (!els.detailBackdrop.hidden) {
+          e.preventDefault();
+          closeDetailModal();
+        } else if (!els.modalBackdrop.hidden) {
+          e.preventDefault();
+          closeModal();
+        }
       }
     });
 
