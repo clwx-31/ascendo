@@ -2683,8 +2683,13 @@
 
     const VOCAB_MAP = new Map(VOCAB.map((v) => [v.id, v]));
 
+    function readHashNav() {
+      const h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+      return ['dashboard', 'speed', 'vocab', 'questions', 'comparisons', 'quiz'].includes(h) ? h : 'dashboard';
+    }
+
     const state = {
-      nav: 'dashboard',
+      nav: readHashNav(),
       speedSub: 'all',
       vocabSub: 'flashcards',
       topic: 'all',
@@ -4029,6 +4034,14 @@
           setStatus(`v:${cur.id}`, 'mastered');
           renderContent();
         }
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const next = readHashNav();
+      if (next !== state.nav) {
+        state.nav = next;
+        renderContent();
       }
     });
 

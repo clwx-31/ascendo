@@ -64,6 +64,7 @@ export const DEFAULT_SPACES = [
       { label: 'IB Physics (3d)', url: 'study.html#physics' },
       { label: 'AP CSA (U1–3)', url: 'study.html#csa' },
       { label: 'Philosophy (Final)', url: 'study.html#phil' },
+      { label: 'Phil Speed (5–7w)', url: 'study.html#phil-speed' },
       { label: 'IB Business (U3.1–3)', url: 'study.html#business' },
     ],
   },
