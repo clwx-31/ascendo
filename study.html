@@ -65,25 +65,29 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
     .subbar {
-      height: var(--bar-h);
+      min-height: var(--bar-h);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 0 16px;
+      gap: 10px;
+      padding: 6px 14px;
       background: var(--bg);
       border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
     .subbar-tabs {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
     }
-    .subbar-tabs::-webkit-scrollbar { display: none; }
 
     .sub-sep {
       width: 1px;
@@ -172,7 +176,8 @@
     .stage {
       position: relative;
       width: 100%;
-      height: calc(100dvh - var(--bar-h));
+      flex: 1;
+      min-height: 0;
       background: var(--bg);
     }
 
@@ -300,12 +305,12 @@
       phil: {
         spaceId: 'philosophy-final',
         title: 'Philosophy — Final Review Guide',
-        url: 'philosophy-final.html',
+        url: 'philosophy-final.html?v=20261215',
       },
       'phil-speed': {
-        spaceId: 'philosophy-final',
+        spaceId: 'philosophy-speed',
         title: 'Philosophy — 5–7 Word Speed Sheet',
-        url: 'philosophy-final.html#speed',
+        url: 'philosophy-speed.html?v=20261215',
       },
       business: {
         spaceId: 'business-breakeven',
