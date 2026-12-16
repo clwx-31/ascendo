@@ -1,4 +1,4 @@
-import { GROUPS, DOMAINS, DEFAULT_SPACES, SITE_CONFIG } from './spaces.js?v=20261216a';
+import { GROUPS, DOMAINS, DEFAULT_SPACES, SITE_CONFIG } from './spaces.js?v=20261216b';
 import { createSpaceGame } from './space-game.js';
 import { createPlayground } from './playground.js';
 import { applyThemeToFrame } from './theme-bridge.js';

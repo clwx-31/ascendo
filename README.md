@@ -5,7 +5,7 @@ A minimalist personal hub uniting your projects into one quiet, extensible works
 ## Included Spaces
 
 - **Study**
-  - **StudyOS** — Unified school hub containing StudyOS (AP Calc AB Study Guide & IB Physics SL), IB Physics 3d Final, and Philosophy Final review guide
+  - **StudyOS** — Unified school hub containing StudyOS (AP Calc AB Study Guide & IB Physics SL) and IB Physics 3d Final
 - **Body**
   - **CLSTHNCS** — Beginner calisthenics guide, program, exercises, and goals
 - **Music**
